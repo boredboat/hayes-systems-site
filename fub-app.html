@@ -1289,7 +1289,9 @@ body{padding:0}
      FUB integrations listing points here; the embedded app is parked).
      Neither an embedded context nor a boot code: the two token-less
      doors are the emailed sign-in link (/api/fub/signin) for returning
-     clients and the API-key connect (/api/fub/connect-key) for new ones
+     clients and the API-key connect for new ones (posted to the
+     /api/auth/fub-connect-key mirror of /api/fub/connect-key since
+     Card K, so the session cookie rides it)
      - never demo data for FUB -->
 <div class="ob-card hide" id="fubOpenCard" style="max-width:500px">
   <h2 style="font-size:21px;margin-bottom:6px" id="fubOpenTitle">Sign in to Hayes Systems</h2>
@@ -1305,9 +1307,10 @@ body{padding:0}
     </div>
     <p id="fubSigninErr" class="hide" style="font-size:13px;color:#b91c1c;margin:8px 0 0"></p>
     <p id="fubSigninOk" class="hide" style="font-size:14px;color:#15803d;margin:10px 0 0">Check your inbox. The link signs you in and is good for 30 minutes.</p>
+    <p id="fubSignupLine" style="font-size:13.5px;margin:12px 0 0">New to Hayes Systems? <a href="signup.html" style="color:var(--acc);font-weight:600;text-decoration:none">Create an account</a></p>
   </div>
   <div id="fubKeyDiv" style="border-top:1px solid #e5e7eb;margin:18px 0 14px"></div>
-  <p id="fubKeyHead" style="font-size:14px;font-weight:600;margin:0 0 4px">New to Hayes Systems?</p>
+  <p id="fubKeyHead" style="font-size:14px;font-weight:600;margin:0 0 4px">Have your API key?</p>
   <p id="fubKeyHelp" style="font-size:13px;color:#4b5563;margin:0 0 12px">Connect your Follow Up Boss account with its API key. In Follow Up Boss, open <b>Admin</b>, then <b>API</b>, then <b>Generate a new key</b>.</p>
   <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
     <div class="ob-field" style="flex:1 1 240px;margin:0"><input id="fubKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" aria-label="Follow Up Boss API key"></div>
@@ -1872,19 +1875,18 @@ function _keyDialogSubmit(){
   btn.innerHTML = '<span class="spin-sm"></span>Connecting';
   var hdr = {'Content-Type': 'application/json'};
   if (PAGE.token) hdr['X-Hayes-Token'] = PAGE.token;
-  fetch(API + '/api/fub/connect-key', {
-    method: 'POST', headers: hdr, body: JSON.stringify({key: v})
+  // Card K (bind seam): the mirrored /api/auth door, the SAME handler
+  // server-side, so the session cookie rides this connect and the
+  // account behind it binds to the client. credentials exactly the
+  // way _fdPost sends them.
+  fetch(API + '/api/auth/fub-connect-key', {
+    method: 'POST', credentials: 'include',
+    headers: hdr, body: JSON.stringify({key: v})
   }).then(function(r){
     return r.json().catch(function(){ return null; })
       .then(function(j){ return {status: r.status, j: j}; });
   }).catch(function(){ return {status: 0, j: null}; }).then(function(r){
     if (r.status === 200 && r.j && r.j.ok && r.j.boot) {
-      // client accounts (Card B): same first-visit invite flag as the
-      // front door's key row (see _wireKeyConnect)
-      if (r.j.invite) {
-        try { sessionStorage.setItem('fubob:invite_note', '1'); }
-        catch (e) {}
-      }
       inp.value = '';
       location.replace(location.pathname + '?boot='
                        + encodeURIComponent(r.j.boot));
@@ -3638,18 +3640,6 @@ function _paneRender(){
         }
       }
     } catch (e) {}
-    // The first-visit invite notice (Card B): the connect-key response
-    // carried "invite", the flag survived the reload, and the boot has
-    // landed. One quiet toast, never blocking anything.
-    try {
-      if (sessionStorage.getItem('fubob:invite_note') === '1') {
-        sessionStorage.removeItem('fubob:invite_note');
-        setTimeout(function(){
-          toast('We emailed you a link to create a sign-in, so you'
-                 + ' can come back without a new link.');
-        }, 600);
-      }
-    } catch (e) {}
     loadPageData().then(_steadyStart);
   }
   window.__bootFallbackArm = function(){};
@@ -3716,9 +3706,10 @@ function _paneRender(){
     else { el.textContent = ''; el.classList.add('hide'); }
   }
   function _fdPost(path, body){
-    // credentials ride along: the /api/auth/fub-session exchange is
-    // cookie-only (client accounts, Card B); the public doors ignore
-    // whatever cookie happens to travel
+    // credentials ride along: the /api/auth exchanges are cookie-only
+    // (client accounts, Card B; Card K moved the door's key connect
+    // onto the mirrored /api/auth path so the session binds there),
+    // and the sign-in door ignores whatever cookie happens to travel
     return fetch(API + path, {
       method: 'POST', credentials: 'include',
       headers: {'Content-Type': 'application/json'},
@@ -3787,17 +3778,15 @@ function _paneRender(){
       }
       _fdMsg('fubKeyErr', '');
       _fdBusy(btn, true, 'Connecting');
-      _fdPost('/api/fub/connect-key', {key: v}).then(function(r){
+      // Card K (bind seam): the mirrored /api/auth door (same handler
+      // as /api/fub/connect-key) so the session cookie rides the
+      // connect and binds this sign-in to the client
+      _fdPost('/api/auth/fub-connect-key', {key: v}).then(function(r){
         if (r.status === 200 && r.j && r.j.ok && r.j.boot) {
           // a fresh load through the proven ?boot= path: the one-time
-          // code exchanges for the page token at /api/fub/session
-          // client accounts (Card B): a first-time connect carries an
-          // emailed sign-in invite; remember it across the reload so
-          // the landing boot can say so, once, quietly
-          if (r.j.invite) {
-            try { sessionStorage.setItem('fubob:invite_note', '1'); }
-            catch (e) {}
-          }
+          // code exchanges for the page token at /api/fub/session.
+          // Open signup (Card H): no invite key rides the response
+          // anymore; a live session binds on the server side.
           inp.value = '';
           location.replace(location.pathname + '?boot='
                            + encodeURIComponent(r.j.boot));
@@ -3834,8 +3823,10 @@ function _paneRender(){
     $('fubOpenBody').textContent = 'Paste your Follow Up Boss API key to'
       + ' connect. Nothing is installed in your account.';
     // the visitor JUST came from FUB: no sign-in row here - the key
-    // row is the one action
+    // row is the one action (open signup: no create-account line
+    // either, the visitor already has a CRM)
     $('fubSigninWrap').classList.add('hide');
+    $('fubSignupLine').classList.add('hide');
     $('fubKeyDiv').classList.add('hide');
     $('fubKeyHead').textContent = 'Your API key';
     $('fubKeyHelp').innerHTML = 'In Follow Up Boss, open <b>Admin</b>,'
@@ -3884,7 +3875,27 @@ function _paneRender(){
             _bootOk(fr.j);
             return;
           }
-          if (fr.status === 404 || fr.status === 409) {
+          if (fr.status === 404) {
+            // open signup (Card H): signed in with no CRM linked. The
+            // server's message explains it; the sign-in-link box and
+            // the create-account line are hidden (they are already
+            // signed in) and the key box stays: connecting the key is
+            // what binds this sign-in to the account (Card K: through
+            // the mirrored /api/auth door, the cookie rides it). The
+            // card copy describes what is on screen (Card K, closing
+            // VERDICT-OPEN-SIGNUP-VISUAL OPEN 1; provisional, the
+            // owner rewrites it): same title pattern as the from-FUB
+            // variant above, its own body, and the signed-out door
+            // below keeps its own copy untouched.
+            _frontDoor((fr.j && fr.j.message) || '');
+            $('fubSigninWrap').classList.add('hide');
+            $('fubSignupLine').classList.add('hide');
+            $('fubOpenTitle').textContent = 'Connect Follow Up Boss';
+            $('fubOpenBody').textContent = 'Paste your Follow Up Boss API'
+              + ' key to connect it to this sign-in.';
+            return;
+          }
+          if (fr.status === 409) {
             _frontDoor((fr.j && fr.j.message) || '');
             return;
           }

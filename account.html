@@ -72,6 +72,14 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   <p class="msg err hide" id="authErr"></p>
   <p class="msg ok hide" id="authOk"></p>
   <div id="authBody" class="hide">
+    <div class="section hide" id="noCrm">
+      <h2>No CRM is connected to this sign-in yet.</h2>
+      <div class="acts">
+        <a class="btn btn-primary" href="/fub-app.html"
+        style="flex:1 1 180px;text-align:center">Connect Follow Up
+        Boss</a>
+      </div>
+    </div>
     <div class="section">
       <h2>Change password</h2>
       <form id="authForm" novalidate>
@@ -134,8 +142,12 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
       return;
     }
     var u = (r.j && r.j.user) || {};
+    var cls = (r.j && r.j.clients) || [];
     $('who').textContent = 'Signed in as ' + (u.name || 'client')
       + ' (' + (u.email || '') + ')';
+    // open signup (Card H): an account with no CRM connected lands
+    // here; the empty state says what to do next
+    if (!cls.length) { $('noCrm').classList.remove('hide'); }
     $('authBody').classList.remove('hide');
   });
 

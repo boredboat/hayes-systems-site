@@ -1,8 +1,10 @@
 // auth.js - shared sign-in plumbing for the Hayes Systems client
-// account pages (client-accounts-2026-11 Card B). One small plain
-// script, no build; every page carries its own markup and a few lines
-// of page logic on top of this. The API origin literal matches
-// fub-app.html exactly so the sandbox origin rewrite keeps working.
+// account pages (client-accounts-2026-11 Card B, opened up Card H per
+// OPEN-SIGNUP.md: signup.html joined the family, accept.html is gone).
+// One small plain script, no build; every page carries its own markup
+// and a few lines of page logic on top of this. The API origin
+// literal matches fub-app.html exactly so the sandbox origin rewrite
+// keeps working.
 //
 // Surface: API, post(path, body), me(), next(default), goto(path),
 // fail(r), badTicket(), wireShow(), busy(). Every network helper
