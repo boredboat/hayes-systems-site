@@ -72,7 +72,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   account.</p>
   <!--SBX-HINT-->
   <div id="badTicket" class="badticket hide">
-    <p class="badmsg">That link is no longer valid. Request a new one.</p>
+    <p class="badmsg">That link is no longer valid. Sign in with your password instead.</p>
     <p class="badlinks">Back to <a href="login.html">sign in</a> &middot;
     <a href="forgot.html">forgot your password</a></p>
   </div>
@@ -91,9 +91,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
     <p class="msg err hide" id="authErr"></p>
     <button type="submit" class="btn btn-primary btn-wide"
     id="submitBtn">Sign in</button>
-    <button type="button" class="btn btn-ghost btn-wide"
-    id="linkBtn">Email me a sign-in link</button>
-    <p class="msg ok hide" id="linkOk"></p>
     <p class="centerlink"><a href="forgot.html"
     id="forgotLink">Forgot your password?</a></p>
   </form>
@@ -112,11 +109,12 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
     forgot.href = 'forgot.html?next=' + encodeURIComponent(n);
   }
   var em = $('email'), pw = $('password');
-  var btn = $('submitBtn'), linkBtn = $('linkBtn');
-  var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  var btn = $('submitBtn');
 
   // A sign-in link ticket on the URL is consumed the moment the page
-  // opens: success carries the user straight through.
+  // opens: success carries the user straight through. Links already
+  // in someone's inbox keep working; no page sends new ones (one
+  // door, owner 11/28: the password is the way in).
   var t = params.get('ticket') || '';
   if (t) {
     post('/api/auth/consume', {ticket: t}).then(function(r){
@@ -138,7 +136,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
       return;
     }
     clearMsg('authErr');
-    clearMsg('linkOk');
     busy(btn, true, 'Signing in');
     post('/api/auth/login', {email: v, password: pw.value}).then(function(r){
       if (r.status === 200 && r.j && r.j.ok) { goto(next(r.j.next)); return; }
@@ -154,35 +151,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   btn.addEventListener('click', function(e){ e.preventDefault(); signIn(); });
   $('authForm').addEventListener('submit', function(e){
     e.preventDefault(); signIn();
-  });
-
-  function emailLink(){
-    var v = (em.value || '').trim();
-    if (!EMAIL_RE.test(v)) {
-      show('authErr', 'Enter the email address on your Hayes Systems'
-        + ' account.');
-      return;
-    }
-    clearMsg('authErr');
-    clearMsg('linkOk');
-    busy(linkBtn, true, 'Sending');
-    post('/api/auth/link', {email: v}).then(function(r){
-      busy(linkBtn, false, 'Email me a sign-in link');
-      if (r.status === 200) {
-        show('linkOk', 'Check your inbox. The link signs you in and is'
-          + ' good for 30 minutes.');
-        return;
-      }
-      if (r.status === 400) {
-        show('authErr', (r.j && r.j.message)
-             || 'Check the address and try again.');
-        return;
-      }
-      fail(r);
-    });
-  }
-  linkBtn.addEventListener('click', function(e){
-    e.preventDefault(); emailLink();
   });
 })();
 </script>

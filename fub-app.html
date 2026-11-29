@@ -1287,36 +1287,35 @@ body{padding:0}
 
 <!-- BARE VISIT / STANDALONE FRONT DOOR (fub standalone, Matt 11/23: the
      FUB integrations listing points here; the embedded app is parked).
-     Neither an embedded context nor a boot code: the two token-less
-     doors are the emailed sign-in link (/api/fub/signin) for returning
-     clients and the API-key connect for new ones (posted to the
+     ONE DOOR (owner 11/28): nobody is asked for an API key before they
+     sign in or make an account, and no page asks for an emailed
+     sign-in link anymore. Signed out = Sign in / Create an account,
+     nothing else. The API key is asked exactly once, of a signed-in
+     account with no CRM linked yet (posted to the
      /api/auth/fub-connect-key mirror of /api/fub/connect-key since
-     Card K, so the session cookie rides it)
+     Card K, so the session cookie rides it). ?new=1 and ?setup= go to
+     sign-up.
      - never demo data for FUB -->
 <div class="ob-card hide" id="fubOpenCard" style="max-width:500px">
   <h2 style="font-size:21px;margin-bottom:6px" id="fubOpenTitle">Sign in to Hayes Systems</h2>
-  <p style="font-size:14px;color:#4b5563;margin:0 0 18px" id="fubOpenBody">Enter the email on your Hayes Systems account. We'll send you a link that signs you in.</p>
+  <p style="font-size:14px;color:#4b5563;margin:0 0 18px" id="fubOpenBody">Sign in to open your dashboard, or create an account to get started.</p>
   <!-- client accounts (Card B, BRIEF 5.7 step 2): the fub-session 404/409
        message, or "Your session ended. Sign in again." after a dead
-       account session. Quiet, never blocking the two doors below. -->
+       account session. Quiet, never blocking the actions below. -->
   <div class="notice-card hide" id="fubOpenNote" style="border-left-color:#188bf6;margin:0 0 18px"></div>
-  <div id="fubSigninWrap">
+  <div id="fubSigninWrap" style="display:flex;gap:10px;flex-wrap:wrap">
+    <a id="fubSigninLink" class="btn btn-primary" href="login.html">Sign in</a>
+    <a id="fubSignupLine" class="btn btn-ghost" href="signup.html">Create an account</a>
+  </div>
+  <div id="fubKeyWrap" class="hide">
+    <p id="fubKeyHead" style="font-size:14px;font-weight:600;margin:0 0 4px">Your API key</p>
+    <p id="fubKeyHelp" style="font-size:13px;color:#4b5563;margin:0 0 12px">In Follow Up Boss, open <b>Admin</b>, then <b>API</b>, then <b>Generate a new key</b>. Paste it here.</p>
     <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
-      <div class="ob-field" style="flex:1 1 240px;margin:0"><input id="fubSigninEmail" type="email" autocomplete="email" placeholder="you@yourcompany.com" aria-label="Email on your Hayes Systems account"></div>
-      <button class="btn btn-primary" id="fubSigninBtn" style="white-space:nowrap">Send sign-in link</button>
+      <div class="ob-field" style="flex:1 1 240px;margin:0"><input id="fubKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" aria-label="Follow Up Boss API key"></div>
+      <button class="btn btn-primary" id="fubOpenConnect" style="white-space:nowrap">Connect</button>
     </div>
-    <p id="fubSigninErr" class="hide" style="font-size:13px;color:#b91c1c;margin:8px 0 0"></p>
-    <p id="fubSigninOk" class="hide" style="font-size:14px;color:#15803d;margin:10px 0 0">Check your inbox. The link signs you in and is good for 30 minutes.</p>
-    <p id="fubSignupLine" style="font-size:13.5px;margin:12px 0 0">New to Hayes Systems? <a href="signup.html" style="color:var(--acc);font-weight:600;text-decoration:none">Create an account</a></p>
+    <p id="fubKeyErr" class="hide" style="font-size:13px;color:#b91c1c;margin:8px 0 0"></p>
   </div>
-  <div id="fubKeyDiv" style="border-top:1px solid #e5e7eb;margin:18px 0 14px"></div>
-  <p id="fubKeyHead" style="font-size:14px;font-weight:600;margin:0 0 4px">Have your API key?</p>
-  <p id="fubKeyHelp" style="font-size:13px;color:#4b5563;margin:0 0 12px">Connect your Follow Up Boss account with its API key. In Follow Up Boss, open <b>Admin</b>, then <b>API</b>, then <b>Generate a new key</b>.</p>
-  <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
-    <div class="ob-field" style="flex:1 1 240px;margin:0"><input id="fubKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" aria-label="Follow Up Boss API key"></div>
-    <button class="btn btn-ghost" id="fubOpenConnect" style="white-space:nowrap">Connect</button>
-  </div>
-  <p id="fubKeyErr" class="hide" style="font-size:13px;color:#b91c1c;margin:8px 0 0"></p>
 </div>
 
 <!-- FUB PREVIEW DEBUG STATES (SPEC §4.1): working is the healthy
@@ -3586,9 +3585,10 @@ function _paneRender(){
   var _ctx = _sp.get('context') || '';
   var _sig = _sp.get('signature') || '';
   var _boot = _sp.get('boot') || '';
+  // ?new=1 (the landing page's Connect button until 11/28) and
+  // ?setup=<id> (the parked pane's new-tab CTA) used to open a
+  // key-only door; both now go to sign-up (one door, owner 11/28)
   var _setup = _sp.get('setup') || '';
-  // ?new=1: the landing page's "Connect Follow Up Boss" button. Same
-  // key-only door as the setup entry, without a FUB account id
   var _newDoor = _sp.get('new') === '1';
   function _fubSession(body){
     // parse the body on EVERY status (t_94b6c19d): the server answers
@@ -3694,11 +3694,12 @@ function _paneRender(){
     return;
   }
   // ── the standalone front door (fub standalone, Matt 11/23) ──────
-  // Two token-less doors, both public routes with their own per-IP
-  // buckets: the emailed sign-in link for returning clients, the
-  // API-key connect for new ones (identity comes from Follow Up Boss's
-  // own /v1/identity; the page boots on the one-time code it hands
-  // back). The key is posted and forgotten - never stored here.
+  // ONE DOOR (owner 11/28): signed out, the card offers Sign in and
+  // Create an account and asks for nothing. The API key is asked only
+  // of a signed-in account with no CRM linked yet (identity comes
+  // from Follow Up Boss's own /v1/identity; the page boots on the
+  // one-time code it hands back). The key is posted and forgotten -
+  // never stored here.
   function _fdMsg(id, msg){
     var el = $(id);
     if (!el) return;
@@ -3708,8 +3709,7 @@ function _paneRender(){
   function _fdPost(path, body){
     // credentials ride along: the /api/auth exchanges are cookie-only
     // (client accounts, Card B; Card K moved the door's key connect
-    // onto the mirrored /api/auth path so the session binds there),
-    // and the sign-in door ignores whatever cookie happens to travel
+    // onto the mirrored /api/auth path so the session binds there)
     return fetch(API + path, {
       method: 'POST', credentials: 'include',
       headers: {'Content-Type': 'application/json'},
@@ -3725,50 +3725,10 @@ function _paneRender(){
     btn.disabled = on;
     btn.innerHTML = on ? '<span class="spin-sm"></span>' + label : label;
   }
-  function _wireSignin(){
-    var em = $('fubSigninEmail'), btn = $('fubSigninBtn');
-    if (!em || !btn) return;
-    function go(){
-      var v = (em.value || '').trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) {
-        _fdMsg('fubSigninErr',
-               'Enter the email address on your Hayes Systems account.');
-        return;
-      }
-      _fdMsg('fubSigninErr', '');
-      _fdBusy(btn, true, 'Sending');
-      _fdPost('/api/fub/signin', {email: v}).then(function(r){
-        _fdBusy(btn, false, 'Send sign-in link');
-        // the server answers ok for every well-formed address (no
-        // account oracle); only transport and shape failures differ
-        if (r.status === 429) {
-          _fdMsg('fubSigninErr', (r.j && r.j.message)
-                 || 'Too many requests. Wait a moment and try again.');
-          return;
-        }
-        if (r.status === 400) {
-          _fdMsg('fubSigninErr', (r.j && r.j.message)
-                 || 'Check the address and try again.');
-          return;
-        }
-        if (r.status !== 200) {
-          _fdMsg('fubSigninErr',
-                 'We could not send the link just now. Try again in a moment.');
-          return;
-        }
-        em.value = '';
-        $('fubSigninOk').classList.remove('hide');
-      });
-    }
-    btn.addEventListener('click', go);
-    em.addEventListener('keydown', function(e){
-      if (e.key === 'Enter') { e.preventDefault(); go(); }
-    });
-    em.addEventListener('input', function(){ _fdMsg('fubSigninErr', ''); });
-  }
   function _wireKeyConnect(){
     var inp = $('fubKeyInput'), btn = $('fubOpenConnect');
-    if (!inp || !btn) return;
+    if (!inp || !btn || inp.dataset.wired) return;
+    inp.dataset.wired = '1';
     function go(){
       var v = (inp.value || '').trim();
       if (v.length < 16) {
@@ -3804,44 +3764,21 @@ function _paneRender(){
     });
     inp.addEventListener('input', function(){ _fdMsg('fubKeyErr', ''); });
   }
-  if ((_setup && /^[A-Za-z0-9_-]{1,64}$/.test(_setup)) || _newDoor) {
-    // SETUP ENTRY (pane front door t_94b6c19d): the new tab the pane's
-    // CTA opened, or the landing page's Connect button (?new=1). No Hayes
-    // client yet, no page token: the key connect IS the front door
-    // (fub standalone 11/23 - the OAuth popup this used to open dies on
-    // FUB's sign-in for Google users; the key path is the same door the
-    // listing sends people to).
+  if (_newDoor || _setup) {
+    // account first, the key after sign-in. Sign-up lands back here
+    // signed in, and the no-CRM card below asks for the key then.
     window.__LIVE_BOOT = false;
     window.__DEMO_LOCKED = true;
-    document.body.classList.add('boot-loading');
-    document.getElementById('bootSpinner').classList.add('hide');
-    ['heroBand','spine','tabsCard','actRow'].forEach(function(id){
-      var el = $(id); if (el) el.classList.add('hide');
-    });
-    $('fubOpenCard').classList.remove('hide');
-    $('fubOpenTitle').textContent = 'Connect Follow Up Boss';
-    $('fubOpenBody').textContent = 'Paste your Follow Up Boss API key to'
-      + ' connect. Nothing is installed in your account.';
-    // the visitor JUST came from FUB: no sign-in row here - the key
-    // row is the one action (open signup: no create-account line
-    // either, the visitor already has a CRM)
-    $('fubSigninWrap').classList.add('hide');
-    $('fubSignupLine').classList.add('hide');
-    $('fubKeyDiv').classList.add('hide');
-    $('fubKeyHead').textContent = 'Your API key';
-    $('fubKeyHelp').innerHTML = 'In Follow Up Boss, open <b>Admin</b>,'
-      + ' then <b>API</b>, then <b>Generate a new key</b>. Paste it here.';
-    $('fubOpenConnect').classList.remove('btn-ghost');
-    $('fubOpenConnect').classList.add('btn-primary');
-    _wireKeyConnect();
+    location.replace('/signup.html');
     return;
   }
   // BARE VISIT (client accounts, Card B, BRIEF 5.7): the account session
-  // is asked first. Signed out: the front door exactly as today. Signed
-  // in: POST /api/auth/fub-session exchanges the session for the 4-part
-  // page token and the panel boots on it. A 404/409 answer is the front
-  // door plus the server's own message; anything else falls to the
-  // front door too. The boot parks on the loading spinner (the
+  // is asked first. Signed out: the door with Sign in / Create an
+  // account, nothing else. Signed in: POST /api/auth/fub-session
+  // exchanges the session for the 4-part page token and the panel
+  // boots on it. A 404 (no CRM linked) is the key card; a 409, a dead
+  // session or anything else is the door plus the server's own message.
+  // The boot parks on the loading spinner (the
   // paint-park at the bottom of this script) until the answer lands.
   function _frontDoor(msg){
     window.__LIVE_BOOT = false;
@@ -3853,7 +3790,15 @@ function _paneRender(){
       var el = $(id); if (el) el.classList.add('hide');
     });
     _fdMsg('fubOpenNote', msg || '');
-    _wireSignin();
+  }
+  function _keyDoor(){
+    // signed in, no CRM linked yet: the key box is the one action. The
+    // sign-in links are hidden (they are already signed in)
+    $('fubSigninWrap').classList.add('hide');
+    $('fubKeyWrap').classList.remove('hide');
+    $('fubOpenTitle').textContent = 'Connect Follow Up Boss';
+    $('fubOpenBody').textContent = 'Paste your Follow Up Boss API'
+      + ' key to connect it to this sign-in.';
     _wireKeyConnect();
   }
   function _accountSessionBoot(again){
@@ -3877,22 +3822,14 @@ function _paneRender(){
           }
           if (fr.status === 404) {
             // open signup (Card H): signed in with no CRM linked. The
-            // server's message explains it; the sign-in-link box and
-            // the create-account line are hidden (they are already
-            // signed in) and the key box stays: connecting the key is
-            // what binds this sign-in to the account (Card K: through
-            // the mirrored /api/auth door, the cookie rides it). The
-            // card copy describes what is on screen (Card K, closing
-            // VERDICT-OPEN-SIGNUP-VISUAL OPEN 1; provisional, the
-            // owner rewrites it): same title pattern as the from-FUB
-            // variant above, its own body, and the signed-out door
-            // below keeps its own copy untouched.
+            // server's message explains it; the sign-in links are
+            // hidden (they are already signed in) and the key box is
+            // the one action: connecting the key is what binds this
+            // sign-in to the account (Card K: through the mirrored
+            // /api/auth door, the cookie rides it). Provisional card
+            // copy, the owner rewrites it.
             _frontDoor((fr.j && fr.j.message) || '');
-            $('fubSigninWrap').classList.add('hide');
-            $('fubSignupLine').classList.add('hide');
-            $('fubOpenTitle').textContent = 'Connect Follow Up Boss';
-            $('fubOpenBody').textContent = 'Paste your Follow Up Boss API'
-              + ' key to connect it to this sign-in.';
+            _keyDoor();
             return;
           }
           if (fr.status === 409) {
