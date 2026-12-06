@@ -16,6 +16,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 .card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:34px 36px;box-shadow:0 10px 30px rgba(17,24,39,.06)}
 h1{font-weight:700;font-size:21px;color:var(--tx);letter-spacing:-.01em}
 .sub{font-size:14px;color:#4b5563;margin:6px 0 22px}
+.callout{background:#eef5ff;border:1px solid #c9defc;border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px;font-size:13px;color:#1f2937;line-height:1.55;margin:0 0 20px}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .field input{width:100%;padding:11px 13px;border:1px solid var(--bd);border-radius:8px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--tx);background:#fff}
@@ -46,9 +47,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .foot{border-top:1px solid #e5e7eb;margin:22px 0 0;padding-top:16px;font-size:13px;color:var(--mut);line-height:1.6}
 .sbx-note{background:#fff7e0;border:1px solid #f3d68a;border-left:4px solid #E8A13A;border-radius:10px;padding:12px 16px;font-size:13px;color:#7a5a0d;line-height:1.55;margin:0 0 18px}
 .sbx-note a{color:#7a5a0d;font-weight:700}
-.badticket{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:14px 16px;margin:0 0 18px}
-.badticket .badmsg{font-size:14px;font-weight:600;color:#b91c1c}
-.badticket .badlinks{font-size:13px;color:#4b5563;margin-top:6px}
 .success{background:#e8f9ee;border:1px solid #bbf7d0;border-radius:10px;padding:16px 18px}
 .success .t{font-size:15px;font-weight:700;color:#15803d}
 .success .d{font-size:13.5px;color:#374151;margin-top:4px;line-height:1.6}
@@ -70,12 +68,11 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   <h1>Sign in to Hayes Systems</h1>
   <p class="sub">Use the email and password on your Hayes Systems
   account.</p>
-  <!--SBX-HINT-->
-  <div id="badTicket" class="badticket hide">
-    <p class="badmsg">That link is no longer valid. Sign in with your password instead.</p>
-    <p class="badlinks">Back to <a href="login.html">sign in</a> &middot;
-    <a href="forgot.html">forgot your password</a></p>
+  <div class="callout">
+    <strong>GoHighLevel client?</strong> You don't need an account here:
+    the app lives in <a href="ghl-app.html">your GoHighLevel</a>.
   </div>
+  <!--SBX-HINT-->
   <form id="authForm" novalidate>
     <div class="field"><label for="email">Email</label>
       <input id="email" type="email" autocomplete="email"
@@ -111,24 +108,10 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   var em = $('email'), pw = $('password');
   var btn = $('submitBtn');
 
-  // A sign-in link ticket on the URL is consumed the moment the page
-  // opens: success carries the user straight through. Links already
-  // in someone's inbox keep working; no page sends new ones (one
-  // door, owner 11/28: the password is the way in).
-  var t = params.get('ticket') || '';
-  if (t) {
-    post('/api/auth/consume', {ticket: t}).then(function(r){
-      if (r.status === 200 && r.j && r.j.ok) { goto(next(r.j.next)); return; }
-      if (r.status === 400) { badTicket(); return; }
-      if (r.status === 403) {
-        show('authErr', (r.j && r.j.message)
-             || 'Your sign-in is not active.');
-        return;
-      }
-      fail(r);
-    });
-  }
-
+  // The mailed sign-in link is RETIRED (owner 12/1: "why do they need
+  // an email to sign in when they can just visit the site" - they
+  // don't). The password is the way in; the only mailed link left is
+  // the password reset.
   function signIn(){
     var v = (em.value || '').trim();
     if (!v || !pw.value) {

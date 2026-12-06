@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayes Systems | Lead Reactivation for Real Estate Teams</title>
+<meta name="description" content="We revive the dormant leads already sitting in your CRM. Email outreach and opt-in AI voice calls. Pay per booked appointment, no-shows refunded.">
+<link rel="canonical" href="https://www.hayessystems.com/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1122">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Hayes Systems",
+  "url": "https://www.hayessystems.com/",
+  "logo": "https://www.hayessystems.com/favicon-512.png",
+  "description": "Lead reactivation for real estate teams. We revive the dormant leads already sitting in your CRM with email outreach and opt-in AI voice calls. Pay per booked appointment."
+}
+</script>
+<style>
+/* Home page in the landing page's look: navy hero into an azure gradient,
+   ice call to action, Poppins display type, white cards, system UI body copy. */
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url('fonts/Poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('fonts/Poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-display:swap;src:url('fonts/Poppins-800.woff2') format('woff2')}
+:root{
+  --navy:#0A1122; --navy-2:#0B1E45; --azure:#0487FF; --azure-deep:#1668DE;
+  --powder:#B9D9F6; --ice:#BEEFFA; --cyan:#1FB9E6; --cyan-lt:#8DE1FF;
+  --violet:#8B7BFF; --gold:#D9A441; --ink:#0A1122; --ink-2:#334155; --mut:#64748B;
+  --line:#E2E8F0; --soft:#F3F7FC; --ok:#16A34A;
+  --disp:'Poppins',-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.disp{font-family:var(--disp)}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,62px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p{font-size:16px;color:var(--ink-2);text-wrap:pretty}
+.eyebrow{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azure-deep);display:block}
+a.tx{color:var(--azure-deep);font-weight:600;padding:5px 0}
+a.tx:hover{text-decoration:underline}
+section[id]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--azure-deep);outline-offset:2px}
+.nav :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:#fff}
+/* nav */
+.nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.lockup{display:flex;align-items:center;gap:12px;flex:none}
+.lockup .mark-art{width:36px;height:39px}
+.lockup .divider{width:1px;height:34px;background:var(--gold);opacity:.6}
+.lockup .words{display:flex;flex-direction:column}
+.lockup .hayes-art{width:110px;height:23.7px;color:#fff}
+.lockup .systems{font-family:var(--body);font-size:8.5px;font-weight:500;letter-spacing:.36em;margin-right:-.36em;color:var(--gold);display:flex;align-items:center;gap:7px;margin-top:3px}
+.lockup .systems::before,.lockup .systems::after{content:'';height:1px;background:var(--gold);opacity:.6;flex:1}
+.nav a.link{font-size:14px;color:rgba(255,255,255,.78);font-weight:500;padding:6px 2px;white-space:nowrap}
+.nav a.link:hover{color:#fff}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:14px;padding:11px 18px;border-radius:9px;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-azure{background:var(--azure);color:#fff;white-space:nowrap}
+.nav .btn+.btn{margin-left:10px}
+.btn-ghost-d{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);white-space:nowrap}
+.btn-ghost-d:hover{background:rgba(255,255,255,.06)}
+.btn-ice{background:var(--ice);color:var(--navy);padding:0 24px;font-size:16px;border-radius:10px;white-space:nowrap}
+.btn .ar{display:block;flex:none;transition:transform .15s}
+.btn:hover .ar{transform:translateX(3px)}
+/* hamburger and its dropdown (the script is unchanged) */
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:9px;cursor:pointer;flex:none}
+.nav-toggle span{display:block;height:2px;width:100%;background:#fff;border-radius:2px}
+.mobile-menu{display:none;flex-direction:column;gap:2px;padding:6px 28px 20px;background:var(--navy);border-top:1px solid rgba(255,255,255,.08)}
+.mobile-menu a.link{display:flex;align-items:center;min-height:24px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mobile-menu .btn{margin-top:16px}
+/* billing note: one quiet line, shown only with ?billing= */
+.billing-note{background:var(--soft);border-bottom:1px solid var(--line)}
+.billing-note p{max-width:1180px;margin:0 auto;padding:11px 28px;font-size:14px;color:var(--ink-2);text-align:center}
+/* hero: navy into powder, app picture on the right; the works-with strip follows the campaign panel */
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 34%,var(--azure-deep) 80%,#5E9FE3 92%,var(--powder) 100%);color:#fff;padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:1600px;height:1200px;left:50%;transform:translateX(-50%);top:-380px;background:radial-gradient(closest-side,rgba(141,225,255,.17),rgba(141,225,255,.055) 55%,rgba(141,225,255,0) 78%);pointer-events:none}
+.hero .eyebrow{color:rgba(255,255,255,.84)}
+.hero h1{margin:18px 0 16px;font-size:clamp(34px,3.9vw,50px)}
+.hero h1 .accent{color:var(--ice)}
+.lede{font-size:18px;color:rgba(255,255,255,.84);max-width:540px;text-wrap:pretty}
+.center-col{text-align:center;display:flex;flex-direction:column;align-items:center}
+.center-col .lede{max-width:620px}
+.hero-shot{width:min(100%,880px);margin-top:46px}
+.hero-shot img{box-shadow:0 40px 90px rgba(2,16,50,.5),0 0 0 1px rgba(255,255,255,.14)}
+.center-col .router-grid{margin-top:34px}
+.cta-row .btn{height:54px;font-size:16px}
+.router-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;position:relative;z-index:1}
+@media(max-width:980px){.router-grid{grid-template-columns:minmax(0,1fr);margin-top:34px}}
+.plat{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 30px;flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(2,16,50,.28)}
+.plat-head{display:flex;flex-direction:column;align-items:center;gap:4px}
+.plat-icons{display:flex;align-items:center;justify-content:center;gap:18px;min-height:36px}
+.plat-icons img{height:auto;max-height:34px;max-width:112px;width:auto}
+.plat-icons img[src$=".svg"]{height:30px}
+.plat-head img{height:36px;width:auto}
+.plat-head h3{font-size:19px}
+.plat p{color:var(--ink-2);font-size:15px;line-height:1.6}
+.plat .btn{margin-top:auto}
+.shot{position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;background:#f6f6f6;box-shadow:0 40px 90px rgba(2,16,50,.5),0 0 0 1px rgba(255,255,255,.14)}
+.tag{position:absolute;bottom:-13px;right:18px;background:var(--ice);color:var(--navy);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(2,16,50,.25)}
+/* works-with strip under the campaign panel, on white: dark art reads without tiles */
+.works.crm{margin-top:18px;padding-top:0;border-top:0}
+.tile{display:inline-flex;align-items:center;justify-content:center;height:64px}
+.tile img{display:block;width:auto}
+/* 981 and up: both rows share one label column, so the tiles and the CRM names start on one line */
+@media(min-width:981px){.works.cal{gap:12px 28px}.works.cal .tile~.tile{margin-left:28px}}
+/* 981 to 1100: less room, so the CRM gaps close from 28 to 24 and the names still hold one line */
+/* the two logo files carry flaws of their own (a gray box behind GoHighLevel, a dark rule above and under Calendly); the strip uses clean copies, see NOTES.md */
+.works .name{font-size:16px;font-weight:600;color:var(--ink)}
+.works .name .lt{font-weight:400;color:var(--ink-2)}
+.works .note{font-size:14px;color:var(--ink-2)}
+/* service points: one white panel straddling the hero's bottom edge */
+.after{margin-top:-150px;position:relative;z-index:2}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(10,17,34,.12);overflow:hidden}
+/* sections: white and soft bands alternate */
+section{padding:76px 0}
+section.soft{background:var(--soft)}
+.sec-h{max-width:640px;margin-bottom:36px}
+.sec-h .eyebrow{display:block;margin-bottom:10px}
+.sec-h p{margin-top:10px}
+.card h3{font-weight:700;font-size:18px;margin-bottom:6px}
+.card p{font-size:15px}
+.step h3{font-weight:700;font-size:18px;margin-bottom:6px}
+.step p{font-size:15px}
+/* FAQ: native details, no script */
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+details{background:#fff;border:1px solid var(--line);border-radius:14px}
+summary{font-family:var(--disp);font-weight:600;font-size:16px;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 22px}
+summary svg{margin-top:4px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px;height:18px;stroke:var(--azure);fill:none;stroke-width:2.4;stroke-linecap:round;transition:transform .2s;flex:none}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 22px 18px;font-size:15px}
+details p a{text-decoration:underline;padding:5px 0}
+/* apps */
+.app{display:flex;flex-direction:column;align-items:flex-start}
+.app p{flex:1}  /* the paragraph grows, so the button and link line up across both cards */
+.app .btn{margin-top:18px;white-space:normal;text-align:left}
+.app .tx{display:flex;align-items:center;min-height:24px;margin-top:12px;font-size:15px;padding:0}
+/* footer */
+footer{background:var(--navy);color:rgba(255,255,255,.72);padding:44px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px 28px;flex-wrap:wrap}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;font-size:14px;font-weight:500;color:#fff;white-space:nowrap}
+.footer-links a:hover{text-decoration:underline}
+.footer-legal{color:rgba(255,255,255,.62);font-size:13px;line-height:1.6;max-width:560px;margin-top:18px}
+.footer-legal a{color:#fff;text-decoration:underline;padding:5px 0}
+/* line breaks: no single-word last lines; shorter blocks balanced */
+h1,h2,h3,p,li{text-wrap:pretty}
+h1,h2,h3,.sec-h p,.plat p,.footer-legal,details p,.eyebrow{text-wrap:balance}
+.step p{text-wrap:pretty}  /* step text is balanced only where it is short (one column, or wide three columns) */
+@media(min-width:1101px){.works-label{min-width:272px}}  /* label column: the tiles and the CRM names start on one line */
+@media(min-width:1101px){.footer-legal{max-width:760px}}
+@media(max-width:980px){.works.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.works.cal .works-label{grid-column:1/-1}.works.cal .tile{width:100%}.tile img{max-width:100%;max-height:36px;width:auto;height:auto}}  /* logo tiles: one row of four, bounded by height */
+@media(max-width:480px){.works.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:481px) and (max-width:980px){.step p{text-wrap:balance}}
+@media(min-width:1150px){.step p{text-wrap:balance}}
+/* breakpoints as in the landing page */
+@media(max-width:1100px){
+  .shot{max-width:736px}
+  .hero h1{font-size:clamp(34px,4.6vw,62px)}
+  .hero{padding-bottom:96px}
+  .nav .wrap a.link{display:none}
+  .nav-toggle{display:flex}
+  .mobile-menu.open{display:flex}
+}
+@media(max-width:980px){
+  .faq-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .nav .wrap{gap:12px;height:62px}
+  .nav .nav-cta,.nav .nav-login{display:none}
+  .lockup{gap:9px}
+  .lockup .mark-art{width:30px;height:33px}
+  .lockup .divider{display:none}
+  .lockup .hayes-art{width:92px;height:19.8px}
+  .lockup .systems{font-size:8px;letter-spacing:.3em;margin-right:-.3em}
+  .hero{padding:52px 0 72px}
+}
+@media(max-width:640px){section{padding:60px 0}}
+@media(max-width:480px){.svc{grid-template-columns:minmax(0,1fr)}.svc li{padding:14px 20px}.card{padding:20px}}
+@media(max-width:360px){.btn-ice{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn .ar,summary svg{transition:none}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'86 216 226 247'%3E%3Cpath fill%3D'%23EDE8DD' fill-rule%3D'evenodd' d%3D'M 91.178 226.685 C 91.381 227.739, 93.189 228.800, 96.007 229.519 C 102.422 231.155, 104.735 232.613, 106.740 236.280 C 108.387 239.294, 108.500 245.994, 108.500 341.044 C 108.500 437.233, 108.405 442.733, 106.696 445.342 C 104.359 448.908, 99.854 451.608, 94.926 452.396 C 92.398 452.800, 91 453.554, 91 454.512 C 91 455.801, 95.679 456, 126 456 C 155.476 456, 161 455.777, 161 454.588 C 161 453.714, 159.437 452.912, 156.898 452.483 C 150.864 451.463, 147.202 447.644, 145.995 441.114 C 145.448 438.151, 145 421.435, 145 403.966 L 145 372.205 171.186 352.436 C 185.588 341.563, 197.850 332.685, 198.436 332.707 C 199.021 332.729, 210.750 341.184, 224.500 351.495 C 238.250 361.806, 250.063 370.461, 250.750 370.728 C 252.673 371.475, 252.539 440.775, 250.606 445.401 C 248.894 449.498, 245.686 451.858, 240.750 452.652 C 238.532 453.009, 237 453.816, 237 454.628 C 237 455.764, 242.852 456, 271 456 C 300.361 456, 305 455.798, 305 454.519 C 305 453.705, 303.762 452.764, 302.250 452.429 C 293.343 450.457, 291.118 448.963, 288.949 443.498 C 288.055 441.245, 287.786 415.728, 287.867 340.748 C 287.958 255.964, 288.192 240.475, 289.427 237.520 C 291.098 233.520, 295.839 230.248, 301.250 229.360 C 304.029 228.904, 305 228.260, 305 226.872 C 305 225.078, 303.526 225, 269.500 225 C 234.667 225, 234 225.038, 234 227 C 234 228.510, 234.674 229.005, 236.750 229.022 C 238.262 229.034, 241.432 229.921, 243.793 230.992 C 247.142 232.512, 248.518 233.918, 250.052 237.384 C 251.940 241.652, 252.007 244.026, 251.758 298.024 L 251.500 354.222 234 340.956 C 224.375 333.660, 212.612 324.610, 207.861 320.845 C 203.110 317.080, 198.933 314, 198.580 314 C 198.226 314, 186.364 322.994, 172.219 333.987 C 158.073 344.981, 146.146 353.981, 145.713 353.987 C 145.280 353.994, 145.056 328.688, 145.215 297.750 C 145.471 247.812, 145.690 241.088, 147.168 237.828 C 149.141 233.477, 152.499 231.071, 158.849 229.461 C 161.717 228.734, 163.624 227.652, 163.823 226.641 C 164.118 225.144, 160.937 225, 127.500 225 C 93.676 225, 90.878 225.130, 91.178 226.685 '/%3E%3Cpath fill%3D'%23D9A441' fill-rule%3D'evenodd' d%3D'M 179 388 L 179 396 187 396 L 195 396 195 388 L 195 380 187 380 L 179 380 179 388  M 202 388 L 202 396 210 396 L 218 396 218 388 L 218 380 210 380 L 202 380 202 388  M 179.210 411.250 L 179.500 419.500 187 419.500 L 194.500 419.500 194.790 411.250 L 195.081 403 187 403 L 178.919 403 179.210 411.250  M 202 411.542 L 202 420.084 209.750 419.792 L 217.500 419.500 217.790 411.250 L 218.081 403 210.040 403 L 202 403 202 411.542 '/%3E%3C/svg%3E">
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="86 216 226 247">
+    <path fill="#EDE8DD" fill-rule="evenodd" d="M 91.178 226.685 C 91.381 227.739, 93.189 228.800, 96.007 229.519 C 102.422 231.155, 104.735 232.613, 106.740 236.280 C 108.387 239.294, 108.500 245.994, 108.500 341.044 C 108.500 437.233, 108.405 442.733, 106.696 445.342 C 104.359 448.908, 99.854 451.608, 94.926 452.396 C 92.398 452.800, 91 453.554, 91 454.512 C 91 455.801, 95.679 456, 126 456 C 155.476 456, 161 455.777, 161 454.588 C 161 453.714, 159.437 452.912, 156.898 452.483 C 150.864 451.463, 147.202 447.644, 145.995 441.114 C 145.448 438.151, 145 421.435, 145 403.966 L 145 372.205 171.186 352.436 C 185.588 341.563, 197.850 332.685, 198.436 332.707 C 199.021 332.729, 210.750 341.184, 224.500 351.495 C 238.250 361.806, 250.063 370.461, 250.750 370.728 C 252.673 371.475, 252.539 440.775, 250.606 445.401 C 248.894 449.498, 245.686 451.858, 240.750 452.652 C 238.532 453.009, 237 453.816, 237 454.628 C 237 455.764, 242.852 456, 271 456 C 300.361 456, 305 455.798, 305 454.519 C 305 453.705, 303.762 452.764, 302.250 452.429 C 293.343 450.457, 291.118 448.963, 288.949 443.498 C 288.055 441.245, 287.786 415.728, 287.867 340.748 C 287.958 255.964, 288.192 240.475, 289.427 237.520 C 291.098 233.520, 295.839 230.248, 301.250 229.360 C 304.029 228.904, 305 228.260, 305 226.872 C 305 225.078, 303.526 225, 269.500 225 C 234.667 225, 234 225.038, 234 227 C 234 228.510, 234.674 229.005, 236.750 229.022 C 238.262 229.034, 241.432 229.921, 243.793 230.992 C 247.142 232.512, 248.518 233.918, 250.052 237.384 C 251.940 241.652, 252.007 244.026, 251.758 298.024 L 251.500 354.222 234 340.956 C 224.375 333.660, 212.612 324.610, 207.861 320.845 C 203.110 317.080, 198.933 314, 198.580 314 C 198.226 314, 186.364 322.994, 172.219 333.987 C 158.073 344.981, 146.146 353.981, 145.713 353.987 C 145.280 353.994, 145.056 328.688, 145.215 297.750 C 145.471 247.812, 145.690 241.088, 147.168 237.828 C 149.141 233.477, 152.499 231.071, 158.849 229.461 C 161.717 228.734, 163.624 227.652, 163.823 226.641 C 164.118 225.144, 160.937 225, 127.500 225 C 93.676 225, 90.878 225.130, 91.178 226.685 "/>
+    <path fill="#D9A441" fill-rule="evenodd" d="M 179 380 L 195 380 L 195 396 L 179 396 Z M 202 380 L 218 380 L 218 396 L 202 396 Z M 179 403 L 195 403 L 195 419 L 179 419 Z M 202 403 L 218 403 L 218 419 L 202 419 Z"/>
+  </symbol>
+  <symbol id="word-hayes" viewBox="403 253 542 117">
+    <path fill="currentColor" fill-rule="evenodd" d="M 903.081 257.535 C 896.115 259.477, 891.993 262.065, 887.205 267.504 C 882.631 272.701, 881 277.536, 881 285.899 C 881 298.025, 887.429 305.700, 907.782 317.871 C 927.152 329.454, 932.034 334.939, 932.238 345.345 C 932.559 361.697, 914.983 370.796, 898.348 362.890 C 892.585 360.151, 885.445 352.174, 881.818 344.424 C 880.139 340.837, 878.651 338.036, 878.512 338.201 C 878.372 338.365, 878.537 343.895, 878.879 350.489 C 879.447 361.449, 879.672 362.507, 881.500 362.814 C 882.600 362.999, 887.100 364.549, 891.500 366.259 C 898.576 369.008, 900.713 369.374, 910 369.425 C 922.225 369.491, 926.925 367.875, 934.312 361.066 C 940.603 355.268, 943.394 348.458, 943.356 339 C 943.298 324.418, 936.269 316.238, 912.500 303.093 C 897.459 294.775, 892.068 288.450, 892.022 279.066 C 891.968 268.224, 899.980 260.610, 911.408 260.643 C 921.973 260.673, 930.285 266.634, 935.896 278.205 L 938.949 284.500 938.967 279.500 C 939.001 270.410, 937.766 260.911, 936.602 261.310 C 935.996 261.518, 932.464 260.661, 928.754 259.405 C 919.646 256.322, 909.963 255.617, 903.081 257.535  M 593.444 260.750 C 592.574 262.813, 587.215 275.750, 581.537 289.500 C 562.629 335.282, 552.978 357.341, 550.342 360.796 C 548.907 362.678, 545.880 365.059, 543.616 366.087 L 539.500 367.956 554.500 367.888 C 565.050 367.840, 568.586 367.554, 566.419 366.925 C 561.927 365.621, 559.516 362.497, 559.659 358.166 C 559.726 356.150, 562.140 348.762, 565.025 341.750 L 570.270 329 592.385 329.028 L 614.500 329.056 619.263 341.278 C 626.305 359.350, 626.423 359.777, 625.124 362.627 C 624.505 363.985, 622.536 365.733, 620.749 366.509 C 617.793 367.795, 619.121 367.923, 635.500 367.939 L 653.500 367.956 649.346 366.070 C 646.506 364.780, 644.390 362.810, 642.657 359.842 C 640.013 355.315, 611.903 290.023, 600.427 261.754 C 598.027 255.843, 595.659 255.503, 593.444 260.750  M 408.718 260.326 C 415.887 262.942, 415.469 259.891, 415.778 311.896 C 415.957 342.016, 415.692 359.679, 415.036 361.406 C 414.387 363.113, 412.464 364.795, 409.757 366.024 L 405.500 367.956 423 367.956 L 440.500 367.956 436.480 366.130 C 430.321 363.332, 430 361.863, 430 336.453 L 430 314 462.051 314 L 494.103 314 493.801 337.474 C 493.507 360.366, 493.444 361.005, 491.224 363.224 C 489.973 364.476, 487.498 366.028, 485.724 366.674 C 483.048 367.648, 485.558 367.848, 500.500 367.848 C 516.037 367.848, 518.029 367.678, 515.055 366.603 C 513.161 365.919, 510.686 364.120, 509.555 362.606 C 507.551 359.921, 507.500 358.709, 507.500 313.500 C 507.500 268.291, 507.551 267.079, 509.555 264.394 C 510.686 262.880, 513.161 261.081, 515.055 260.397 C 518.041 259.318, 516.166 259.147, 501 259.115 C 485.653 259.083, 483.869 259.241, 486.500 260.403 C 493.317 263.411, 493.466 263.968, 493.821 287.603 L 494.142 309 462.071 309 L 430 309 430 288.547 C 430 265.309, 430.392 263.636, 436.480 260.870 L 440.500 259.044 423 259.098 C 408.401 259.143, 406.033 259.347, 408.718 260.326  M 656.541 260.880 C 662.577 263.621, 664.964 266.835, 687.422 302.445 L 698.109 319.389 697.804 340.169 C 697.510 360.254, 697.424 361.025, 695.224 363.224 C 693.973 364.476, 691.498 366.028, 689.724 366.674 C 687.048 367.648, 689.558 367.848, 704.500 367.848 C 719.442 367.848, 721.952 367.648, 719.276 366.674 C 717.502 366.028, 715.027 364.476, 713.776 363.224 C 711.572 361.019, 711.489 360.264, 711.162 339.343 L 710.825 317.739 724.662 294.722 C 739.208 270.528, 745.782 262.251, 752 260.302 C 754.896 259.394, 752.910 259.193, 740.500 259.141 C 726.915 259.084, 725.799 259.208, 728.671 260.458 C 732.915 262.304, 734.335 265.125, 733.161 269.378 C 732.653 271.220, 727.834 280.326, 722.454 289.614 C 717.073 298.901, 711.957 307.735, 711.085 309.244 C 710.213 310.753, 709.275 311.985, 709 311.983 C 708.031 311.975, 682.022 269.245, 681.854 267.385 C 681.475 263.200, 682.145 261.841, 685.250 260.491 C 688.208 259.205, 686.881 259.077, 670.500 259.061 L 652.500 259.044 656.541 260.880  M 774.581 260.075 C 776.276 260.567, 778.526 261.923, 779.581 263.089 C 781.406 265.105, 781.514 267.485, 781.779 311.827 C 781.986 346.301, 781.747 359.198, 780.861 361.335 C 780.094 363.188, 778.201 364.876, 775.582 366.042 C 771.545 367.839, 771.916 367.859, 809.530 367.929 L 847.560 368 849.301 357.750 C 850.259 352.113, 851.316 346.375, 851.651 345 C 852.012 343.518, 850.623 344.990, 848.238 348.617 C 844.160 354.818, 840.334 358.299, 834 361.572 C 831.186 363.026, 827.378 363.466, 814.577 363.814 C 800.057 364.210, 798.537 364.088, 797.327 362.433 C 796.314 361.047, 796 355.084, 796 337.213 L 796 313.808 809.797 314.154 C 825.650 314.552, 827.929 315.428, 831.062 322.328 L 832.956 326.500 832.956 312 L 832.956 297.500 831.115 301.500 C 828.107 308.033, 825.332 309, 809.596 309 L 796 309 796 286 L 796 263 811.322 263 C 822.657 263, 827.849 263.411, 831.276 264.579 C 836.575 266.384, 842.120 271.924, 844.095 277.385 C 844.814 279.373, 845.671 281, 845.999 281 C 846.616 281, 845.405 265.246, 844.482 261.250 L 843.962 259 807.731 259.090 C 784.641 259.148, 772.618 259.505, 774.581 260.075  M 591.341 277.607 C 590.952 278.648, 586.666 289.127, 581.817 300.893 C 576.968 312.660, 573 322.672, 573 323.143 C 573 323.615, 581.823 324, 592.607 324 C 607.894 324, 612.103 323.725, 611.712 322.750 C 606.567 309.953, 592.684 276.398, 592.413 276.107 C 592.212 275.891, 591.729 276.566, 591.341 277.607 "/>
+  </symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Page">
+  <div class="wrap">
+    <a class="lockup" href="#top">
+      <svg class="mark-art"><use href="#mark"/></svg>
+      <span class="divider"></span>
+      <span class="words">
+        <svg class="hayes-art"><use href="#word-hayes"/></svg>
+        <span class="systems">SYSTEMS</span>
+      </span>
+    </a>
+    <a class="link" href="#live">The app</a>
+    <a class="link" href="#faq">FAQ</a>
+    <span class="sp"></span>
+    <a class="btn btn-ghost-d nav-login" href="/login.html">Log in</a>
+    <a class="btn btn-azure nav-cta" href="/signup.html">Get started</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a class="link" href="#live">The app</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn btn-ghost-d" href="/login.html">Log in</a>
+    <a class="btn btn-azure" href="/signup.html">Get started</a>
+  </div>
+</nav>
+
+<div class="billing-note" id="billing-note" hidden>
+  <p id="billing-note-text"></p>
+</div>
+
+<header class="hero">
+  <div class="wrap center-col">
+    <span class="eyebrow">Lead reactivation for real estate teams</span>
+    <h1>The cheapest leads you'll ever work are the ones <span class="accent">you already paid for.</span></h1>
+    <p class="lede">We work the old leads sitting in your CRM: consented calls and emails that book appointments straight onto your calendar. Every step shows in the app. You pay one fee, only for the appointments that land.</p>
+    <figure class="shot hero-shot">
+      <span class="tag" aria-hidden="true">Sample data</span>
+      <img src="../../img/fub-app-panel.webp" width="2000" height="1484" fetchpriority="high" alt="Sample data in the Hayes Systems app during a running campaign: status and dates, leads, outreach completion, emails, appointments, cost to date, the four campaign steps and the appointments list.">
+    </figure>
+    <div class="router-grid">
+      <div class="plat">
+        <div class="plat-head">
+          <img src="fub-logo-trim.png" alt="Follow Up Boss" height="34">
+          <h3>Follow Up Boss</h3>
+        </div>
+        <p>Connect in one sign-in. Your list is read, the campaign runs, and every reply, booking and logged call lands back on the lead's timeline in your FUB.</p>
+        <a class="btn btn-azure" href="/signup.html">Connect Follow Up Boss <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="plat">
+        <div class="plat-head">
+          <img src="ghl-logo-trim.png" alt="GoHighLevel" height="30">
+          <h3>GoHighLevel</h3>
+        </div>
+        <p>Install the app in your GoHighLevel. Campaigns launch and report in your sidebar, your calendar books the calls, and billing lives where you already look.</p>
+        <a class="btn btn-azure" href="/ghl-app.html">Open the GoHighLevel app <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+          <div class="plat">
+        <div class="plat-icons">
+          <img src="hubspot-mark.png" alt="HubSpot" height="28">
+          <img src="kvcore-logo.png" alt="kvCORE" height="32">
+          <img src="pipedrive-logo.svg" alt="Pipedrive" height="24">
+        </div>
+        <div class="plat-head">
+          <h3>Another CRM, or CSV</h3>
+        </div>
+        <p>Paste an API key for kvCORE, HubSpot or Pipedrive, or upload your list as a CSV. The campaign reads your contacts from there and books appointments on the calendar you already use.</p>
+        <a class="btn btn-azure" href="/signup.html">Create an account <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+</div>
+  </div>
+</header>
+
+
+
+<section id="live">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">The running campaign</span>
+      <h2>One campaign, one fee.</h2>
+      <p>Appointments land on your calendar, a weekly invoice covers the week you're in, the remainder bills at closeout, and the report wraps it all up. Everything shows in the app.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="soft">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions agents ask.</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>What does it cost?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>You pay one fee for appointments that land on your calendar. No per-minute charges, credits or surcharges. One campaign, one weekly invoice, and the final remainder at closeout.</p></details>
+      <details><summary>Who's calling my leads?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>A voice agent places the calls, and only to leads who gave written consent. When someone answers, an agent takes the call, and the booking lands on your calendar within minutes.</p></details>
+      <details><summary>What happens to my CRM data?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>We read your list and never modify it. Replies, bookings and logged calls appear on the lead's timeline in your own platform, and every connection is revoked at closeout.</p></details>
+      <details><summary>Can I stop a campaign?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Anytime, from the app. Pause holds your place, stop ends the campaign with an invoice for the week you're in and a closeout report of everything that ran.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="lockup" href="#top">
+        <svg class="mark-art"><use href="#mark"/></svg>
+      <span class="divider"></span>
+      <span class="words">
+        <svg class="hayes-art"><use href="#word-hayes"/></svg>
+        <span class="systems">SYSTEMS</span>
+      </span>
+      </a>
+      <div class="footer-links">
+        <a href="#live">The app</a><a href="#faq">FAQ</a><a href="/how-it-works.html">The Process</a><a href="/about.html">About</a><a href="/compliance.html">Compliance</a><a href="/privacy.html">Privacy</a><a href="/cancellation.html">Cancellation</a><a href="mailto:Matt@hayessystems.com">Contact us</a>
+      </div>
+    </div>
+    <p class="footer-legal">&copy; 2026 Hayes Systems LLC · 28 Main St Unit #137, Westfield, MA 01085. Hayes Systems is a marketing service operating in accordance with applicable telephone regulations (TCPA), placing calls only to leads who have given written consent, with permanent opt-out processing; see our <a href="/compliance.html">compliance page</a>. Performance figures are illustrative ranges from industry benchmarks; individual results vary with database age, source, and quality. Follow-up statistics reflect widely cited industry research (InsideSales/XANT; NAR 2026 Member Profile).</p>
+  </div>
+</footer>
+
+<script>
+// Stripe checkout return: show the client a real message instead of a
+// silent landing on the homepage (the param is one of success/cancelled).
+(function(){
+  var m = window.location.search.match(/[?&]billing=(success|cancelled)/);
+  if (!m) return;
+  var el = document.getElementById('billing-note');
+  var txt = document.getElementById('billing-note-text');
+  if (!el || !txt) return;
+  txt.textContent = (m[1] === 'success')
+    ? 'Your payment details are saved. Your campaign setup continues by email - nothing is charged until appointments land on your calendar.'
+    : 'No problem - the card setup was cancelled. The link in your email works any time you are ready to try again.';
+  el.hidden = false;
+})();
+
+// Mobile nav dropdown
+(function(){
+  var btn = document.getElementById('nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  // close after tapping a link (anchor or page nav)
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+</body>
+</html>

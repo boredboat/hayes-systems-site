@@ -1,0 +1,731 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2264%22%20height=%2264%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23111827%22/%3E%3Crect%20x=%2217%22%20y=%2213%22%20width=%229%22%20height=%2238%22%20rx=%222%22%20fill=%22%23ffffff%22/%3E%3Crect%20x=%2238%22%20y=%2213%22%20width=%229%22%20height=%2238%22%20rx=%222%22%20fill=%22%23ffffff%22/%3E%3Crect%20x=%2217%22%20y=%2228%22%20width=%2230%22%20height=%228%22%20rx=%222%22%20fill=%22%23188bf6%22/%3E%3C/svg%3E"><title>Hayes Systems · Lead Reactivation</title><style>
+/* app.html: the web mount of the GHL app interface (app-proper-2026-12
+   phase 1; phase 2 folded in the FUB key connect when the FUB app page
+   retired). Same tokens and layout family as ghl-app.html: Inter, hero
+   band with metrics, campaign spine, tabs, bottom action row. Boot is
+   the ACCOUNT SESSION (/api/auth/me + /api/portal/whoami), never a
+   page token; the campaign data comes from /api/client/status. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--acc:#188bf6;--acch:#095dc3;--bg:#f6f6f6;--bd:#e5e7eb;--tx:#111827;--mut:#6b7280;--grn:#17d94b;--grnd:#15803d;--grnb:#e8f9ee}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;padding:0 0 50px}
+.bar{background:#fff;border-bottom:1px solid var(--bd);margin-bottom:22px}
+.bar .bin{display:flex;align-items:center;gap:12px;max-width:1000px;margin:0 auto;width:100%;padding:13px 28px}
+.mark{width:28px;height:31px;flex-shrink:0}
+.divider{width:1px;height:24px;background:var(--bd)}
+.bname{font-weight:700;font-size:11px;letter-spacing:.14em;color:var(--tx);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.bar .spacer{flex:1 0 12px;min-width:12px}
+.barlink{font-size:13px;font-weight:600;color:var(--acc);cursor:pointer;text-decoration:none;margin-left:18px;white-space:nowrap;flex:0 0 auto}
+.barlink:hover{color:var(--acch);text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+h1{font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--tx)}
+.muted{font-size:13px;color:var(--mut)}
+.hide{display:none !important}
+[hidden]{display:none !important}
+/* how it works dropdown (same family as ghl-app) */
+.hiw{position:relative;display:flex;align-items:center}
+.hiw-panel{position:absolute;top:calc(100% + 10px);right:0;width:400px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 18px 50px rgba(17,24,39,.16);padding:6px;display:none;z-index:60;max-height:min(520px,calc(100vh - 110px));overflow-y:auto;overscroll-behavior:contain}
+.hiw.open .hiw-panel{display:block}
+.hiw-head{padding:16px 18px 6px;font-size:15px;font-weight:800;color:var(--tx)}
+.hiw-item{padding:12px 18px 6px}
+.hiw-q{font-size:14px;font-weight:700;color:var(--tx);display:flex;align-items:baseline;gap:10px}
+.hiw-q .hiw-n{flex:none;width:21px;height:21px;border-radius:999px;background:#e8f2fe;color:#095dc3;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;transform:translateY(4px)}
+.hiw-a{font-size:14px;color:#374151;line-height:1.62;margin:6px 0 8px 31px}
+.hiw-sep{height:1px;background:#f3f4f6;margin:2px 18px}
+@media (max-width:759px){.hiw{position:static}.bar{position:relative}.hiw-panel{position:absolute;top:100%;left:0;right:0;width:auto;max-width:none;max-height:calc(100vh - 120px);overflow-y:auto;border-radius:0 0 10px 10px}}
+/* hero band */
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.run{background:var(--grnb);color:var(--grnd)}
+.pill.nonepill{background:#f3f4f6;color:#4b5563}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:20px 24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero .state{min-width:210px}
+.hero .state .pillrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hero .sub{font-size:13px;color:var(--mut);margin-top:3px}
+.nums{display:flex;flex:1;justify-content:space-evenly;gap:26px;padding:6px 10px 6px 28px;border-left:1px solid var(--bd);flex-wrap:nowrap}
+.hnum{min-width:0;text-align:center}
+.hnum .num{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--tx);line-height:1.2}
+.hnum .num.good{color:var(--grnd)}
+.hnum .lbl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+@media (max-width:680px){.nums{border-left:none;padding:10px 0 0;flex-wrap:wrap}}
+/* campaign spine */
+.spine{display:flex;align-items:center;margin:16px 0 18px}
+.step{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;color:#9ca3af;font-size:12.5px;font-weight:600;white-space:nowrap}
+.step .d{width:21px;height:21px;border-radius:50%;background:var(--bd);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.step.done .d{background:var(--grn);color:#fff}
+.step.now .d{background:var(--acc);color:#fff}
+.step.now{color:var(--tx)}
+.step .line{flex:1;height:2px;background:var(--bd)}
+.step .line.l-l{margin-right:8px}
+.step .line.l-r{margin-left:8px}
+.step:first-child .l-l,.step:last-child .l-r{visibility:hidden}
+.step.done .line{background:#a7ebbc}
+.step.done + .step .l-l{background:#a7ebbc}
+/* tabs */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--bd);overflow-x:auto;overflow-y:hidden}
+.tab{padding:11px 16px;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-family:'Inter',sans-serif;white-space:nowrap}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tab .ct{background:#f3f4f6;color:var(--mut);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:7px}
+.pane{display:none;background:#fff;border:1px solid var(--bd);border-top:none;border-radius:0 0 10px 10px;padding:4px 0 8px}
+.pane.on{display:block}
+.empty{padding:28px 16px;text-align:center;color:var(--mut);font-size:14px}
+/* action row */
+.actrow{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:10px 18px;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:background .15s}
+.btn-primary{background:var(--acc);color:#fff}
+.btn-primary:hover{background:var(--acch)}
+.btn-primary:disabled{background:#c4cad3;color:#fff;cursor:not-allowed}
+.btn-ghost{background:#fff;border:1px solid #d1d5db;color:var(--acc)}
+.btn-ghost:hover:not(:disabled){border-color:var(--acc)}
+.btn-ghost:disabled{color:#9ca3af;border-color:#e5e7eb}
+.btn:disabled{cursor:not-allowed}
+.cooldown{font-size:13px;color:var(--mut);text-align:center;max-width:520px}
+/* boot spinner */
+#bootSpinner{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
+.spin{width:22px;height:22px;border:3px solid #e8f4fe;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 14px}
+.spin-sm{width:13px;height:13px;border:2px solid #d1d5db;border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;display:inline-block;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* door cards (front door, CRM connect, CSV upload): the ghl-app card family */
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:26px 30px;max-width:640px;margin:0 auto 22px;box-shadow:0 10px 30px rgba(17,24,39,.06)}
+.card h2{font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--tx);margin-bottom:6px}
+.card .cbody{font-size:14px;color:#4b5563;margin-bottom:16px}
+.card label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.card select,.card input[type=text],.card input[type=password],.card input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:8px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--tx);background:#fff}
+.card select:focus,.card input:focus{outline:none;border-color:var(--acc)}
+.card input[readonly]{background:var(--bg);color:var(--mut)}
+.doorrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.err{margin-top:14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;font-size:13.5px;color:#b91c1c}
+.err.ok{background:var(--grnb);border-color:#bbe7c8;color:var(--grnd)}
+.fine{font-size:11.5px;color:var(--mut);margin-top:18px;line-height:1.6}
+.fine a{color:var(--acc);text-decoration:underline}
+.keyhelp{font-size:12.5px;color:var(--mut);margin:6px 0 0;line-height:1.5}
+/* CSV upload (the clients.html upload view, same card family) */
+.drop{margin-top:6px;border:1.5px dashed #d1d5db;border-radius:10px;padding:28px 20px;text-align:center;background:var(--bg);cursor:pointer;transition:border-color .15s}
+.drop:hover{border-color:var(--acc)}
+.drop.has{border-style:solid;border-color:var(--acc)}
+.drop .dt{font-size:15px;font-weight:600}
+.drop .ds{font-size:13px;color:var(--mut);margin-top:4px}
+.audit{margin-top:18px}
+.audit table{width:100%;border-collapse:collapse;margin:8px 0 4px}
+.audit th,.audit td{padding:8px 10px;text-align:left;font-size:14px;border-bottom:1px solid #f3f4f6}
+.audit th{font-weight:600;color:var(--tx);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase}
+.audit td{color:#4b5563}
+.audit td b{color:var(--tx)}
+.audit .small{font-size:13px;color:var(--mut)}
+.agree{display:block;font-size:13.5px;margin:16px 0 4px;color:#4b5563;line-height:1.6;cursor:pointer}
+.agree input{accent-color:var(--acc);width:16px;height:16px;margin-right:9px;vertical-align:-3px}
+.agree a{color:var(--acch);font-weight:600}
+/* scoped to the CSV step: a bare .done here would also hit the spine's
+   .step.done state classes (ghl-app's vocabulary), padding the finished
+   steps 22px 26px and pushing step 4 past the card edge */
+#csvStep3 .done{background:var(--grnb);border:1px solid #bbe7c8;border-radius:10px;padding:22px 26px}
+#csvStep3 .done h2{color:var(--grnd);margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;font-size:13.5px;font-weight:500;border-radius:8px;padding:11px 18px;box-shadow:0 12px 40px rgba(17,24,39,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:calc(100vw - 40px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* phone: the ghl-app.html @media(max-width:760px) plan, ported. app.html
+   is the door a client opens from a login email on their phone, so the
+   phone layout matters more here than it did inside the desktop CRM
+   page. */
+@media(max-width:760px){
+body{padding:0}
+.wrap{padding:0 16px}
+.bar .bin{padding:10px 16px 6px;flex-wrap:wrap;row-gap:2px}
+.bar .spacer{flex:1 0 100%;min-width:0;height:0}
+/* phone: the 4-step strip becomes a list (its nowrap labels need
+   601px in a row); future steps use the darker muted so they stay
+   readable off the white card */
+.spine{flex-direction:column;align-items:stretch;margin:4px 0 10px}
+.step{justify-content:flex-start;gap:10px;padding:6px 0;font-size:13px;white-space:normal;color:var(--mut)}
+.step .line{display:none}
+.step.now{color:var(--tx)}
+}
+</style></head><body>
+
+<div id="bootSpinner"><div class="spin"></div><p class="muted">Loading</p></div>
+
+<div class="bar"><div class="bin">
+  <svg class="mark" viewBox="86 216 226 247"><path fill="#111827" fill-rule="evenodd" d="M 91.178 226.685 C 91.381 227.739, 93.189 228.800, 96.007 229.519 C 102.422 231.155, 104.735 232.613, 106.740 236.280 C 108.387 239.294, 108.500 245.994, 108.500 341.044 C 108.500 437.233, 108.405 442.733, 106.696 445.342 C 104.359 448.908, 99.854 451.608, 94.926 452.396 C 92.398 452.800, 91 453.554, 91 454.512 C 91 455.801, 95.679 456, 126 456 C 155.476 456, 161 455.777, 161 454.588 C 161 453.714, 159.437 452.912, 156.898 452.483 C 150.864 451.463, 147.202 447.644, 145.995 441.114 C 145.448 438.151, 145 421.435, 145 403.966 L 145 372.205 171.186 352.436 C 185.588 341.563, 197.850 332.685, 198.436 332.707 C 199.021 332.729, 210.750 341.184, 224.500 351.495 C 238.250 361.806, 250.063 370.461, 250.750 370.728 C 252.673 371.475, 252.539 440.775, 250.606 445.401 C 248.894 449.498, 245.686 451.858, 240.750 452.652 C 238.532 453.009, 237 453.816, 237 454.628 C 237 455.764, 242.852 456, 271 456 C 300.361 456, 305 455.798, 305 454.519 C 305 453.705, 303.762 452.764, 302.250 452.429 C 293.343 450.457, 291.118 448.963, 288.949 443.498 C 288.055 441.245, 287.786 415.728, 287.867 340.748 C 287.958 255.964, 288.192 240.475, 289.427 237.520 C 291.098 233.520, 295.839 230.248, 301.250 229.360 C 304.029 228.904, 305 228.260, 305 226.872 C 305 225.078, 303.526 225, 269.500 225 C 234.667 225, 234 225.038, 234 227 C 234 228.510, 234.674 229.005, 236.750 229.022 C 238.262 229.034, 241.432 229.921, 243.793 230.992 C 247.142 232.512, 248.518 233.918, 250.052 237.384 C 251.940 241.652, 252.007 244.026, 251.758 298.024 L 251.500 354.222 234 340.956 C 224.375 333.660, 212.612 324.610, 207.861 320.845 C 203.110 317.080, 198.933 314, 198.580 314 C 198.226 314, 186.364 322.994, 172.219 333.987 C 158.073 344.981, 146.146 353.981, 145.713 353.987 C 145.280 353.994, 145.056 328.688, 145.215 297.750 C 145.471 247.812, 145.690 241.088, 147.168 237.828 C 149.141 233.477, 152.499 231.071, 158.849 229.461 C 161.717 228.734, 163.624 227.652, 163.823 226.641 C 164.118 225.144, 160.937 225, 127.500 225 C 93.676 225, 90.878 225.130, 91.178 226.685 "/><path fill="#188bf6" fill-rule="evenodd" d="M 179 380 L 195 380 L 195 396 L 179 396 Z M 202 380 L 218 380 L 218 396 L 202 380 L 218 396 Z M 179 403 L 195 403 L 195 419 L 179 419 Z M 202 403 L 218 403 L 218 419 L 202 403 L 218 419 Z"/></svg>
+  <div class="divider"></div>
+  <span class="bname">Hayes Systems &middot; Lead Reactivation</span>
+  <div class="spacer"></div>
+  <div class="hiw" id="hiw">
+    <span class="barlink" id="hiwLink">How it works</span>
+    <div class="hiw-panel" id="hiwPanel">
+      <div class="hiw-head">How lead reactivation works</div>
+      <div class="hiw-item">
+        <div class="hiw-q"><span class="hiw-n">1</span>The connection</div>
+        <div class="hiw-a">CRM data is accessed in read-only mode. Calendars are accessed with read and write permissions to facilitate the serving of appointments.</div>
+      </div>
+      <div class="hiw-sep"></div>
+      <div class="hiw-item">
+        <div class="hiw-q"><span class="hiw-n">2</span>The campaign</div>
+        <div class="hiw-a">We email the dormant leads already sitting in your CRM. Each campaign runs one list, once. Every lead is verified for reachability before the first send, and we never touch anyone who has opted out.</div>
+      </div>
+      <div class="hiw-sep"></div>
+      <div class="hiw-item">
+        <div class="hiw-q"><span class="hiw-n">3</span>Appointments</div>
+        <div class="hiw-a">Interested leads reply to our email and receive an immediate phone call from our conversational AI booking agent who assists them in picking an available time from your calendar. Appointments follow your calendar settings such as availability and appointment length.</div>
+      </div>
+      <div class="hiw-sep"></div>
+      <div class="hiw-item">
+        <div class="hiw-q"><span class="hiw-n">4</span>Billing</div>
+        <div class="hiw-a">You are billed per appointment booked, invoiced weekly via Stripe.</div>
+      </div>
+      <div class="hiw-sep"></div>
+      <div class="hiw-item">
+        <div class="hiw-q"><span class="hiw-n">5</span>Opt-outs</div>
+        <div class="hiw-a">Every email carries an opt out link which stops all outreach to that lead, permanently.</div>
+      </div>
+    </div>
+  </div>
+  <a class="barlink" href="/help.html">Contact us</a>
+  <span class="barlink hide" id="switchLink">Switch client</span>
+  <span class="barlink hide" id="signOutLink">Sign out</span>
+</div></div>
+
+<div class="wrap">
+
+  <!-- FRONT DOOR: signed out. One door, no questions asked. -->
+  <div class="card hide" id="doorCard">
+    <h2 id="doorTitle">Sign in to Hayes Systems</h2>
+    <p class="cbody" id="doorBody">Sign in to open your campaign dashboard, or create an account to get started.</p>
+    <div class="doorrow">
+      <a class="btn btn-primary" id="doorSignin" href="/login.html?next=%2Fapp.html">Sign in</a>
+      <a class="btn btn-ghost" id="doorSignup" href="/signup.html?next=%2Fapp.html">Create an account</a>
+    </div>
+  </div>
+
+  <!-- NO-CRM DOOR: signed in, no CRM connected. The connect picker. -->
+  <div class="card hide" id="connectCard">
+    <h2>Connect your CRM.</h2>
+    <p class="cbody" id="connSub">Pick your CRM and paste its API token, or continue with a spreadsheet list. We only read contacts.</p>
+    <label for="plat">Your CRM</label>
+    <select id="plat" autocomplete="off">
+      <option value="pipedrive">Pipedrive</option>
+      <option value="hubspot">HubSpot</option>
+      <option value="kvcore">kvCORE</option>
+      <option value="gohighlevel">GoHighLevel</option>
+      <option value="followupboss">Follow Up Boss</option>
+      <option value="csv">I have a list in a spreadsheet (CSV)</option>
+    </select>
+    <div id="tokenRow">
+      <label for="token" id="tokenLabel">API token</label>
+      <input type="password" id="token" autocomplete="off" spellcheck="false">
+      <p class="keyhelp hide" id="keyHelp">In Follow Up Boss, open Admin, then API, then Generate a new key. Paste it here.</p>
+    </div>
+    <div id="acctRow" class="hide">
+      <label for="acct">Account ID</label>
+      <input type="text" id="acct" autocomplete="off" placeholder="From Settings, Account in kvCORE">
+    </div>
+    <div id="ghlRow" class="hide">
+      <p class="cbody">Your campaign runs inside GoHighLevel. No key to paste here.</p>
+      <p class="cbody">Not installed yet? Add the app from your GoHighLevel marketplace. You can <a href="/ghl-app.html">see what it does</a> first.</p>
+      <p class="cbody">Already installed? Enter the location ID and we tie this account to your campaign.</p>
+      <label for="ghlLoc">Location ID</label>
+      <input type="text" id="ghlLoc" autocomplete="off" placeholder="From Settings, Business Profile in GoHighLevel">
+    </div>
+    <button class="btn btn-primary" id="connGo" style="margin-top:18px" disabled>Connect</button>
+    <div class="err hide" id="connErr"></div>
+    <p class="fine">CRM connections are limited to the length of the campaign and are read only. See our <a href="/privacy.html">privacy policy</a>.</p>
+  </div>
+
+  <!-- CSV UPLOAD STATE: a csv client starts a campaign by uploading the list. -->
+  <div class="card hide" id="csvCard">
+    <h2 id="csvTitle">Upload your list.</h2>
+    <p class="cbody" id="csvSub">From your account sign-in.</p>
+    <div id="csvStep1">
+      <label for="csvEmail">Your email</label>
+      <input type="email" id="csvEmail" readonly>
+      <div class="drop" id="drop">
+        <div class="dt" id="dt">Drop your CSV here or click to choose</div>
+        <div class="ds" id="ds">One file, any size up to a few MB</div>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+      </div>
+      <button class="btn btn-primary" id="go" style="margin-top:18px" disabled>Get my numbers</button>
+      <div class="err hide" id="csvErr"></div>
+    </div>
+    <div id="csvStep2" class="audit hide">
+      <h2>Your numbers</h2>
+      <p class="cbody" id="aLead"></p>
+      <table>
+        <tr><th>What</th><th>Result</th></tr>
+        <tr><td>Records in your list</td><td id="aRows"></td></tr>
+        <tr><td>Workable leads</td><td><b id="aWork"></b></td></tr>
+        <tr><td>Removed</td><td id="aRemoved"></td></tr>
+        <tr><td>Held: booked with you before</td><td id="aHeld"></td></tr>
+        <tr><td>Held: too recent to reactivate</td><td id="aFresh"></td></tr>
+        <tr><td>Held: agents not on your roster</td><td id="aRoster"></td></tr>
+        <tr><td>Projected appointments</td><td><b id="aAppts"></b></td></tr>
+      </table>
+      <p class="small" id="aNote"></p>
+      <p class="small">Billed per appointment on your calendar: weekly invoices while the campaign runs and a final invoice at close, on card on file.</p>
+      <label class="agree" for="agreeBox"><input type="checkbox" id="agreeBox"> I understand confirming starts my campaign under the <a href="/terms.html" target="_blank" rel="noopener">signed terms</a>.</label>
+      <button class="btn btn-primary" id="confirm" disabled>Confirm and launch</button>
+      <div class="err hide" id="launchErr"></div>
+    </div>
+    <div id="csvStep3" class="hide">
+      <div class="done">
+        <h2>Campaign scheduled.</h2>
+        <p id="dMsg">Your list is in and the plan is staged. We confirm the start by email.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE APP: campaign view, spine, tabs (the ghl-app interface) -->
+  <div class="hero hide" id="heroBand">
+    <div class="state" id="statusRow">
+      <div class="pillrow">
+        <span class="pill run" id="pill"><span class="dot"></span><span id="pillTxt">Running</span></span>
+      </div>
+      <h1 id="stateH1"></h1>
+      <div class="sub" id="pillSub"></div>
+    </div>
+    <div class="nums" id="stats">
+      <div class="hnum"><div class="num" id="numE">0</div><div class="lbl">Emails</div></div>
+      <div class="hnum"><div class="num good" id="numA">0</div><div class="lbl">Appointments</div></div>
+    </div>
+  </div>
+
+  <div class="spine hide" id="spine">
+    <div class="step" id="sp1"><span class="line l-l"></span><span class="d">1</span><span class="lbl">List checked</span><span class="line l-r"></span></div>
+    <div class="step" id="sp2"><span class="line l-l"></span><span class="d">2</span><span class="lbl">Launched</span><span class="line l-r"></span></div>
+    <div class="step" id="sp3"><span class="line l-l"></span><span class="d">3</span><span class="lbl">Outreach underway</span><span class="line l-r"></span></div>
+    <div class="step" id="sp4"><span class="line l-l"></span><span class="d">4</span><span class="lbl">Campaign completed</span><span class="line l-r"></span></div>
+  </div>
+
+  <div id="tabsCard" class="hide">
+    <div class="tabs">
+      <button class="tab on" data-pane="apptSec">Appointments <span class="ct" id="apptCt">0</span></button>
+      <button class="tab" data-pane="feedSec">Activity</button>
+      <button class="tab" data-pane="pastSec">Past campaigns</button>
+      <button class="tab" data-pane="invSec">Invoices</button>
+    </div>
+    <div class="pane on" id="apptSec">
+      <div class="empty" id="apptEmpty">Appointments booked by your campaign appear here as they land on your calendar.</div>
+    </div>
+    <div class="pane" id="feedSec">
+      <div class="empty">Campaign activity appears here while outreach runs.</div>
+    </div>
+    <div class="pane" id="pastSec">
+      <div class="empty">Finished campaigns appear here with their closeout numbers.</div>
+    </div>
+    <div class="pane" id="invSec">
+      <div class="empty">Weekly invoices arrive by email while the campaign runs.</div>
+    </div>
+  </div>
+
+  <div class="actrow hide" id="actRow">
+    <div class="actrow-btns">
+      <button class="btn btn-primary" id="reqBtn">Start a new campaign</button>
+    </div>
+    <span class="cooldown" id="startNote">A start pulls a fresh copy of your list from your CRM connection. If your contact info, scheduling setup, or agent roster changed since the last run, email Matt@hayessystems.com with the corrections before you start.</span>
+    <span class="cooldown hide" id="cooldown"></span>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var API = 'https://ops.hayessystems.com';
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 4200);
+  }
+  function jfetch(path, opts){
+    opts = opts || {};
+    opts.credentials = 'include';
+    return fetch(API + path, opts)
+      .then(function(r){
+        return r.json().catch(function(){ return null; })
+          .then(function(j){ return {status: r.status, j: j}; });
+      })
+      .catch(function(){ return {status: 0, j: null}; });
+  }
+  function post(path, body){
+    return jfetch(path, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body || {})
+    });
+  }
+  function showOnly(ids){
+    ['doorCard','connectCard','csvCard','heroBand','spine','tabsCard','actRow']
+      .forEach(function(id){
+        var el = $(id);
+        if (el) { el.classList.toggle('hide', ids.indexOf(id) < 0); }
+      });
+    $('bootSpinner').classList.add('hide');
+  }
+
+  // ── how it works dropdown ───────────────────────────────────────────
+  $('hiwLink').addEventListener('click', function(e){
+    e.stopPropagation();
+    $('hiw').classList.toggle('open');
+  });
+  document.addEventListener('click', function(){
+    $('hiw').classList.remove('open');
+  });
+  $('hiwPanel').addEventListener('click', function(e){ e.stopPropagation(); });
+
+  // ── sign out (the account session control) ──────────────────────────
+  $('signOutLink').addEventListener('click', function(){
+    var so = $('signOutLink');
+    so.style.pointerEvents = 'none';
+    post('/api/auth/logout', {}).catch(function(){}).then(function(){
+      location.assign('/login.html?next=%2Fapp.html');
+    });
+  });
+
+  // ── boot: the account session is the door ───────────────────────────
+  // /api/auth/me separates signed out from signed in with no CRM; the
+  // bound client comes from /api/portal/whoami (session mode). No page
+  // token is ever minted or held here.
+  function boot(again){
+    jfetch('/api/auth/me').then(function(r){
+      if (!r.j || !r.j.ok){
+        showOnly(['doorCard']);
+        if (again) {
+          var b = $('doorBody');
+          if (b) { b.textContent = 'Your session ended. Sign in again.'; }
+        }
+        return;
+      }
+      if (!(r.j.clients || []).length){
+        // signed in, nothing connected: the no-CRM door (the picker)
+        showOnly(['connectCard']);
+        $('signOutLink').classList.remove('hide');
+        wireConnect();
+        return;
+      }
+      if ((r.j.clients || []).length > 1){
+        var sw = $('switchLink');
+        sw.href = '/account.html';
+        sw.classList.remove('hide');
+      }
+      $('signOutLink').classList.remove('hide');
+      jfetch('/api/portal/whoami').then(function(w){
+        var crm = (w.j && w.j.ok && w.j.valid && w.j.crm) || '';
+        var email = (w.j && w.j.email) || '';
+        var name = (w.j && w.j.name) || '';
+        if (crm === 'csv'){
+          showOnly(['csvCard']);
+          $('csvEmail').value = email;
+          wireCsv();
+          return;
+        }
+        showOnly(['heroBand','tabsCard','actRow']);
+        renderCampaign(name, crm);
+      });
+    });
+  }
+
+  // ── the no-CRM door: the connect picker ─────────────────────────────
+  var connWired = false;
+  function wireConnect(){
+    if (connWired) return;
+    connWired = true;
+    var plat = $('plat'), tok = $('token'), acct = $('acct'),
+        ghl = $('ghlLoc'), go = $('connGo'), err = $('connErr');
+    function render(){
+      var p = plat.value;
+      $('acctRow').classList.toggle('hide', p !== 'kvcore');
+      $('tokenRow').classList.toggle('hide', p === 'csv' || p === 'gohighlevel');
+      $('ghlRow').classList.toggle('hide', p !== 'gohighlevel');
+      $('keyHelp').classList.toggle('hide', p !== 'followupboss');
+      $('tokenLabel').textContent = (p === 'followupboss')
+        ? 'API key' : 'API token';
+      go.textContent = (p === 'csv') ? 'Continue'
+        : (p === 'gohighlevel') ? 'Bind this location' : 'Connect';
+      check();
+    }
+    function check(){
+      var p = plat.value;
+      go.disabled = (p === 'csv')
+        ? false
+        : (p === 'gohighlevel')
+          ? !ghl.value.trim()
+          : (!tok.value.trim() || (p === 'kvcore' && !acct.value.trim()));
+    }
+    plat.addEventListener('change', render);
+    tok.addEventListener('input', check);
+    acct.addEventListener('input', check);
+    ghl.addEventListener('input', check);
+    go.addEventListener('click', function(){
+      go.disabled = true;
+      go.innerHTML = '<span class="spin-sm"></span>Checking';
+      err.classList.add('hide');
+      // Follow Up Boss connects on its own API key (the account-session
+      // key door the FUB app page carried, folded into the picker when
+      // that page retired); every other platform posts the CRM connect.
+      // GoHighLevel needs no key here: the campaign runs inside their
+      // GHL, and the location id ties this account to it.
+      if (plat.value === 'gohighlevel'){
+        post('/api/auth/ghl-bind', {
+          location: ghl.value.trim()
+        }).then(function(r){
+          if (r.status === 200 && r.j && r.j.ok){
+            // a fresh load boots on the bound client's campaign view
+            location.replace('/app.html');
+            return;
+          }
+          go.disabled = false;
+          go.textContent = 'Bind this location';
+          err.textContent = (r.j && (r.j.message || r.j.error))
+            || 'We could not bind that location. Check the ID and try'
+               ' again.';
+          err.classList.remove('hide');
+        });
+        return;
+      }
+      if (plat.value === 'followupboss'){
+        post('/api/auth/fub-connect-key', {
+          key: tok.value.trim()
+        }).then(function(r){
+          if (r.status === 200 && r.j && r.j.ok){
+            tok.value = '';
+            location.replace('/app.html');
+            return;
+          }
+          go.disabled = false;
+          go.textContent = 'Connect';
+          err.textContent = (r.j && r.j.message)
+            || 'We could not connect just now. Try again in a moment.';
+          err.classList.remove('hide');
+        });
+        return;
+      }
+      post('/api/auth/crm-connect', {
+        platform: plat.value,
+        token: tok.value.trim(),
+        account_id: acct.value.trim()
+      }).then(function(r){
+        if (r.status === 200 && r.j && r.j.ok){
+          tok.value = '';
+          // a fresh load boots on the new connection (csv opens the
+          // upload view, a CRM opens the campaign view)
+          location.replace('/app.html');
+          return;
+        }
+        go.disabled = false;
+        go.textContent = (plat.value === 'csv') ? 'Continue' : 'Connect';
+        err.textContent = (r.j && (r.j.message || r.j.error))
+          || 'The connection was not successful. Check the token and try again.';
+        err.classList.remove('hide');
+      });
+    });
+    render();
+  }
+
+  // ── the CSV upload state (the clients.html upload view) ─────────────
+  var csvWired = false, csvText = '';
+  function wireCsv(){
+    if (csvWired) { return; }
+    csvWired = true;
+    var drop = $('drop'), file = $('file'), dt = $('dt'), ds = $('ds'),
+        go = $('go'), err = $('csvErr');
+    function ready(){
+      go.disabled = !csvText;
+    }
+    drop.addEventListener('click', function(){ file.click(); });
+    file.addEventListener('change', function(){ load(file.files[0]); });
+    drop.addEventListener('dragover', function(e){ e.preventDefault(); });
+    drop.addEventListener('drop', function(e){
+      e.preventDefault();
+      if (e.dataTransfer.files[0]) { load(e.dataTransfer.files[0]); }
+    });
+    function load(f){
+      if (!f) return;
+      if (f.size > 8 * 1024 * 1024){
+        err.textContent = 'That file is too large. Email it to Matt@hayessystems.com instead.';
+        err.classList.remove('hide');
+        return;
+      }
+      err.classList.add('hide');
+      var rd = new FileReader();
+      rd.onload = function(){
+        csvText = rd.result;
+        dt.textContent = f.name;
+        ds.textContent = Math.round(f.size / 1024) + ' KB, ready';
+        drop.classList.add('has');
+        ready();
+      };
+      rd.readAsText(f);
+    }
+    go.addEventListener('click', runAudit);
+    function runAudit(){
+      go.disabled = true;
+      go.innerHTML = '<span class="spin-sm"></span>Running';
+      err.classList.add('hide');
+      post('/api/client/upload', {
+        email: $('csvEmail').value.trim(),
+        csv_text: csvText,
+        token: ''
+      }).then(function(r){
+        var d = r.j;
+        if (!d || !d.ok){
+          go.disabled = false;
+          go.textContent = 'Get my numbers';
+          // the human sentence beats the bare code when there is no
+          // hint (the sandbox's 501 answers {error: "sandbox",
+          // message: "Not available in the sandbox."})
+          err.textContent = (d && (d.hint || d.message || d.error))
+            || 'Something went wrong.';
+          err.classList.remove('hide');
+          return;
+        }
+        $('aLead').textContent =
+          'For ' + d.client.name + ', from the file you uploaded:';
+        $('aRows').textContent = d.audit.rows_reviewed;
+        $('aWork').textContent = d.audit.workable;
+        $('aRemoved').textContent =
+          d.audit.removed + ' (' + d.audit.dupes + ' duplicates, '
+          + d.audit.malformed + ' malformed, ' + d.audit.unreachable
+          + ' unreachable' + (d.audit.suppressed ? ', '
+          + d.audit.suppressed + ' opted out' : '') + ')';
+        $('aHeld').textContent = d.audit.held_previously_booked
+          ? d.audit.held_previously_booked + ' (we do not re-run these; they are active relationships)'
+          : '0';
+        $('aFresh').textContent = d.audit.held_too_fresh
+          ? d.audit.held_too_fresh + ' (we work dormant leads; recent ones are still warm in your own pipeline)'
+          : '0';
+        $('aRoster').textContent = d.audit.held_off_roster
+          ? d.audit.held_off_roster + ' (update your roster to include them, or they stay out)'
+          : '0';
+        $('aAppts').textContent = d.audit.projected_bookings;
+        var reNote = d.audit.previously_worked
+          ? d.audit.previously_worked + ' of these were worked in an earlier campaign; they go to the back of the queue. '
+          : '';
+        $('aNote').textContent = reNote + 'Projections are bands, not promises: they come from your list size against published reactivation benchmarks.';
+        $('csvStep1').classList.add('hide');
+        $('csvStep2').classList.remove('hide');
+        window.scrollTo(0, 0);
+      });
+    }
+    $('agreeBox').addEventListener('change', function(){
+      $('confirm').disabled = !this.checked;
+    });
+    $('confirm').addEventListener('click', function(){
+      var b = $('confirm');
+      b.disabled = true;
+      b.innerHTML = '<span class="spin-sm"></span>Launching';
+      $('launchErr').classList.add('hide');
+      post('/api/client/launch', {
+        email: $('csvEmail').value.trim(),
+        csv_text: csvText,
+        token: '',
+        agreed: $('agreeBox').checked
+      }).then(function(r){
+        var d = r.j;
+        if (!d || !d.ok){
+          b.disabled = false;
+          b.textContent = 'Confirm and launch';
+          var lerr = $('launchErr');
+          if (d && d.blockers && d.blockers.length){
+            lerr.textContent = 'Before we can launch: '
+              + d.blockers.map(function(x){ return x.msg; }).join(' ');
+          } else {
+            lerr.textContent = (d && (d.error || d.message)) || 'Launch failed.';
+          }
+          lerr.classList.remove('hide');
+          return;
+        }
+        $('dMsg').textContent = d.message
+          || (d.staged + ' workable leads staged for your next campaign.');
+        $('csvStep2').classList.add('hide');
+        $('csvStep3').classList.remove('hide');
+        window.scrollTo(0, 0);
+      });
+    });
+  }
+
+  // ── the campaign view: /api/client/status is the data ───────────────
+  function renderCampaign(name, crm){
+    var h1 = $('stateH1');
+    h1.textContent = name || 'Your campaign';
+    jfetch('/api/client/status').then(function(r){
+      var st = (r.j && r.j.ok) ? r.j : null;
+      var running = st && st.campaign && st.campaign.running;
+      var pill = $('pill'), pillTxt = $('pillTxt'), sub = $('pillSub');
+      if (running){
+        pill.className = 'pill run';
+        pillTxt.textContent = 'Running';
+        sub.textContent = 'Campaign ' + st.campaign.id + ' is underway.';
+        $('numE').textContent = (st.emails_sent || 0).toLocaleString();
+        $('numA').textContent = (st.appointments || 0).toLocaleString();
+        $('apptCt').textContent = st.appointments || 0;
+        $('spine').classList.remove('hide');
+        ['sp1','sp2'].forEach(function(id){
+          $(id).className = 'step done';
+        });
+        $('sp3').className = 'step now';
+        $('sp4').className = 'step';
+      } else {
+        pill.className = 'pill nonepill';
+        pillTxt.textContent = 'Between campaigns';
+        $('numE').textContent = '0';
+        $('numA').textContent = '0';
+        $('apptCt').textContent = '0';
+        if (st && st.cooldown_until){
+          sub.textContent = 'Your next campaign window opens '
+            + st.cooldown_until + '.';
+        } else {
+          sub.textContent = 'No campaign running. Start one below.';
+        }
+      }
+      if (st && st.cooldown_until){
+        var cd = $('cooldown');
+        cd.textContent = 'Campaigns need at least 3 months between runs. Your next campaign opens ' + st.cooldown_until + '.';
+        cd.classList.remove('hide');
+      }
+    });
+    wireStart();
+  }
+
+  // ── the self-serve start (the clients.html session wiring) ──────────
+  var startWired = false;
+  function wireStart(){
+    if (startWired) return;
+    startWired = true;
+    var btn = $('reqBtn');
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin-sm"></span>Starting';
+      post('/api/client/self-serve-start', {}).then(function(r){
+        var d = r.j;
+        if (r.status === 200 && d && d.ok){
+          btn.textContent = d.duplicate ? 'Already requested' : 'Starting';
+          toast(d.message || 'Campaign starting.');
+          return;
+        }
+        btn.disabled = false;
+        btn.textContent = 'Start a new campaign';
+        toast((d && (d.error || d.message))
+              || 'Something went wrong. Try again in a minute.');
+      });
+    });
+  }
+
+  // ── tabs ────────────────────────────────────────────────────────────
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++){
+    tabs[i].addEventListener('click', function(){
+      for (var k = 0; k < tabs.length; k++){ tabs[k].className = 'tab'; }
+      this.className = 'tab on';
+      var panes = document.querySelectorAll('.pane');
+      for (var p = 0; p < panes.length; p++){
+        panes[p].className = 'pane'
+          + (panes[p].id === this.getAttribute('data-pane') ? ' on' : '');
+      }
+    });
+  }
+
+  boot(false);
+})();
+</script>
+</body></html>

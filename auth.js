@@ -3,7 +3,7 @@
 // OPEN-SIGNUP.md: signup.html joined the family, accept.html is gone).
 // One small plain script, no build; every page carries its own markup
 // and a few lines of page logic on top of this. The API origin
-// literal matches fub-app.html exactly so the sandbox origin rewrite
+// literal matches app.html exactly so the sandbox origin rewrite
 // keeps working.
 //
 // Surface: API, post(path, body), me(), next(default), goto(path),

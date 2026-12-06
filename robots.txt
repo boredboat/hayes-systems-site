@@ -1,5 +1,5 @@
 User-agent: *
-Disallow: /clients.html
+Disallow: /app.html
 Disallow: /unsubscribe.html
 Disallow: /report-opt-out.html
 Disallow: /upload.html
