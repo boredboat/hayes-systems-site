@@ -1452,6 +1452,24 @@ function $(id){return document.getElementById(id);}
 function pill(cls, txt, sub){
   var p = $('pill'); p.className = 'pill ' + cls; $('pillTxt').textContent = txt; $('pillSub').textContent = sub;
 }
+// THE LIVE PAUSED PILL (ops-review-2026-12 site-ghl-app-1): apply()
+// paints the paused pill for the demo only (no campaign payload), and
+// the live branch in applyFromData used to refresh the stats and
+// nothing else - so a standard campaign that is paused, by the client
+// or held for an unpaid invoice, kept the green "Running" beside its
+// Resume campaign button. One paint for both live callers: the paused
+// branch of applyFromData on every payload, and confirmPause in the
+// tab where the client paused. A dated pause says the date; a W4-8
+// billing hold has no date and no Resume out of it (the resume route
+// answers 409 with this same truth), so it says the hold.
+function paintPausedPill(until, why){
+  if (why === 'billing') {
+    pill('pausepill', 'Paused',
+         'Billing hold: outreach is paused until your invoice is paid, then resumes automatically.');
+  } else {
+    pill('pausepill', 'Paused', until ? 'Paused until ' + fmtDay(until) : '');
+  }
+}
 // Campaign spine (10/29 Mission Control): nowStep 1-3 = that step is
 // current, 4 = all done, 0 = reset. Steps before the current one read
 // done. 'Connected' is deliberately absent - the credential survives
@@ -1970,6 +1988,12 @@ $('confirmPause').addEventListener('click', function(){
            + ' - replies still answered - appointments still book');
     } else {
       apply('paused', until);
+      // a live campaign's pill is applyFromData's to paint and apply()
+      // leaves it alone, so paint it here too: the tab where the client
+      // paused must not keep the pre-pause text under the "Paused until"
+      // toast (ops-review-2026-12 site-ghl-app-1). A dated client
+      // pause, never the hold wording.
+      paintPausedPill(until, null);
     }
   };
   if (PAGE.live) {
@@ -4452,6 +4476,11 @@ function applyFromData(d){
     setStats(c.workable, c.list_worked_pct, c.emails_sent, c.appointments,
              c.conversion_pct, c.cost_to_date);
   } else if (st === 'paused' && c) {
+    // the live paused pill (ops-review-2026-12 site-ghl-app-1): apply()
+    // skipped it because a campaign payload landed, and this branch
+    // only refreshed the stats, so the pill read "Running" on every
+    // boot. PAUSEWHY is this payload's paused_reason (set above).
+    paintPausedPill(c.paused_until, PAUSEWHY);
     // stats stay live through a pause (replies and bookings keep landing)
     setStats(c.workable, c.list_worked_pct, c.emails_sent, c.appointments,
              c.conversion_pct, c.cost_to_date);
@@ -4651,8 +4680,10 @@ function applyFromData(d){
   // an identity. While it is in flight __LIVE_BOOT is 'pending'
   // (truthy): the initial paint parks on the spinner - the 220c6e4
   // lock extended to this window, a frame that may still prove a real
-  // identity never renders demo. Deny/timeout falls back to the
-  // marketing preview exactly as a bare tab load does today.
+  // identity never renders demo. Deny/timeout parks on the honest
+  // retry screen like a failed live boot (ops-review-2026-12
+  // site-ghl-app "A framed page with no identity falls to the demo"):
+  // a frame is never the marketing preview, which stays the bare tab.
   var _ssoDone = false;
   function _ssoFinish(granted, locId, note){
     if (_ssoDone) return; _ssoDone = true;
@@ -4691,23 +4722,17 @@ function applyFromData(d){
   }
   function _ssoFallBack(){
     if (window.__LIVE_BOOT !== 'pending') return;
-    window.__LIVE_BOOT = false;
     if (_fbTimer) { clearTimeout(_fbTimer); _fbTimer = null; }
-    try {
-      document.getElementById('bootSpinner').classList.add('hide');
-      document.body.classList.remove('boot-loading');
-    } catch (e) {}
-    try {
-      // the same initial-paint shape a bare (out-of-frame) demo load
-      // takes - the preview flow, unchanged
-      var st = new URLSearchParams(location.search).get('state') || 'running';
-      var init = (['running','paused','cancelled','none','completed',
-                   'onboarding','retainer'].indexOf(st) > -1 ? st : 'running');
-      if (init === 'onboarding' && !location.search.includes('locationId=')) {
-        PAGE.needsConnect = true;   // demo the gate's Step 1 for review
-      }
-      S = init; apply(init); applyOb(init);
-    } catch (e) {}
+    // ops-review-2026-12 site-ghl-app "A framed page with no identity
+    // falls to the demo": the handshake window closed with no identity,
+    // the SAME case _liveBootFailed exists for. This used to render the
+    // demo running campaign with fixtures and leave apply() unlocked, so
+    // a real client in a frame read a phantom campaign (Matt 11/8: a
+    // real client never sees demo content). The frame now parks on the
+    // honest retry screen, demo locked, one silent retry, exactly as a
+    // failed live boot does; __LIVE_BOOT stays 'pending' for the call,
+    // _liveBootFailed owns the move to 'failed'.
+    _liveBootFailed();
   }
   function _ghlSso(){
     window.addEventListener('message', _ssoOnMsg);
@@ -5123,9 +5148,20 @@ applyOb(init);
     try {
       var d = PAGE.data || {};
       var c = d.campaign || {};
-      var leads = (c.leads || 0) - (c.emails || 0);
-      if (leads < 0) leads = 0;
-      var cd = d.cooldown && d.cooldown.next_open ? d.cooldown.next_open : 'the cooldown ends';
+      // THE CANCEL NUMBERS (ops-review-2026-12 site-ghl-app-2): this
+      // read c.leads, c.emails and cooldown.next_open, none of which
+      // page-data sends (it sends workable, list_worked_pct, emails_sent
+      // and cooldown.next_opens), so every client who opened Cancel was
+      // told zero leads would be lost and got no cooldown date. Waiting
+      // = workable minus the worked share, off the fields that exist
+      // (the review sketch; the formula is the owner's to confirm).
+      var done = Math.round((c.workable || 0) * (c.list_worked_pct || 0) / 100);
+      var leads = Math.max(0, (c.workable || 0) - done);
+      // the route sends an ISO day in next_opens (blank when no timer
+      // runs): render it the way the paused pill does, and keep the
+      // fallback copy when it is blank
+      var cd = d.cooldown && d.cooldown.next_opens
+        ? fmtDay(d.cooldown.next_opens) : 'the cooldown ends';
       var lis = document.querySelectorAll('#cxList li');
       var isRet = ((d.client || {}).state === 'retainer') || S === 'retainer';
       if (lis.length === 3) {
