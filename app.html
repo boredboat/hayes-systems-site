@@ -227,7 +227,8 @@ body{padding:0}
     </div>
     <button class="btn btn-primary" id="connGo" style="margin-top:18px" disabled>Connect</button>
     <div class="err hide" id="connErr"></div>
-    <p class="fine">CRM connections are limited to the length of the campaign and are read only. See our <a href="/privacy.html">privacy policy</a>.</p>
+    <!-- ops-review-2026-12 accounts-auth "Closeout wipes the CRM token": the connection stays in place between campaigns (owner ruling 12/9) -->
+    <p class="fine">CRM connections are read only and stay in place between campaigns. Revoke your key in your CRM at any time to end our access. See our <a href="/privacy.html">privacy policy</a>.</p>
   </div>
 
   <!-- CSV UPLOAD STATE: a csv client starts a campaign by uploading the list. -->

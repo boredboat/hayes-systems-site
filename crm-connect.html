@@ -76,7 +76,8 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     <div class="err" id="err" hidden></div>
   </div>
 
-  <p class="fine" id="fine-print">CRM connections are limited to the length of the campaign and are read only. See our <a href="https://www.hayessystems.com/privacy.html">privacy policy</a>.</p>
+  <!-- ops-review-2026-12 accounts-auth "Closeout wipes the CRM token": the connection stays in place between campaigns (owner ruling 12/9) -->
+  <p class="fine" id="fine-print">CRM connections are read only and stay in place between campaigns. Revoke your key in your CRM at any time to end our access. See our <a href="https://www.hayessystems.com/privacy.html">privacy policy</a>.</p>
 </div>
 <script>
 var API = 'https://ops.hayessystems.com';

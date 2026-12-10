@@ -51,7 +51,7 @@ a{color:var(--gold-ink);font-weight:600}
 <div class="wrap">
   <span class="eyebrow">Terms</span>
   <h1>Data Agreement &amp; Campaign Terms</h1>
-  <p class="updated">Last updated September 2026</p>
+  <p class="updated">Last updated December 2026</p>
 
   <div class="card">
     <h2 id="data-agreement">Data Agreement</h2>
@@ -66,7 +66,8 @@ a{color:var(--gold-ink);font-weight:600}
     <h3>5. Opt-out handling</h3>
     <p>Any person on the list may stop all contact by replying STOP to an email, saying so on a call, or using the unsubscribe link in an email. Hayes Systems suppresses that person from every channel immediately and permanently, and honors relayed opt-outs from the Client within the same day.</p>
     <h3>6. Term and end of service</h3>
-    <p>This agreement runs for the engagement and ends when the campaign closes and the final report is delivered.</p>
+    <!-- ops-review-2026-12 accounts-auth "Closeout wipes the CRM token" (owner ruling 12/9): the campaign closeout no longer ends the agreement or revokes the connections; see TERMS-PROPOSAL.md in ops-review-2026-12 -->
+    <p>This agreement runs for the engagement. The CRM and calendar connections the Client provides stay in place between campaigns, and a campaign's closeout does not revoke them. The Client may revoke a connection at any time, which ends Hayes Systems' access to that system at once. Hayes Systems deletes its stored access tokens at the end of the engagement. The engagement ends when the Client deletes their data in the app, uninstalls the app, or asks Hayes Systems in writing to end it.</p>
   </div>
 
   <div class="card">

@@ -645,7 +645,8 @@ body{padding:0}
         </div>
         <div class="cperm-row">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.2 14.6 4.3v4.1c0 3.3-2.3 5.9-5.6 7.2-3.3-1.3-5.6-3.9-5.6-7.2V4.3L9 2.2Z" stroke="#15803d" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.4 8.9l1.8 1.8 3.4-3.6" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>You stay in control</b><span>Disconnect any time. The connection is deleted automatically at closeout.</span></div>
+          <!-- ops-review-2026-12 accounts-auth "Closeout wipes the CRM token": campaign closeout keeps the connection in place (owner ruling 12/9); the delete-data request or the client's own key revocation removes it -->
+          <div><b>You stay in control</b><span>Disconnect any time. The connection stays in place between campaigns. Delete my data in Settings ends it.</span></div>
         </div>
       </div>
       <button class="btn btn-primary" id="obConnectBtn">Connect</button>
