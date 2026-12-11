@@ -760,11 +760,17 @@ body{padding:0}
         can revoke at any time, and your calendars with read and write
         access to find open times and place appointments. Access tokens are
         deleted when the engagement ends.<br><br>
+        <!-- ops-review-2026-12 owner-decision-fub-reliability section 3
+             (owner ruling 12/10): the closeout keeps lead data; Delete
+             my data in Settings is the deletion door; see
+             TERMS-PROPOSAL-2.md in ops-review-2026-12 -->
         <b>What happens to your data.</b> Your list is used only to run
         this campaign: hygiene, the consent emails, the calls, scheduling,
-        and reporting. It is never sold or shared. Contact details are
-        removed at campaign closeout; only consent and opt-out records are
-        kept, for five years, as the legal record of the campaign.<br><br>
+        and reporting. It is never sold or shared. We keep your lead data
+        while you are a client and delete it when you choose Delete my
+        data in Settings, except the opt-out and consent records the law
+        requires. Consent and opt-out records are kept for five years as
+        the legal record of every campaign you run.<br><br>
         <b>Your commitments.</b> Your leads were lawfully collected in the
         normal course of your business and have contacted your agency
         before, and you'll pass along any opt-out request you receive
@@ -1631,10 +1637,15 @@ function toast(msg){
 var API = 'https://ops.hayessystems.com';
 function auth(){ return {'Content-Type': 'application/json', 'X-Hayes-Token': PAGE.token}; }
 function api(path, body, quiet){
+  // ops-review-2026-12 dashboard-routes re-judge D1: every answer
+  // carries the order its request left in (_seq), so a page-data
+  // read that left before a Retry can be told apart from the ones
+  // after it (see _pdStale)
+  var _seq = (PAGE.apiSeq = PAGE.apiSeq + 1);
   return fetch(API + path, {method: body ? 'POST' : 'GET', headers: auth(),
                             body: body ? JSON.stringify(body) : undefined})
     .then(function(r){
-      return r.json().then(function(j){ j._status = r.status; return j; })
+      return r.json().then(function(j){ j._status = r.status; j._seq = _seq; return j; })
         .catch(function(){ return {ok: false, _status: r.status, error: 'no response'}; });
     })
     .then(function(j){
@@ -1940,7 +1951,7 @@ function openCardUpdate(){
 // PAGE state lives ABOVE the demo renders: renderPast stamps PAGE.pastN
 // at load, so declaring it lower (as history had it) threw on the
 // hoisted-undefined and killed every binding after it (found live 10/29)
-var PAGE = {token: null, name: null, data: null, dataAt: 0, bootOk: false, live: false, cooldownClosed: false, needsConnect: false, pastN: 0, lastPast: null};
+var PAGE = {token: null, name: null, data: null, dataAt: 0, bootOk: false, live: false, cooldownClosed: false, needsConnect: false, pastN: 0, lastPast: null, apiSeq: 0, retrySentSeq: 0};
 renderAppts(DEMO_APPTS);
 renderPast(DEMO_PAST);
 
@@ -2572,6 +2583,9 @@ function _loadFailCals(){
       p = api('/api/ghl/settings', {calendarId: c.id, calendarName: c.name});
     }
     p.then(function(){
+      // re-judge D1: page-data reads requested up to this line are
+      // older than this Retry (_pdStale drops their answers)
+      PAGE.retrySentSeq = PAGE.apiSeq;
       return api('/api/ghl/retry-start', {});
     }).then(function(j){
       btn.disabled = false; btn.textContent = 'Save and start campaign';
@@ -2590,6 +2604,21 @@ function _loadFailCals(){
       toast('Could not reach the server. Try again.'); });
   });
 })();
+// ops-review-2026-12 dashboard-routes re-judge D1 ("the page brings
+// the Retry button back while the chain runs"): a page-data payload
+// that left the server BEFORE a Retry was sent still describes the
+// block that Retry just replaced. Applied, it flipped "Campaign
+// starting" back into the blocked card with a live Retry button
+// while the chain ran - and the calendar pick's own save fires one
+// such read (the refresh hook in api()), so this was the common
+// path, not a rare race. That payload is OLDER than the Retry:
+// drop it. The next poll carries the chain's own state (the server
+// counts a live chain as preparing), and the card returns when the
+// chain has ended.
+function _pdStale(d){
+  return !!(d && d._seq && PAGE.retrySentSeq &&
+            d._seq <= PAGE.retrySentSeq);
+}
 function _prepPoll(){
   if (PAGE.prepPoll) return;
   var tries = 0;
@@ -2597,6 +2626,7 @@ function _prepPoll(){
     tries += 1;
     api('/api/ghl/page-data').then(function(d){
       if (!d || !d.ok) return;
+      if (_pdStale(d)) return;   // re-judge D1: older than the Retry
       PAGE.data = d;
       applyFromData(d);
       if (S !== 'none' && S !== 'onboarding') {
@@ -4172,6 +4202,7 @@ function loadPageData(){
       if (d && d._status === 401) { _sessionReboot(); }
       return;
     }
+    if (_pdStale(d)) return;   // re-judge D1: older than the Retry
     PAGE.data = d;
     PAGE.dataAt = Date.now();   // W4-6: fresh-data stamp (the steady loop's error detector)
     applyFromData(d);
