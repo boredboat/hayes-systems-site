@@ -210,6 +210,8 @@ h1,h2,h3,.sec-h p,.plat p,.footer-legal,details p,.eyebrow{text-wrap:balance}
 .story h2{margin-bottom:12px}
 .story > p{margin-bottom:22px}
 .facts{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+/* a story with no line under its title keeps the paragraph-to-facts gap before its facts (GoHighLevel, 12/13) */
+.story > h2 + .facts{margin-top:22px}
 .facts li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.55;color:var(--ink-2)}
 .facts li svg{width:18px;height:18px;color:var(--azure);margin-top:3px}
 .facts b{color:var(--ink);font-weight:600}
@@ -363,10 +365,9 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="story">
       <img class="mark" src="../../sketches/010-site-redesign-depth/ghl-logo-trim.png" alt="GoHighLevel" width="516" height="118">
       <h2>Run campaigns without leaving GoHighLevel.</h2>
-      <p>One connection to your location and the campaign runs where you already work, right inside GoHighLevel.</p>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Setup and go.</b> Add the Hayes Systems app, pick your location, authorize. No external account needed.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Run it from the sidebar.</b> Launch, pause and check the numbers without leaving GoHighLevel. Always current.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Run it from the sidebar.</b> Launch, pause and check the numbers. Always current.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Your calendar books the calls.</b> Appointments land on an open slot, with your own reminders.</span></li>
       </ul>
       <a class="btn btn-azure" href="/ghl-app.html">Open the GoHighLevel app <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
