@@ -1259,7 +1259,7 @@ body{padding:0}
     <ul class="cx-list">
       <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>Any running campaign <b>ends immediately</b>: leads who respond after cancellation do not receive any outreach from us. A final invoice covering any pending charges will be issued.</span></li>
       <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>Lead data for your campaigns is <b>deleted</b>: names, emails, phone numbers, message history, and your imported lead list are removed from our systems</span></li>
-      <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>The connection to your account is <b>revoked</b>. We can no longer see your contacts</span></li>
+      <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>The connection to your account is <b>revoked</b>. We can no longer see your contacts. The app itself stays in your GoHighLevel sidebar until you remove it from your Marketplace apps.</span></li>
       <li><span class='cx-ok'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 6.2 L4.8 9 L10 3.2" stroke="#15803d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>What stays: opt-out and consent records, so contacts who asked to stop contact stay suppressed, and your invoices and payment records, which accounting requires. <a href="https://www.hayessystems.com/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></li>
     </ul>
     <div class="field"><label for="delConfirm">Type <b id="delName"></b> to confirm</label>
@@ -4169,17 +4169,28 @@ function _sessionReboot(){
   _rebootAt = nowMs; _rebootN++;
   var loc = new URLSearchParams(location.search).get('locationId');
   if (!loc) return;
+  // G2 (crm-compat 12/15): the fresh row is minted only behind the
+  // sealed user-context proof. The page keeps THIS sitting's payload
+  // in memory (never in storage) and sends it with the reboot, so a
+  // deleted client still lands on the wizard. In default mode a bare
+  // id mints nothing and the server's words go on the honest screen.
   fetch(API + '/api/ghl/session', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({locationId: loc})
-  }).then(function(r){ return r.ok ? r.json() : null; })
+    body: JSON.stringify({locationId: loc, sso: PAGE.ssoProof || ''})
+  }).then(function(r){ return r.json().catch(function(){ return null; }); })
     .then(function(d){
       if (d && d.ok && d.token) {
         PAGE.token = d.token;
         if (d.name) PAGE.name = d.name;
         _rebootN = 0;   // a live session answered - a later 401 may reboot again
         loadPageData();
+      } else if (d && d.ok === false) {
+        // refused: this sitting's session is over; the server's
+        // message says what to do (Try again reloads through the
+        // handshake)
+        PAGE.token = null; PAGE.live = false;
+        if (window.__liveBootFailed) window.__liveBootFailed(d.message || '');
       }
     }).catch(function(){});
 }
@@ -4588,6 +4599,11 @@ function applyFromData(d){
   //    REQUEST_USER_DATA to the parent, the parent answers an
   //    AES-encrypted payload, /api/ghl/sso decrypts it server-side
   //    (the Shared Secret never ships to the page).
+  // G2 (crm-compat 12/15): routes 1 and 2 are HINTS now, never the
+  // credential (the locationId is in every sub-account user's URL).
+  // Inside the wrapper the handshake is asked for first and
+  // /api/ghl/sso answers with the page token itself; the server mints
+  // nothing for a bare id in default mode.
   // Every extracted value passes ONE shape gate so an UNSUBSTITUTED
   // merge tag ('{{location.id}}' - the GHL ideas board shows URL
   // variables are not universally applied) can never boot as an
@@ -4674,8 +4690,9 @@ function applyFromData(d){
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({locationId: loc})
-        }).then(function(r){return r.ok ? r.json() : null;}).then(function(d){
-          if (d && d.ok) {
+        }).then(function(r){ return r.json().catch(function(){ return null; }); })
+        .then(function(d){
+          if (d && d.ok && d.token) {
             PAGE.token = d.token; PAGE.name = d.name; PAGE.live = true;
             loadPageData().then(_steadyStart);
             return;
@@ -4685,42 +4702,68 @@ function applyFromData(d){
           // fixtures rendered because nothing stopped them). A real
           // client NEVER sees demo content: park on an honest retry
           // screen instead, demo stays for the marketing preview only.
-          _liveBootFailed();
-        }).catch(function(){ _liveBootFailed(); });
-      } catch (e) { _liveBootFailed(); }
+          // G2: the body is read even on a 403 so the server's message
+          // (sso_required and friends) is what the person reads.
+          _liveBootFailed((d && d.message) || '');
+        }).catch(function(){ _liveBootFailed(''); });
+      } catch (e) { _liveBootFailed(''); }
     }, window.__POLL_PHASE_MS);
   }
-  function _liveBootFailed(){
-    if (window.__LIVE_BOOT === false) return;   // already booted live
+  // G2: the handshake answered with the page token (one call). Same
+  // poll jitter and the same spinner fallback as the session leg, so a
+  // panel relaunch wave still spreads instead of herding.
+  function _bootWithToken(d){
+    window.__LIVE_BOOT = true;
+    PAGE.token = d.token; PAGE.name = d.name; PAGE.live = true;
+    window.__POLL_PHASE_MS = Math.floor(Math.random() * _PJ_SPREAD_MS);
+    _armFallback();
+    setTimeout(function(){ loadPageData().then(_steadyStart); }, window.__POLL_PHASE_MS);
+  }
+  function _liveBootFailed(msg){
+    if (window.__LIVE_BOOT === 'failed') return;   // already shown
+    if (window.__LIVE_BOOT === false && !msg) return;   // already booted live; only a server refusal may reopen this screen
     window.__LIVE_BOOT = 'failed';
     try {
       var sp = document.getElementById('bootSpinner');
       sp.classList.remove('hide');
-      sp.innerHTML = '<div class="spin"></div>'
-        + '<p>We could not reach your Hayes Systems app just now.</p>'
-        + '<p style="margin-top:10px"><button class="btn btn-primary" '
-        + 'onclick="location.reload()" style="padding:9px 18px">Try again</button></p>';
+      // built with textContent: the server's words, never markup
+      sp.innerHTML = '';
+      var _spin = document.createElement('div'); _spin.className = 'spin';
+      var _p1 = document.createElement('p');
+      _p1.textContent = msg || 'We could not reach your Hayes Systems app just now.';
+      var _p2 = document.createElement('p'); _p2.style.marginTop = '10px';
+      var _b = document.createElement('button'); _b.className = 'btn btn-primary';
+      _b.style.padding = '9px 18px'; _b.textContent = 'Try again';
+      _b.addEventListener('click', function(){ location.reload(); });
+      _p2.appendChild(_b);
+      sp.appendChild(_spin); sp.appendChild(_p1); sp.appendChild(_p2);
       document.body.classList.add('boot-loading');
       window.__DEMO_LOCKED = true;   // demo renderers must respect this
     } catch (e) {}
-    setTimeout(function(){   // one silent retry before the user does it
-      try { location.reload(); } catch (e) {}
-    }, 30000);
+    if (!msg) {
+      setTimeout(function(){   // one silent retry before the user does it
+        try { location.reload(); } catch (e) {}
+      }, 30000);
+    }
+    // a server refusal is deterministic: no reload loop, the Try again
+    // button is the person's call
   }
-  // route 3: GHL's documented user-context handshake. Runs only when
-  // the page is inside a wrapper and neither URL nor referrer carried
-  // an identity. While it is in flight __LIVE_BOOT is 'pending'
-  // (truthy): the initial paint parks on the spinner - the 220c6e4
-  // lock extended to this window, a frame that may still prove a real
-  // identity never renders demo. Deny/timeout parks on the honest
-  // retry screen like a failed live boot (ops-review-2026-12
-  // site-ghl-app "A framed page with no identity falls to the demo"):
-  // a frame is never the marketing preview, which stays the bare tab.
+  window.__liveBootFailed = _liveBootFailed;   // _sessionReboot's refusal door
+  // route 3: GHL's documented user-context handshake. Since G2
+  // (crm-compat 12/15) it runs for EVERY framed page - the URL and
+  // referrer ids are hints, the sealed payload is the proof. While it
+  // is in flight __LIVE_BOOT is 'pending' (truthy): the initial paint
+  // parks on the spinner - the 220c6e4 lock extended to this window, a
+  // frame that may still prove a real identity never renders demo.
+  // Deny/timeout parks on the honest retry screen like a failed live
+  // boot (ops-review-2026-12 site-ghl-app "A framed page with no
+  // identity falls to the demo"): a frame is never the marketing
+  // preview, which stays the bare tab.
   var _ssoDone = false;
-  function _ssoFinish(granted, locId, note){
+  function _ssoFinish(granted, locId, d, msg){
     if (_ssoDone) return; _ssoDone = true;
     try { window.removeEventListener('message', _ssoOnMsg); } catch(e) {}
-    if (granted && _locOk(locId)) {
+    if (granted && _locOk(locId) && d && d.token) {
       try {
         var u = new URL(location.href);
         u.searchParams.set('locationId', _locOk(locId));
@@ -4728,10 +4771,10 @@ function applyFromData(d){
       } catch(e) {}
       loc = _locOk(locId);
       _beacon({sso: 'granted'});
-      _startLiveBoot();
+      _bootWithToken(d);
     } else {
-      _beacon({sso: note || 'none'});
-      _ssoFallBack();
+      _beacon({sso: granted ? 'no-token' : (locId || 'none')});
+      _ssoFallBack(msg || '');
     }
   }
   function _ssoOnMsg(ev){
@@ -4742,17 +4785,34 @@ function applyFromData(d){
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({encryptedData: payload})
-      }).then(function(r){ return r.ok ? r.json() : null; })
+      }).then(function(r){ return r.json().catch(function(){ return null; }); })
         .then(function(d){
-          if (d && d.ok && d.locationId) _ssoFinish(true, d.locationId);
-          else if (d && d.ok) _ssoFinish(false, '', 'agency-context');
+          // G2: a good decrypt answers with the page token itself.
+          // The payload stays in memory for this sitting only (the
+          // post-delete reboot re-proves with it); never in storage.
+          if (d && d.ok && d.token) {
+            PAGE.ssoProof = payload;
+            _ssoFinish(true, d.locationId, d);
+          // judge G2 catch (12/15), re-judge G2: the emergency switch
+          // must be reachable from inside the frame for EVERY refusal,
+          // the missing Shared Secret included. When the SERVER says it
+          // is in legacy mode and the URL carries an id, fall to the
+          // bare-id session route (which mints there) before any other
+          // refusal branch can park the page. Keep this the first
+          // else-if after the granted branch.
+          } else if (d && d.legacy && loc)
+            _ssoFinish(false, 'legacy', null, '');
           else if (d && d.error === 'sso-not-configured')
-            _ssoFinish(false, '', 'unconfigured');
-          else _ssoFinish(false, '', 'denied');
-        }).catch(function(){ _ssoFinish(false, '', 'net'); });
-    } catch (e) { _ssoFinish(false, '', 'err'); }
+            _ssoFinish(false, 'unconfigured', null, d.message || '');
+          else if (d && d.error === 'no_location')
+            _ssoFinish(false, 'agency-context', null, d.message || '');
+          else if (d && d.error === 'rate_limited')
+            _ssoFinish(false, 'rate', null, d.message || '');
+          else _ssoFinish(false, 'denied', null, (d && d.message) || '');
+        }).catch(function(){ _ssoFinish(false, 'net'); });
+    } catch (e) { _ssoFinish(false, 'err'); }
   }
-  function _ssoFallBack(){
+  function _ssoFallBack(msg){
     if (window.__LIVE_BOOT !== 'pending') return;
     if (_fbTimer) { clearTimeout(_fbTimer); _fbTimer = null; }
     // ops-review-2026-12 site-ghl-app "A framed page with no identity
@@ -4761,19 +4821,34 @@ function applyFromData(d){
     // demo running campaign with fixtures and leave apply() unlocked, so
     // a real client in a frame read a phantom campaign (Matt 11/8: a
     // real client never sees demo content). The frame now parks on the
-    // honest retry screen, demo locked, one silent retry, exactly as a
-    // failed live boot does; __LIVE_BOOT stays 'pending' for the call,
-    // _liveBootFailed owns the move to 'failed'.
+    // honest retry screen, demo locked, exactly as a failed live boot
+    // does; __LIVE_BOOT stays 'pending' for the call, _liveBootFailed
+    // owns the move to 'failed'.
+    //
+    // G2 (crm-compat 12/15): when the SERVER answered, its words go on
+    // the screen and nothing else is tried - in default mode the page
+    // never boots from a bare id. Only a silent wrapper (no answer at
+    // all) with an id in the URL asks the session route, and there the
+    // server decides alone: legacy mode mints as before 12/15, default
+    // mode answers sso_required and that message is what the person
+    // reads. No path in default mode ends in a bare-id session.
+    if (msg) { _liveBootFailed(msg); return; }
+    if (loc) { _startLiveBoot(); return; }
     _liveBootFailed();
   }
   function _ghlSso(){
     window.addEventListener('message', _ssoOnMsg);
-    setTimeout(function(){ _ssoFinish(false, '', 'none'); }, 4000);
+    setTimeout(function(){ _ssoFinish(false, 'none'); }, 4000);
     try {
       window.parent.postMessage({message: 'REQUEST_USER_DATA'}, '*');
-    } catch (e) { _ssoFinish(false, '', 'noparent'); }
+    } catch (e) { _ssoFinish(false, 'noparent'); }
   }
-  if (loc) { _startLiveBoot(); return; }
+  // G2 (crm-compat 12/15): the page boots through the handshake.
+  // A bare tab carrying an id has no wrapper to answer, so the server
+  // decides that one (legacy mints, default answers sso_required and
+  // the honest screen shows it). Inside the wrapper the sealed payload
+  // is asked for first, whatever the URL says.
+  if (loc && !_inFrame) { _startLiveBoot(); return; }
   if (_inFrame) { window.__LIVE_BOOT = 'pending'; _armFallback(); _ghlSso(); }
 })();
 
