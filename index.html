@@ -239,7 +239,7 @@ footer{background:var(--navy);border-top:1px solid rgba(217,164,65,.16);padding:
       <a href="#how">How It Works</a>
       <a href="#faq">FAQ</a>
       <a href="app.html" style="color:var(--gold)">Already a client?</a>
-      <a class="btn btn-primary nav-cta" href="#contact">Request a Campaign</a>
+      <a class="btn btn-primary nav-cta" href="/app.html">Start a campaign</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
@@ -250,7 +250,7 @@ footer{background:var(--navy);border-top:1px solid rgba(217,164,65,.16);padding:
     <a href="#how">How It Works</a>
     <a href="#faq">FAQ</a>
     <a href="app.html">Already a client?</a>
-    <a class="btn btn-primary" href="#contact">Request a Campaign</a>
+    <a class="btn btn-primary" href="/app.html">Start a campaign</a>
   </div>
 </nav>
 
@@ -263,9 +263,9 @@ footer{background:var(--navy);border-top:1px solid rgba(217,164,65,.16);padding:
     <div>
       <span class="eyebrow">Lead reactivation for real estate teams</span>
       <h1>The cheapest leads you'll ever work are the ones <span class="accent">you already paid for.</span></h1>
-      <p class="lede">Giving your old leads a second chance doesn't have to mean sacrificing time on your fresh ones. Our lead reactivation service is built for busy agencies who would rather close deals than sift through old CRM entries. Support for a broad range of industry standards means we work where you do and book appointments straight onto your existing calendar. No maze of surcharges, credits and per-minute fees to navigate: you pay per appointment that lands on your calendar, plus one campaign fee. Don't let another agency sign the leads you already paid for. Request a campaign and be the one who reaches them first.</p>
+      <p class="lede">Giving your old leads a second chance doesn't have to mean sacrificing time on your fresh ones. Our lead reactivation service is built for busy agencies who would rather close deals than sift through old CRM entries. Support for a broad range of industry standards means we work where you do and book appointments straight onto your existing calendar. No maze of surcharges, credits and per-minute fees to navigate: you pay per appointment that lands on your calendar, plus one campaign fee. Don't let another agency sign the leads you already paid for. Start a campaign and be the one who reaches them first.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#contact">Request a campaign</a>
+        <a class="btn btn-primary" href="/app.html">Start a campaign</a>
         <a class="btn btn-outline" href="#how">See how it works</a>
       </div>
     </div>
@@ -397,7 +397,7 @@ footer{background:var(--navy);border-top:1px solid rgba(217,164,65,.16);padding:
 <section id="contact">
   <div class="container" style="max-width:980px">
     <div class="sec-head" style="margin-bottom:28px">
-      <span class="eyebrow">Request a campaign</span>
+      <span class="eyebrow">Start a campaign</span>
       <h2>Ready to start?</h2>
     </div>
     <div class="price-grid" style="align-items:start">
@@ -414,32 +414,11 @@ footer{background:var(--navy);border-top:1px solid rgba(217,164,65,.16);padding:
           <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Strict no-spam and opt out rules, no burned leads</li>
         </ul>
       </div>
-      <div class="form-card">
-      <form id="audit-form" onsubmit="return submitted(event)">
-        <div class="sub" style="margin-bottom:18px">No commitment. We'll reach out to the email you provide.</div>
-        <div class="row">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" required></div>
-          <div class="field"><label for="f-team">Team / brokerage</label><input id="f-team"></div>
-        </div>
-        <div class="row">
-          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" required></div>
-          <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" type="tel"></div>
-        </div>
-        <div class="field"><label for="f-notes">Anything we should know (optional)</label><textarea id="f-notes"></textarea></div>
-        <div class="field" style="margin:4px 0 0">
-          <div style="font-size:14px;line-height:1.55;color:rgba(10,27,46,.82)">Hayes Systems needs access to a supported CRM (or CSV export) and calendar app to run your campaign. Teams will also need a shared or round-robin booking calendar so we may assign appointments to available agents.</div>
-        </div>
-        <div class="field agree-row" style="display:flex;gap:10px;align-items:flex-start;margin:18px 0 0">
-          <input type="checkbox" id="f-reqs" required style="margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:#D9A441">
-          <label for="f-reqs" style="font-size:14px;line-height:1.5;cursor:pointer">I understand and meet the requirements for Hayes Systems lead reactivation services</label>
-        </div>
-        <button class="btn btn-primary" type="submit" id="audit-submit" style="width:100%;border:none;cursor:pointer;margin-top:14px">Request my campaign</button>
-        <div class="form-fine">We do not sell your data or use your email for promotions. <a href="privacy.html" style="color:var(--gold-ink);font-weight:600;text-decoration:underline">Privacy policy</a></div>
-      </form>
-      <div class="form-ok" id="form-ok">
-        <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h4>Request received.</h4>
-        <p>We'll reach out to the email you provided.</p>
+      <div class="form-card" style="text-align:left">
+        <div class="sub" style="margin-bottom:18px">No commitment. Create your account, connect your CRM or upload a list, and your campaign starts from the app.</div>
+        <p style="font-size:14px;line-height:1.55;color:rgba(10,27,46,.82);margin:0 0 6px">Hayes Systems needs access to a supported CRM (or CSV export) and calendar app to run your campaign. Teams will also need a card on file for billing.</p>
+        <a class="btn btn-primary" href="/app.html" style="display:block;text-align:center;border:none;cursor:pointer;margin-top:14px">Start a campaign</a>
+        <div class="form-fine">You can delete your data any time from the app. We do not sell your data or use your email for promotions. <a href="privacy.html" style="color:var(--gold-ink);font-weight:600;text-decoration:underline">Privacy policy</a>.</div>
       </div>
       </div>
     </div>
@@ -479,51 +458,6 @@ footer{background:var(--navy);border-top:1px solid rgba(217,164,65,.16);padding:
     : 'No problem - the card setup was cancelled. The link in your email works any time you are ready to try again.';
   el.hidden = false;
 })();
-function submitted(e){
-  e.preventDefault();
-  var f = e.target;
-  var v = function(id){ return document.getElementById(id).value.trim(); };
-  // hard gate (Matt 9/29): name + email must be real, requirements box ticked.
-  // Native `required` covers most of this; this catches whitespace-only and
-  // gives one clear message instead of a browser tooltip.
-  var missing = [];
-  if (!v('f-name')) missing.push('your name');
-  if (!v('f-email') || v('f-email').indexOf('@') < 1) missing.push('a valid email');
-  if (!document.getElementById('f-reqs').checked) missing.push('the requirements checkbox');
-  if (missing.length) {
-    alert('Please add ' + missing.join(' and ') + ' before requesting your campaign.');
-    return false;
-  }
-  var payload = {
-    name: v('f-name'), team: v('f-team'), email: v('f-email'), phone: v('f-phone'),
-    notes: v('f-notes')
-  };
-  var btn = document.getElementById('audit-submit');
-  btn.disabled = true; btn.textContent = 'Sending...';
-  fetch('https://ops.hayessystems.com/api/request/web', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(payload)
-  }).then(function(r){ return r.json(); }).then(function(d){
-    if (!d.ok) {
-      btn.disabled = false; btn.textContent = 'Request my campaign';
-      var fine = document.querySelector('#audit-form .form-fine');
-      fine.textContent = 'That did not go through. Email us at Matt@hayessystems.com and we will get you scheduled.';
-      fine.style.marginTop = '14px';
-      return;
-    }
-    document.getElementById('audit-form').style.display = 'none';
-    var ok = document.getElementById('form-ok');
-    ok.style.display = 'block';
-    var p = ok.querySelector('p');
-    if (p) p.textContent = 'Request received. We will follow up with you at ' + payload.email + '.';
-  }).catch(function(){
-    btn.disabled = false; btn.textContent = 'Request my campaign';
-    alert('Something went wrong sending the request. Email us directly at Matt@hayessystems.com.');
-  });
-  return false;
-}
-
 // Mobile nav dropdown
 (function(){
   var btn = document.getElementById('nav-toggle');

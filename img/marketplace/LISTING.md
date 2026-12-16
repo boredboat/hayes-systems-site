@@ -8,16 +8,12 @@ terminology, pricing disclosed, factual claims only).
 
 1. Your inactive contacts, back on your calendar. (appointments dashboard)
 2. You choose exactly who we reach. (campaign settings popup)
-3. Consent in. Appointment out. (activity feed)
+3. Replies in. Appointments out. (recent activity)
 4. Pay per appointment, plus one campaign fee. (billing with refund row)
 
-   Screenshot 4 (slide-s4.png) must be re-rendered before the listing is
-   submitted: its headline and its invoice line still carry the old
-   appointments-only pricing.
-   The billing panel picture inside the kit's slide 5 predates the
-   campaign fee too (its first weekly invoice shows one appointment at
-   $60; with the fee that invoice is $120). Re-shoot both with the app
-   as it stands.
+   All four slides were re-made 12/16 from the real app page as the
+   sandbox serves it (ghl-marketplace-2026-10/tools/make_listing_slides.py),
+   so the billing slide shows the campaign fee as its own line.
 
 ## Short description (listing subtitle)
 
