@@ -16,7 +16,7 @@
    },
    {
     "h": "4. How the data is protected",
-    "b": "Access is limited to Hayes Systems personnel operating the campaign. Data is encrypted in transit and stored on access-controlled systems. Contact details are removed at campaign closeout; only consent and opt-out records are retained (they are the legal record of the campaign) for five years. Hayes Systems maintains a Written Information Security Program as required by 201 CMR 17."
+    "b": "Access is limited to Hayes Systems personnel operating the campaign. Data is encrypted in transit and stored on access-controlled systems. Lead data is kept while the Client is with Hayes Systems and is deleted when the Client deletes their data in the app, except the opt-out and consent records the law requires. Consent and opt-out records are retained (they are the legal record of the campaign) for five years. Hayes Systems maintains a Written Information Security Program as required by 201 CMR 17."
    },
    {
     "h": "5. Opt-out handling",
@@ -24,7 +24,7 @@
    },
    {
     "h": "6. Term and end of service",
-    "b": "This agreement runs for the engagement and ends when the campaign closes and the final report is delivered."
+    "b": "This agreement runs for the engagement. The CRM and calendar connections the Client provides stay in place between campaigns, and a campaign's closeout does not revoke them. The Client may revoke a connection at any time, which ends Hayes Systems' access to that system at once. Hayes Systems deletes its stored access tokens at the end of the engagement. The engagement ends when the Client deletes their data in the app, uninstalls the app, or asks Hayes Systems in writing to end it."
    }
   ]
  },
@@ -37,7 +37,7 @@
    },
    {
     "h": "2. Fees and payment",
-    "b": "The Client will pay $60 per booked appointment. Billing runs weekly while the campaign is active; each weekly invoice covers that week's booked appointments. Invoices are charged automatically to the card on file. If a lead fails to attend a booked appointment, the appointment fee is refunded on the Client's notice. The Client may dispute any invoice within 14 days of receipt; Hayes Systems will review and correct confirmed errors."
+    "b": "The Client will pay $60 per booked appointment. The Client pays Hayes Systems a non-refundable campaign fee of $60 for each reactivation campaign, charged on the campaign's first invoice, in addition to the per-appointment fee. The fee does not apply to a campaign that never starts or to months covered by a retainer. Billing runs weekly while the campaign is active; each weekly invoice covers that week's booked appointments. Invoices are charged automatically to the card on file. If a lead fails to attend a booked appointment, the appointment fee is refunded on the Client's notice. The Client may dispute any invoice within 14 days of receipt; Hayes Systems will review and correct confirmed errors."
    },
    {
     "h": "3. Client responsibilities",
@@ -49,7 +49,7 @@
    },
    {
     "h": "5. Data handling",
-    "b": "As set out in the Data Agreement: the lead list is used solely to provide the services under this agreement, is never sold or rented, and contact details are purged at closeout. Consent and opt-out records are retained for five years as the legal record of the campaign. Opt-outs stop all channels immediately and permanently."
+    "b": "As set out in the Data Agreement: the lead list is used solely to provide the services under this agreement and is never sold or rented. Lead data is kept while the Client is with Hayes Systems and is deleted when the Client deletes their data in the app, except the opt-out and consent records the law requires. Consent and opt-out records are retained for five years as the legal record of the campaign. Opt-outs stop all channels immediately and permanently."
    },
    {
     "h": "6. Term and termination",

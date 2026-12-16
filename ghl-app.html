@@ -563,7 +563,7 @@ body{padding:0}
       <div class="hiw-sep"></div>
       <div class="hiw-item">
         <div class="hiw-q"><span class="hiw-n">5</span>Billing</div>
-        <div class="hiw-a">You are billed per appointment booked, invoiced weekly via Stripe. Retainers are charged a non-refundable monthly fee and a reduced appointment fee.</div>
+        <div class="hiw-a">You are billed a non-refundable $60 campaign fee on the campaign's first invoice, then $60 per appointment booked, invoiced weekly via Stripe. Retainers are charged a non-refundable monthly fee and a reduced appointment fee.</div>
       </div>
       <div class="hiw-sep"></div>
       <div class="hiw-item">
@@ -629,8 +629,8 @@ body{padding:0}
     </div>
     <div class="wel-body">
       <p class="wel-lead">Personalized email outreach and an AI booking agent
-      that puts appointments straight on your calendar. <b>You pay only for
-      appointments that land.</b></p>
+      that puts appointments straight on your calendar. <b>You pay per
+      appointment that lands, plus one campaign fee.</b></p>
       <div class="wel-rail">
         <div class="wel-node"><div class="wel-dot">1</div><div class="wel-lbl">Connect<br>location</div></div>
         <div class="wel-node"><div class="wel-dot">2</div><div class="wel-lbl">Review<br>how it works</div></div>
@@ -691,15 +691,15 @@ body{padding:0}
 
     <div class="ob-step" id="obPricingStep">
       <h3>What you pay</h3>
-      <p>Simple and performance-based. You only pay when an appointment
-      lands on your calendar.</p>
+      <p>The campaign fee is non-refundable and shows up on the campaign's
+      first invoice. Invoices go out weekly while the campaign runs, with
+      a final one at close, charged to the card on file.</p>
       <div class="ob-price">
         <div class="op-big">$60 <small>per appointment</small></div>
         <ul>
-          <li>Billed weekly</li>
+          <li>Plus a $60 campaign fee, once per campaign</li>
           <li>No setup fee</li>
           <li>No subscription</li>
-          <li>Pay nothing if no appointments book</li>
           <li>No-show refunds</li>
         </ul>
       </div>
@@ -962,6 +962,7 @@ body{padding:0}
         <div class="ordfact"><span class="k">Calendar</span><span class="v" id="ordCal"></span></div>
         <div class="ordfact"><span class="k">Notices to</span><span class="v" id="ordEmail"></span></div>
         <div class="ordfact"><span class="k">Start date</span><span class="v" id="ordStart"></span></div>
+        <div class="ordfact" id="ordFeeRow"><span class="k">Campaign fee</span><span class="v">$60, non-refundable, on the campaign's first invoice</span></div>
       </div>
       <div class="ordtot"><span class="t">Due today</span><span class="z">$0.00</span></div>
       <div class="dialog-actions">
@@ -2402,6 +2403,10 @@ function _openOrderReview(){
   var _amt = document.querySelector('#pcOrderOverlay .ordli .amt');
   var _due = document.querySelector('#pcOrderOverlay .ordtot .z');
   if (_amt) _amt.textContent = _retO ? '$40 / appt' : '$60 / appt';
+  // the campaign fee (12/16) rides the campaign's first weekly invoice;
+  // a retainer's months carry none, so the row hides for retainers
+  var _feeRow = $('ordFeeRow');
+  if (_feeRow) _feeRow.style.display = _retO ? 'none' : '';
   if (_due) _due.textContent = '$0.00';
   open_('pcOrderOverlay');
 }
