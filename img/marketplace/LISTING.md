@@ -9,7 +9,7 @@ terminology, pricing disclosed, factual claims only).
 1. Your inactive contacts, back on your calendar. (appointments dashboard)
 2. You choose exactly who we reach. (campaign settings popup)
 3. Replies in. Appointments out. (recent activity)
-4. $60 to run a campaign. $60 per appointment. (billing with the fee row)
+4. Simple pricing. Small bills. (billing with the fee row)
 
    All four slides were re-made 12/16 from the real app page as the
    sandbox serves it (ghl-marketplace-2026-10/tools/make_listing_slides.py),
