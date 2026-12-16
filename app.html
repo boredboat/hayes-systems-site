@@ -305,95 +305,10 @@ body{padding:0}
     </div>
   </div>
 
-  <!-- THE APP: campaign view, spine, tabs (the ghl-app interface) -->
-  <div class="hero hide" id="heroBand">
-    <div class="state" id="statusRow">
-      <div class="pillrow">
-        <span class="pill run" id="pill"><span class="dot"></span><span id="pillTxt">Running</span></span>
-      </div>
-      <h1 id="stateH1"></h1>
-      <div class="sub" id="pillSub"></div>
-    </div>
-    <div class="nums" id="stats">
-      <div class="hnum"><div class="num" id="numE">0</div><div class="lbl">Emails</div></div>
-      <div class="hnum"><div class="num good" id="numA">0</div><div class="lbl">Appointments</div></div>
-    </div>
-  </div>
-
-  <!-- crm-compat A2: status.mode (the Follow Up Boss poll-mode warning) and
-       status.blockers, each with the control that clears it -->
-  <div class="warn hide" id="modeWarn"></div>
-  <div class="blk hide" id="blockerBox"></div>
-
-  <div class="spine hide" id="spine">
-    <div class="step" id="sp1"><span class="line l-l"></span><span class="d">1</span><span class="lbl">List checked</span><span class="line l-r"></span></div>
-    <div class="step" id="sp2"><span class="line l-l"></span><span class="d">2</span><span class="lbl">Launched</span><span class="line l-r"></span></div>
-    <div class="step" id="sp3"><span class="line l-l"></span><span class="d">3</span><span class="lbl">Outreach underway</span><span class="line l-r"></span></div>
-    <div class="step" id="sp4"><span class="line l-l"></span><span class="d">4</span><span class="lbl">Campaign completed</span><span class="line l-r"></span></div>
-  </div>
-
-  <!-- the panes fill from the status payload: appointments, campaigns,
-       invoices. Activity shows only what the status offers (an activity
-       list); with nothing offered the tab goes away rather than promising
-       content -->
-  <div id="tabsCard" class="hide">
-    <div class="tabs">
-      <button type="button" class="tab on" data-pane="apptSec">Appointments</button>
-      <button type="button" class="tab hide" data-pane="feedSec">Activity</button>
-      <button type="button" class="tab" data-pane="pastSec">Past campaigns</button>
-      <button type="button" class="tab" data-pane="invSec">Invoices</button>
-    </div>
-    <div class="pane on" id="apptSec">
-      <div id="apptList"></div>
-      <div class="empty" id="apptEmpty">Appointments booked by your campaign appear here as they land on your calendar.</div>
-    </div>
-    <div class="pane" id="feedSec">
-      <div id="feedList"></div>
-      <div class="empty" id="feedEmpty">Campaign activity appears here while outreach runs.</div>
-    </div>
-    <div class="pane" id="pastSec">
-      <div id="pastList"></div>
-      <div class="empty" id="pastEmpty">Finished campaigns appear here with their closeout numbers.</div>
-    </div>
-    <div class="pane" id="invSec">
-      <div id="invList"></div>
-      <div class="empty" id="invEmpty">Invoices appear here as they are issued.</div>
-    </div>
-  </div>
-
-  <!-- crm-compat A2: the campaign controls. Pause or Resume, Cancel
-       campaign, Report a no-show, Add or update card, Delete my data. The
-       three that change or end something open a confirm panel first;
-       nothing fires from the first click. -->
-  <div class="ctrlrow hide" id="ctrlRow">
-    <button type="button" class="btn btn-ghost" id="pauseBtn">Pause campaign</button>
-    <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel campaign</button>
-    <button type="button" class="btn btn-ghost" id="noshowBtn">Report a no-show</button>
-    <button type="button" class="btn btn-ghost" id="cardBtn">Add or update card</button>
-    <button type="button" class="btn btn-danger" id="deleteBtn">Delete my data</button>
-  </div>
-  <div class="cardline hide" id="cardLine"></div>
-
-  <div class="card panel hide" id="cancelPanel">
-    <h2>Cancel this campaign?</h2>
-    <p class="cbody">Outreach stops now and this campaign closes. This cannot be undone. Your account and your CRM connection stay. To stop outreach for a while and keep the campaign, pause it instead.</p>
-    <div class="doorrow">
-      <button type="button" class="btn btn-danger" id="cancelGo">Cancel campaign</button>
-      <button type="button" class="btn btn-ghost" id="cancelNo">Keep it running</button>
-    </div>
-  </div>
-
-  <div class="card panel hide" id="noshowPanel">
-    <h2>Report a no-show</h2>
-    <p class="cbody">Pick the appointment the lead missed. We refund that appointment.</p>
-    <label for="nsSel">Appointment</label>
-    <select id="nsSel" autocomplete="off"></select>
-    <div class="doorrow">
-      <button type="button" class="btn btn-primary" id="nsGo">Report no-show</button>
-      <button type="button" class="btn btn-ghost" id="nsNo">Back</button>
-    </div>
-  </div>
-
+  <!-- C1 (crm-compat 12/15): the campaign view that lived here (the status
+       card, spine, tabs and the control row) is gone: ghl-app.html is the
+       ONE app page for every platform and this page hands off to it. The
+       upload card keeps the one deletion door (typed business name). -->
   <div class="card panel hide" id="deletePanel">
     <h2>Delete my data</h2>
     <p class="cbody" id="delBody">Delete my data erases our copy and ends our access. This cannot be undone. Type your business name to confirm.</p>
@@ -406,14 +321,6 @@ body{padding:0}
     <div class="err hide" id="delErr"></div>
   </div>
 
-  <div class="actrow hide" id="actRow">
-    <div class="actrow-btns">
-      <button class="btn btn-primary" id="reqBtn">Start a new campaign</button>
-    </div>
-    <span class="cooldown" id="startNote">A start pulls a fresh copy of your list from your CRM connection. If your contact info, scheduling setup, or agent roster changed since the last run, email Matt@hayessystems.com with the corrections before you start.</span>
-    <span class="cooldown hide" id="cooldown"></span>
-  </div>
-
 </div>
 
 <div class="toast" id="toast"></div>
@@ -422,7 +329,6 @@ body{padding:0}
 (function(){
   var API = 'https://ops.hayessystems.com';
   function $(id){ return document.getElementById(id); }
-  var POLL_MS = 20000;   // the status poll: every 20 s, only while starting or running
   var toastT = null;
   function toast(msg){
     var t = $('toast');
@@ -432,7 +338,7 @@ body{padding:0}
     toastT = setTimeout(function(){ t.classList.remove('show'); }, 4200);
   }
   // every status-sourced string goes through here before it reaches
-  // innerHTML (the tables and the blocker box are built as markup)
+  // innerHTML (the blocker box used to be built as markup)
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -455,15 +361,31 @@ body{padding:0}
       body: JSON.stringify(body || {})
     });
   }
-  var VIEW = ['doorCard','connectCard','csvCard','heroBand','modeWarn','blockerBox',
-              'spine','tabsCard','ctrlRow','cardLine','actRow',
-              'cancelPanel','noshowPanel','deletePanel'];
+  // C1 (crm-compat 12/15, owner: "the rest of the app should be the GHL
+  // app just modified slightly to work for the others"): app.html is
+  // the FRONT DOOR and nothing else - the sign-in and sign-up door, the
+  // connect picker (Follow Up Boss key, GoHighLevel bind, CSV) and the
+  // CSV upload card (upload, numbers, confirm and launch). The app is
+  // ONE page for every platform, ghl-app.html, and this page hands off
+  // to it with ?via=account once the signed-in account has a connected
+  // client on any platform, or a campaign. A CSV client with no live
+  // campaign still sees the upload card first. The campaign view that
+  // lived here (status card, spine, tabs, control row) is gone with it.
+  var APP = '/ghl-app.html?via=account';
+  var VIEW = ['doorCard','connectCard','csvCard','deletePanel'];
   function showOnly(ids){
     VIEW.forEach(function(id){
-        var el = $(id);
-        if (el) { el.classList.toggle('hide', ids.indexOf(id) < 0); }
-      });
+      var el = $(id);
+      if (el) { el.classList.toggle('hide', ids.indexOf(id) < 0); }
+    });
     $('bootSpinner').classList.add('hide');
+  }
+  function handOff(){
+    // judge C1 F1: the stamp lets the app tell a hand-off that just
+    // happened from a fresh visit, so a refused boot never bounces back
+    // here into another hand-off
+    try { window.sessionStorage.setItem('hayesHandoff', String(Date.now())); } catch (e) {}
+    location.replace(APP);
   }
 
   // ── how it works dropdown ───────────────────────────────────────────
@@ -487,8 +409,18 @@ body{padding:0}
 
   // ── boot: the account session is the door ───────────────────────────
   // /api/auth/me separates signed out from signed in with no CRM; the
-  // bound client comes from /api/portal/whoami (session mode). No page
-  // token is ever minted or held here.
+  // bound client and its platform come from /api/portal/whoami (session
+  // mode) and /api/client/status says whether a campaign is live. No
+  // page token is ever minted or held here: the app page boots itself
+  // through /api/auth/app-session.
+  var ST = null;                      // the last status payload (the upload card's card + delete gates)
+  var CRM = '', CLIENT_NAME = '';
+  function stateOf(st){
+    if (!st) { return 'idle'; }
+    if (st.state) { return st.state; }
+    // the route's own running flag (a payload without the state field)
+    return (st.campaign && st.campaign.running) ? 'running' : 'idle';
+  }
   function boot(again){
     jfetch('/api/auth/me').then(function(r){
       if (!r.j || !r.j.ok){
@@ -520,13 +452,34 @@ body{padding:0}
         CRM = crm;
         CLIENT_NAME = name;
         $('csvEmail').value = email;
-        // every connected client gets the status card first (crm-compat
-        // A2): a CSV client with a live campaign sees the campaign view
-        // like anyone else, and the upload card opens only when the
-        // status says idle
-        enterCampaign();
+        // the hand-off rule (C1): a live campaign (starting, blocked or
+        // running) on any platform, or any connected client that is not
+        // a CSV list, goes to the app; a CSV client with no live
+        // campaign (idle or ended) opens the upload card
+        return jfetch('/api/client/status').then(function(s){
+          if (s.status === 401){ showDoor(true); return; }
+          var st = (s.j && s.j.ok) ? s.j : null;
+          var state = stateOf(st);
+          // the app's CSV Start lands here with ?upload=1 (judge C1-r2
+          // N2): a CSV list is a file, so the upload card opens before
+          // the hand-off rule; the hint leaves the URL at once
+          if (CRM === 'csv' && /[?&]upload=1/.test(location.search)){
+            try { history.replaceState(null, '', '/app.html'); } catch (e) {}
+            ST = st; showUpload(); return;
+          }
+          if (state !== 'idle' && state !== 'ended'){ handOff(); return; }
+          if (CRM !== 'csv'){ handOff(); return; }
+          ST = st;
+          showUpload();
+        });
       });
     });
+  }
+  function showDoor(ended){
+    ST = null;
+    showOnly(['doorCard']);
+    ['signOutLink','switchLink'].forEach(function(id){ $(id).classList.add('hide'); });
+    if (ended){ $('doorBody').textContent = 'Your session ended. Sign in again.'; }
   }
 
   // ── the no-CRM door: the connect picker ─────────────────────────────
@@ -574,7 +527,7 @@ body{padding:0}
           location: ghl.value.trim()
         }).then(function(r){
           if (r.status === 200 && r.j && r.j.ok){
-            // a fresh load boots on the bound client's campaign view
+            // a fresh load decides: the bound client hands off to the app
             location.replace('/app.html');
             return;
           }
@@ -598,7 +551,7 @@ body{padding:0}
           }
           go.disabled = false;
           go.textContent = 'Connect';
-          err.textContent = (r.j && r.j.message)
+          err.textContent = (r.j && (r.j.message))
             || 'We could not connect just now. Try again in a moment.';
           err.classList.remove('hide');
         });
@@ -611,8 +564,8 @@ body{padding:0}
       }).then(function(r){
         if (r.status === 200 && r.j && r.j.ok){
           tok.value = '';
-          // a fresh load boots on the new connection (csv opens the
-          // upload view, a CRM opens the campaign view)
+          // a fresh load decides: a CRM hands off to the app, csv opens
+          // the upload card
           location.replace('/app.html');
           return;
         }
@@ -628,12 +581,40 @@ body{padding:0}
 
   // ── the CSV upload state (the clients.html upload view) ─────────────
   var csvWired = false, csvText = '';
+  function showUpload(){
+    ['csvStep2','csvStep3'].forEach(function(id){ $(id).classList.add('hide'); });
+    $('csvStep1').classList.remove('hide');
+    showOnly(['csvCard']);
+    wireCsv();
+  }
   function wireCsv(){
     if (csvWired) { return; }
     csvWired = true;
     // delete my data is the one deletion door for every client (judge A2
     // S3: an idle CSV account had none from this card)
     $('csvDeleteBtn').addEventListener('click', openDelete);
+    $('delNo').addEventListener('click', closePanels);
+    $('delName').addEventListener('input', function(){
+      $('delGo').disabled = !ST || !ST.client || (this.value.trim() !== ST.client);
+    });
+    $('delGo').addEventListener('click', function(){
+      if (!ST || !ST.client || $('delName').value.trim() !== ST.client) return;
+      var b = this;
+      b.disabled = true;
+      post('/api/client/delete-data', {confirm_name: $('delName').value.trim()}).then(function(r){
+        if (r.status === 401){ showDoor(true); return; }
+        var d = r.j || {};
+        if (r.status === 200 && d.ok){
+          try { sessionStorage.setItem('hayesDeleted', '1'); } catch (e) {}
+          location.replace('/app.html');
+          return;
+        }
+        b.disabled = false;
+        $('delErr').textContent = d.message || d.error || 'We could not delete just now. Try again in a minute.';
+        $('delErr').classList.remove('hide');
+      });
+    });
+    $('csvCardBtn').addEventListener('click', openCardSetup);
     var drop = $('drop'), file = $('file'), dt = $('dt'), ds = $('ds'),
         go = $('go'), err = $('csvErr');
     function ready(){
@@ -746,271 +727,25 @@ body{padding:0}
           lerr.classList.remove('hide');
           return;
         }
-        // the page is the confirmation (launch and kickoff emails are
-        // retired, owner 12/1): the status view takes over from here and
-        // its poll watches the start
+        // the page is the confirmation of a launch (launch and kickoff
+        // emails are retired, owner 12/1); the app takes over from here
+        // and its own poll watches the start
         $('dMsg').textContent = 'Your campaign is starting.';
         $('csvStep2').classList.add('hide');
         $('csvStep3').classList.remove('hide');
         window.scrollTo(0, 0);
-        setTimeout(enterCampaign, 1800);
+        setTimeout(handOff, 1800);
       });
     });
   }
 
-  // ── the campaign view: /api/client/status is the data ───────────────
-  // crm-compat A2 (12/15): the state field drives the view (idle, starting,
-  // blocked, running, ended). The status is read once on boot, polled every
-  // 20 s only while the state is starting or running, and read again at
-  // once after any action. A 401 on any call opens the sign-in door
-  // instead of a grey Between campaigns pill. A toast prefers the server's
-  // message over its error code.
-  var ST = null;                      // the last status payload
-  var CRM = '', CLIENT_NAME = '';
-  var pollT = null, pausedLoc = false;
-  var startWired = false, ctlWired = false;
-  var PANELS = ['cancelPanel','noshowPanel','deletePanel'];
-
-  function stateOf(st){
-    if (!st) { return 'idle'; }
-    if (st.state) { return st.state; }
-    // the route's own running flag (the payload before the state field)
-    return (st.campaign && st.campaign.running) ? 'running' : 'idle';
-  }
-  function isLive(st){
-    var s = stateOf(st);
-    return s === 'starting' || s === 'running';
-  }
-  function apptRows(st){
-    return (st && Array.isArray(st.appointments)) ? st.appointments : [];
-  }
-  function apptCount(st){
-    // the hero number is the RUNNING campaign's count (the backend's
-    // appointments_count); the list in the tab spans every campaign
-    // (judge A2 S1: a later campaign must not wear the old appointments)
-    if (st && typeof st.appointments_count === 'number'){ return st.appointments_count; }
-    if (st && Array.isArray(st.appointments)) { return st.appointments.length; }
-    return (st && st.appointments) || 0;
-  }
-  // the backend names the lead lead_name and the local time start_local
-  // (judge A2 F1: reading lead and start drew blank cells and a UTC stamp)
-  function apptLead(a){ return (a && (a.lead_name || a.lead)) || ''; }
-  function apptWhen(a){ return (a && (a.start_local || a.start)) || ''; }
-  // a refunded no-show reads "no-show reported" on the backend (judge A2 F2)
-  function isRefunded(a){ return /refunded|reported/i.test(String((a && a.status) || '')); }
-  function apptReportable(a){
-    // the backend names the rows the report accepts (past, unreported,
-    // inside its 14-day window); the heuristic below is only for a payload
-    // without the flag
-    if (a && typeof a.reportable === 'boolean') return a.reportable;
-    // a no-show is reported for an appointment that already happened; the
-    // server refuses a future one (outside the reportable window)
-    if (isRefunded(a)) return false;
-    var ts = Date.parse(String((a && a.start) || ''));
-    return !isFinite(ts) || ts <= Date.now();
-  }
-  function isPaused(st){
-    var flagged = st && (st.paused != null || (st.campaign && st.campaign.paused != null));
-    if (flagged){ return !!(st.paused || (st.campaign && st.campaign.paused)); }
-    return pausedLoc;
-  }
-
-  function stopPoll(){
-    if (pollT){ clearInterval(pollT); pollT = null; }
-  }
-  function syncPoll(){
-    stopPoll();                           // clear before set: never two timers
-    if (isLive(ST)){ pollT = setInterval(refresh, POLL_MS); }
-  }
-  function refresh(){
-    return jfetch('/api/client/status').then(function(r){
-      if (r.status === 401){ showDoor(true); return; }
-      renderStatus(r);
-    });
-  }
-  function showDoor(ended){
-    stopPoll();
-    ST = null;
-    showOnly(['doorCard']);
-    ['signOutLink','switchLink'].forEach(function(id){ $(id).classList.add('hide'); });
-    if (ended){ $('doorBody').textContent = 'Your session ended. Sign in again.'; }
-  }
-  function enterCampaign(){
-    showOnly(['heroBand','tabsCard','ctrlRow','actRow']);
-    $('stateH1').textContent = CLIENT_NAME || 'Your campaign';
-    wireControls();
-    wireStart();
-    return refresh();
-  }
-  function showUpload(){
-    stopPoll();
-    ['csvStep2','csvStep3'].forEach(function(id){ $(id).classList.add('hide'); });
-    $('csvStep1').classList.remove('hide');
-    showOnly(['csvCard']);
-    wireCsv();
-  }
+  // ── the two panels the upload card owns: card setup and delete my data ──
   function openPanel(id){
     PANELS.forEach(function(p){ $(p).classList.toggle('hide', p !== id); });
   }
+  var PANELS = ['deletePanel'];
   function closePanels(){
     PANELS.forEach(function(p){ $(p).classList.add('hide'); });
-  }
-  // every control's action: the button never sticks, a 401 is the door,
-  // the server's message beats its code, and the status is read again
-  function act(path, body, btn, okMsg, onOk){
-    if (btn) { btn.disabled = true; }
-    return post(path, body).then(function(r){
-      if (btn) { btn.disabled = false; }
-      if (r.status === 401){ showDoor(true); return; }
-      var d = r.j || {};
-      if (r.status === 200 && d.ok){
-        if (onOk) { onOk(d); }
-        toast(d.message || okMsg || 'Done.');
-        return refresh();
-      }
-      toast(d.message || d.error || 'Something went wrong. Try again in a minute.');
-    });
-  }
-
-  function renderStatus(r){
-    if (r.status === 401){ showDoor(true); return; }
-    var st = (r.j && r.j.ok) ? r.j : null;
-    if (!st){
-      // a failed read is said out loud and draws NO live controls (judge
-      // A2 F4: this used to leave the green Running pill with Start and
-      // every control enabled under an error sentence)
-      $('pill').className = 'pill nonepill';
-      $('pillTxt').textContent = 'Status unavailable';
-      $('pillSub').textContent = 'We could not read your campaign just now. Try again in a minute.';
-      ['stats', 'spine', 'tabsCard', 'ctrlRow', 'cardLine', 'actRow'].forEach(function(id){
-        $(id).classList.add('hide');
-      });
-      closePanels();     // no live button survives a failed read
-      var _bb = $('blockerBox');
-      _bb.innerHTML = '<div class="doorrow"><button type="button" class="btn btn-ghost" data-act="check">Try again</button></div>';
-      _bb.classList.remove('hide');
-      toast('We could not read your campaign just now. Try again in a minute.');
-      return;
-    }
-    ST = st;
-    // a failed read hides these (judge A2 F4); a good read brings them
-    // back, so Try again and the next poll both recover without a reload
-    ['tabsCard', 'ctrlRow'].forEach(function(id){ $(id).classList.remove('hide'); });
-    var s = stateOf(st), running = (s === 'running'), paused = isPaused(st);
-    if (CRM === 'csv' && s === 'idle'){ showUpload(); return; }
-    var pill = $('pill'), pillTxt = $('pillTxt'), sub = $('pillSub');
-    if (s === 'starting'){
-      pill.className = 'pill start';
-      pillTxt.textContent = 'Starting';
-      sub.textContent = 'Your campaign is starting. We are reading your CRM now.';
-    } else if (running && paused){
-      pill.className = 'pill nonepill';
-      pillTxt.textContent = 'Paused';
-      sub.textContent = (st.paused_until)
-        ? 'Paused until ' + st.paused_until + '. Replies and bookings still come in.'
-        : (st.paused_reason === 'billing')
-          ? 'Paused: an invoice is waiting on payment. Replies and bookings still come in.'
-          : 'Paused. Outreach stops until you resume.';
-    } else if (running){
-      pill.className = 'pill run';
-      pillTxt.textContent = 'Running';
-      sub.textContent = 'Campaign ' + ((st.campaign && st.campaign.id) || '') + ' is underway.';
-    } else if (s === 'blocked'){
-      pill.className = 'pill blk';
-      pillTxt.textContent = 'Needs your attention';
-      sub.textContent = 'Your start is waiting on the items below. Each one says what to do.';
-    } else {
-      pill.className = 'pill nonepill';
-      pillTxt.textContent = (s === 'ended') ? 'Campaign ended' : 'Between campaigns';
-      sub.textContent = (s === 'ended') ? 'Your last campaign is closed.'
-                                        : 'No campaign running.';
-    }
-    var showNums = (s === 'starting' || running);
-    $('stats').classList.toggle('hide', !showNums);
-    if (showNums){
-      $('numE').textContent = (st.emails_sent || 0).toLocaleString();
-      $('numA').textContent = apptCount(st).toLocaleString();
-    }
-    $('spine').classList.toggle('hide', !showNums);
-    if (showNums){
-      $('sp1').className = 'step done';
-      $('sp2').className = (s === 'starting') ? 'step now' : 'step done';
-      $('sp3').className = (s === 'starting') ? 'step' : 'step now';
-      $('sp4').className = 'step';
-    }
-    renderBlockers(st, s);
-    renderMode(st);
-    renderCard(st);
-    renderControls(st, s, paused);
-    renderTabs(st);
-    renderStart(st, s);
-    syncPoll();
-  }
-
-  function renderStart(st, s){
-    var row = $('actRow'), btn = $('reqBtn'), cd = $('cooldown'), note = $('startNote');
-    // Start is never offered while a campaign runs or starts, and a
-    // blocked start shows its blockers with their controls instead
-    var show = (s === 'idle' || s === 'ended');
-    row.classList.toggle('hide', !show);
-    if (!show){ return; }
-    var until = st.cooldown_until;
-    cd.classList.toggle('hide', !until);
-    note.classList.toggle('hide', !!until);
-    if (until){
-      cd.textContent = 'Campaigns need at least 3 months between runs. Your next campaign opens ' + until + '.';
-    }
-    btn.textContent = 'Start a new campaign';
-    btn.disabled = !!until;
-  }
-
-  function renderBlockers(st, s){
-    var box = $('blockerBox');
-    var bl = (s === 'blocked' && Array.isArray(st.blockers)) ? st.blockers : [];
-    if (!bl.length){
-      box.classList.add('hide');
-      box.innerHTML = '';
-      return;
-    }
-    var h = '<div class="blk-h">Before we can start:</div><ul>';
-    bl.forEach(function(b){
-      var a = (b && b.action) || 'contact_us';
-      h += '<li><span class="blk-msg">' + esc((b && b.msg) || 'Something needs your attention before we can start.') + '</span><span class="blk-act">';
-      if (a === 'add_card'){
-        h += '<button type="button" class="btn btn-ghost" data-act="add_card">Add or update card</button>';
-      } else if (a === 'retry'){
-        h += '<button type="button" class="btn btn-primary" data-act="retry">Try again</button>';
-      } else {
-        // connect_calendar and contact_us: this page has no calendar
-        // door, so a person is the way through
-        h += '<a class="btn btn-ghost" href="/help.html" data-act="' + esc(a) + '">Contact us</a>';
-      }
-      h += '</span></li>';
-    });
-    h += '</ul><div class="doorrow"><button type="button" class="btn btn-ghost" data-act="check">Check again</button> <button type="button" class="btn btn-ghost" data-act="discard">Cancel this start</button></div>';
-    box.innerHTML = h;
-    box.classList.remove('hide');
-  }
-
-  function renderMode(st){
-    var m = st && st.mode, text = '';
-    var pollLine = 'Your Follow Up Boss key runs in poll mode: we check for new appointments on a schedule instead of hearing about them as they book. An owner key lets us register the webhook so we hear about bookings as they happen.';
-    if (m && typeof m === 'object'){
-      text = m.warning || ((m.mode === 'poll' || m.kind === 'poll') ? pollLine : '');
-    } else if (typeof m === 'string' && /poll/i.test(m)){
-      text = pollLine;
-    }
-    var w = $('modeWarn');
-    w.textContent = text;
-    w.classList.toggle('hide', !text);
-  }
-
-  function renderCard(st){
-    var c = (st && st.card) || {};
-    $('cardLine').textContent = c.on_file
-      ? 'A card is on file.'
-      : 'No card on file. Add one before you start a campaign.';
-    $('cardLine').classList.remove('hide');
   }
   // the card control: the setup link the status carries, else a fresh one
   // from the card route; it opens in a new tab
@@ -1025,147 +760,6 @@ body{padding:0}
       toast(d.message || d.error || 'We could not open the card page. Try again in a minute.');
     });
   }
-
-  function renderControls(st, s, paused){
-    $('pauseBtn').textContent = paused ? 'Resume campaign' : 'Pause campaign';
-    $('pauseBtn').classList.toggle('hide', s !== 'running');
-    $('cancelBtn').classList.toggle('hide', s !== 'running');
-    var open = apptRows(st).filter(apptReportable);
-    $('noshowBtn').classList.toggle('hide', !open.length);
-  }
-
-  function renderTabs(st){
-    var appts = apptRows(st);
-    $('apptList').innerHTML = appts.length
-      ? '<table class="tbl"><tr><th>When</th><th>Lead</th><th>Agent</th><th>Status</th></tr>'
-        + appts.map(function(a){
-            return '<tr><td>' + esc(apptWhen(a)) + '</td><td>' + esc(apptLead(a)) + '</td><td>' + esc(a.agent) + '</td><td>' + esc(a.status) + '</td></tr>';
-          }).join('') + '</table>'
-      : '';
-    $('apptEmpty').classList.toggle('hide', !!appts.length);
-    var inv = (st && Array.isArray(st.invoices)) ? st.invoices : [];
-    $('invList').innerHTML = inv.length
-      ? '<table class="tbl"><tr><th>Invoice</th><th>Date</th><th>Amount</th><th>Status</th></tr>'
-        + inv.map(function(v){
-            return '<tr><td>' + esc(v.number) + '</td><td>' + esc(v.date) + '</td><td>' + esc(v.amount) + '</td><td>' + esc(v.status) + '</td></tr>';
-          }).join('') + '</table>'
-      : '';
-    $('invEmpty').classList.toggle('hide', !!inv.length);
-    var past = (st && Array.isArray(st.campaigns)) ? st.campaigns : [];
-    $('pastList').innerHTML = past.length
-      ? '<table class="tbl"><tr><th>Campaign</th><th>Started</th><th>Ended</th><th>Emails</th><th>Appointments</th></tr>'
-        + past.map(function(c){
-            return '<tr><td>' + esc((c.id != null) ? 'Campaign ' + c.id : 'Campaign') + '</td><td>' + esc(c.started) + '</td><td>' + esc(c.ended) + '</td><td>' + esc(c.emails) + '</td><td>' + esc(c.appointments) + '</td></tr>';
-          }).join('') + '</table>'
-      : '';
-    $('pastEmpty').classList.toggle('hide', !!past.length);
-    // Activity shows only what the status offers; with nothing offered
-    // the tab goes away
-    var act = (st && Array.isArray(st.activity)) ? st.activity : [];
-    var feedTab = document.querySelector('.tab[data-pane="feedSec"]');
-    feedTab.classList.toggle('hide', !act.length);
-    $('feedList').innerHTML = act.map(function(x){
-      return '<div class="feedrow">' + esc(typeof x === 'string' ? x : (x.msg || x.text || '')) + '</div>';
-    }).join('');
-    $('feedEmpty').classList.toggle('hide', !!act.length);
-    if (!act.length && feedTab.classList.contains('on')){ selectTab('apptSec'); }
-  }
-
-  function selectTab(pane){
-    var tabs = document.querySelectorAll('.tab');
-    for (var k = 0; k < tabs.length; k++){
-      tabs[k].className = 'tab' + (tabs[k].getAttribute('data-pane') === pane ? ' on' : '');
-    }
-    var panes = document.querySelectorAll('.pane');
-    for (var p = 0; p < panes.length; p++){
-      panes[p].className = 'pane' + (panes[p].id === pane ? ' on' : '');
-    }
-  }
-
-  // ── the controls (wired once) ───────────────────────────────────────
-  function wireControls(){
-    if (ctlWired) return;
-    ctlWired = true;
-    $('pauseBtn').addEventListener('click', function(){
-      var was = isPaused(ST);
-      act(was ? '/api/client/resume' : '/api/client/pause', {}, this,
-          was ? 'Resumed. Outreach continues.' : 'Paused. Outreach stops until you resume.',
-          function(){ pausedLoc = !was; });
-    });
-    $('cancelBtn').addEventListener('click', function(){ openPanel('cancelPanel'); });
-    $('cancelNo').addEventListener('click', closePanels);
-    $('cancelGo').addEventListener('click', function(){
-      closePanels();
-      act('/api/client/cancel-campaign', {}, this, 'Campaign cancelled.');
-    });
-    $('noshowBtn').addEventListener('click', openNoshow);
-    $('nsNo').addEventListener('click', closePanels);
-    $('nsGo').addEventListener('click', function(){
-      var id = $('nsSel').value;
-      if (!id) return;
-      closePanels();
-      // the contract names the appointment id; the shared no-show core
-      // reads appointment_ref, so both carry the same id
-      act('/api/client/report-no-show', {appointment_id: id, appointment_ref: id}, this,
-          'Thanks. We refunded that appointment.');
-    });
-    $('cardBtn').addEventListener('click', openCardSetup);
-    $('csvCardBtn').addEventListener('click', openCardSetup);
-    $('blockerBox').addEventListener('click', function(e){
-      var b = e.target.closest('[data-act]');
-      if (!b) return;
-      var a = b.getAttribute('data-act');
-      if (a === 'add_card'){ e.preventDefault(); openCardSetup(); }
-      else if (a === 'retry'){ e.preventDefault(); retryStart(); }
-      else if (a === 'discard'){ e.preventDefault(); discardStart(); }
-      else if (a === 'check'){ e.preventDefault(); refresh(); }
-    });
-    $('deleteBtn').addEventListener('click', openDelete);
-    $('delNo').addEventListener('click', closePanels);
-    $('delName').addEventListener('input', function(){
-      $('delGo').disabled = !ST || !ST.client || (this.value.trim() !== ST.client);
-    });
-    $('delGo').addEventListener('click', function(){
-      if (!ST || !ST.client || $('delName').value.trim() !== ST.client) return;
-      var b = this;
-      b.disabled = true;
-      post('/api/client/delete-data', {}).then(function(r){
-        if (r.status === 401){ showDoor(true); return; }
-        var d = r.j || {};
-        if (r.status === 200 && d.ok){
-          stopPoll();
-          try { sessionStorage.setItem('hayesDeleted', '1'); } catch (e) {}
-          location.replace('/app.html');
-          return;
-        }
-        b.disabled = false;
-        $('delErr').textContent = d.message || d.error || 'We could not delete just now. Try again in a minute.';
-        $('delErr').classList.remove('hide');
-      });
-    });
-    var tabs = document.querySelectorAll('.tab');
-    for (var i = 0; i < tabs.length; i++){
-      tabs[i].addEventListener('click', function(){ selectTab(this.getAttribute('data-pane')); });
-    }
-  }
-
-  function openNoshow(){
-    // the picker offers the appointments the status lists, minus the ones
-    // already refunded
-    var open = apptRows(ST).filter(apptReportable);
-    if (!open.length){ toast('No appointments to report yet.'); return; }
-    var sel = $('nsSel');
-    sel.innerHTML = '';
-    open.forEach(function(a){
-      var o = document.createElement('option');
-      o.value = String(a.id);
-      o.textContent = (apptWhen(a) || 'Appointment') + (apptLead(a) ? ', ' + apptLead(a) : '');
-      sel.appendChild(o);
-    });
-    $('nsGo').disabled = false;
-    openPanel('noshowPanel');
-  }
-
   function openDelete(){
     // the typed business name (status.client) is the gate; deleting never
     // uninstalls the app (owner 12/15)
@@ -1176,53 +770,6 @@ body{padding:0}
     $('delGo').disabled = true;
     $('delErr').classList.add('hide');
     openPanel('deletePanel');
-  }
-
-  // ── the self-serve start (the clients.html session wiring) ──────────
-  function startCampaign(){
-    var btn = $('reqBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spin-sm"></span>Starting';
-    return post('/api/client/self-serve-start', {}).then(function(r){
-      var d = r.j;
-      if (r.status === 401){ showDoor(true); return; }
-      btn.disabled = false;
-      btn.textContent = 'Start a new campaign';   // the button never sticks
-      if (r.status === 200 && d && d.ok){
-        toast(d.message || 'Campaign starting.');
-        return refresh();
-      }
-      toast((d && (d.message || d.error))
-            || 'Something went wrong. Try again in a minute.');
-    });
-  }
-  function retryStart(){
-    // a parked start has its own retry door (judge A2 F3): re-posting the
-    // start route while a start is parked is refused by the server, so
-    // the old control did nothing
-    post('/api/client/retry-start', {}).then(function(r){
-      if (r.status === 401){ showDoor(true); return; }
-      var d = r.j || {};
-      toast(d.message || (d.blocked
-        ? 'Before we can start: ' + (d.blockers || []).join(' ')
-        : 'Your campaign is starting.'));
-      refresh();
-    });
-  }
-  function discardStart(){
-    post('/api/client/discard-start', {}).then(function(r){
-      if (r.status === 401){ showDoor(true); return; }
-      var d = r.j || {};
-      toast(d.message || (d.discarded
-        ? 'That start was cancelled.'
-        : 'Something went wrong. Try again in a minute.'));
-      refresh();
-    });
-  }
-  function wireStart(){
-    if (startWired) return;
-    startWired = true;
-    $('reqBtn').addEventListener('click', startCampaign);
   }
 
   // a delete that landed says so on the page it reloads into

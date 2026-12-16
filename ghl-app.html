@@ -462,6 +462,24 @@ body.billing-close .wrap>*:not(#billingCloser){display:none!important}
 body.boot-loading #heroBand, body.boot-loading #spine, body.boot-loading #tabsCard,
 body.boot-loading #actRow, body.boot-loading #connectBanner,
 body.boot-loading #schedCard{display:none!important}
+/* C1 (crm-compat 12/15): one app page for every platform. The body
+   carries plat-not-ghl after an account boot for Follow Up Boss, CSV and
+   the other key platforms; the GoHighLevel-only panels (the calendar
+   picker, tags, the audience preview, domains, connect-location, the
+   Calendly surface and its settings rows) are hidden there. */
+body.plat-not-ghl #setSurfaceRow, body.plat-not-ghl #setCalendarRow,
+body.plat-not-ghl #obAudienceStep, body.plat-not-ghl #obCalStep,
+body.plat-not-ghl #obClyField, body.plat-not-ghl #obConnectStep,
+body.plat-not-ghl #obSendDomainField, body.plat-not-ghl #sdCardUs,
+body.plat-not-ghl #sdCardThem,
+body.plat-not-ghl #connectBanner, body.plat-not-ghl #calOverlay,
+body.plat-not-ghl #audPcOverlay, body.plat-not-ghl #cfgCard{display:none!important}
+/* judge C1 F3: the delete dialog's Marketplace sentence is GoHighLevel's
+   alone; every other platform reads the account sentence */
+#delOtherNote{display:none}
+body.plat-not-ghl #delGhlNote{display:none!important}
+body.plat-not-ghl #delOtherNote{display:inline}
+#signOutLink{cursor:pointer}
 #bootSpinner{padding:48px 0;text-align:center}
 #bootSpinner p{font-size:13.5px;color:var(--mut)}
 #billingCloser{margin:0 auto;max-width:640px}
@@ -576,6 +594,8 @@ body{padding:0}
   <span class="barlink" id="settingsLink">Settings</span>
   <span class="barlink" id="retainerAdLink">Retainer service</span>
   <span class="barlink" id="contactLink">Contact us</span>
+  <!-- C1 (crm-compat 12/15): account mode only (the account boot shows it) -->
+  <span class="barlink hide" id="signOutLink">Sign out</span>
 </div></div>
 
 <div class="wrap">
@@ -720,7 +740,7 @@ body{padding:0}
       <div class="ob-fields" style="grid-template-columns:1fr">
         <div class="ob-field"><label for="obBusiness">Business name</label>
           <input id="obBusiness" value="Summit Realty Group"></div>
-        <div class="ob-field"><label for="obSendDomain">Sending domain</label>
+        <div class="ob-field" id="obSendDomainField"><label for="obSendDomain">Sending domain</label>
           <select id="obSendDomain" style="width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;background:#fff">
             <option value="">Hayes Systems default</option>
             <option value="__other">A different domain</option>
@@ -1259,7 +1279,7 @@ body{padding:0}
     <ul class="cx-list">
       <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>Any running campaign <b>ends immediately</b>: leads who respond after cancellation do not receive any outreach from us. A final invoice covering any pending charges will be issued.</span></li>
       <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>Lead data for your campaigns is <b>deleted</b>: names, emails, phone numbers, message history, and your imported lead list are removed from our systems</span></li>
-      <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>The connection to your account is <b>revoked</b>. We can no longer see your contacts. The app itself stays in your GoHighLevel sidebar until you remove it from your Marketplace apps.</span></li>
+      <li><span class='cx-x'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>The connection to your account is <b>revoked</b>. We can no longer see your contacts.<span id="delGhlNote"> The app itself stays in your GoHighLevel sidebar until you remove it from your Marketplace apps.</span><span id="delOtherNote"> The app stays in your account until you remove it.</span></span></li>
       <li><span class='cx-ok'><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 6.2 L4.8 9 L10 3.2" stroke="#15803d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>What stays: opt-out and consent records, so contacts who asked to stop contact stay suppressed, and your invoices and payment records, which accounting requires. <a href="https://www.hayessystems.com/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></li>
     </ul>
     <div class="field"><label for="delConfirm">Type <b id="delName"></b> to confirm</label>
@@ -1636,7 +1656,34 @@ function toast(msg){
 // below branches on PAGE.live.
 var API = 'https://ops.hayessystems.com';
 function auth(){ return {'Content-Type': 'application/json', 'X-Hayes-Token': PAGE.token}; }
-function api(path, body, quiet){
+// C1 (crm-compat 12/15): ONE app page for every platform. The account
+// boot (POST /api/auth/app-session) answers the page token together with
+// the client's platform and route prefix; every call below goes through
+// this ONE switch: a leading /api/ghl is rewritten to the page's prefix
+// (/api/fub for Follow Up Boss, CSV and the other key platforms). The
+// four raw fetch sites that carry the token route through _p() the same
+// way. The GoHighLevel-only routes (the calendar picker, tags, domains,
+// the audience preview, connect-location, sched-verify, recheck-list,
+// calendly-connect-url) are never fetched for another platform: they
+// resolve to a skipped answer, so no panel waits on a 404.
+var GHL_ONLY = {
+  '/api/ghl/audience-preview': 1, '/api/ghl/calendars': 1,
+  '/api/ghl/calendly-connect-url': 1, '/api/ghl/connect-location': 1,
+  '/api/ghl/domains': 1, '/api/ghl/recheck-list': 1,
+  '/api/ghl/sched-verify': 1, '/api/ghl/tags': 1
+};
+function _p(path){
+  if (PAGE.prefix && path.indexOf('/api/ghl') === 0) { return PAGE.prefix + path.slice(8); }
+  return path;
+}
+function _skipGhlOnly(path){
+  return {ok: false, error: 'not_on_this_platform', skipped: true, _status: 0};
+}
+function api(path, body, quiet, _retried){
+  if (PAGE.platform && PAGE.platform !== 'gohighlevel' && GHL_ONLY[path]) {
+    return Promise.resolve(_skipGhlOnly(path));
+  }
+  path = _p(path);
   // ops-review-2026-12 dashboard-routes re-judge D1: every answer
   // carries the order its request left in (_seq), so a page-data
   // read that left before a Retry can be told apart from the ones
@@ -1662,6 +1709,17 @@ function api(path, body, quiet){
       // letting it re-trigger loadPageData here made a
       // self-sustaining refresh cycle on every open panel
       // (83bd418..11/21). It passes quiet=1.
+      // C1 (crm-compat 12/15): in account mode a 401 means the page
+      // token or its session rolled - re-mint through
+      // /api/auth/app-session ONCE and answer the request again on the
+      // fresh token; a refusal sends the page back to the door inside
+      // _accountRemint, and the original 401 is what the caller sees.
+      if (j && j._status === 401 && window.PAGE && PAGE.account && !_retried) {
+        // one re-mint per request, never a loop
+        return _accountRemint().then(function(d){
+          return (d && d.ok) ? api(path, body, quiet, true) : j;
+        });
+      }
       if (body && !quiet && j && j.ok && window.PAGE && PAGE.bootOk
           && typeof loadPageData === 'function') {
         try { loadPageData(); } catch (e) {}
@@ -1926,7 +1984,7 @@ function renderActionBar(st){
 function openReconnect(){
   if (!PAGE.token) { toast('Reconnect is unavailable in preview mode.'); return; }
   toast('Opening your CRM to reconnect...');
-  fetch(API + '/api/ghl/reconnect-url', {
+  fetch(API + _p('/api/ghl/reconnect-url'), {
     headers: {'X-Hayes-Token': PAGE.token}
   }).then(function(r){return r.ok ? r.json() : null;}).then(function(d){
     if (d && d.ok && d.url) window.open(d.url, '_blank');
@@ -1936,7 +1994,7 @@ function openReconnect(){
 function openCardUpdate(){
   if (!PAGE.token) { toast('Payment setup is unavailable in preview mode.'); return; }
   toast('Opening secure payment update...');
-  fetch(API + '/api/ghl/stripe-setup', {
+  fetch(API + _p('/api/ghl/stripe-setup'), {
     method: 'POST',
     headers: {'Content-Type': 'application/json',
               'X-Hayes-Token': PAGE.token},
@@ -1951,7 +2009,9 @@ function openCardUpdate(){
 // PAGE state lives ABOVE the demo renders: renderPast stamps PAGE.pastN
 // at load, so declaring it lower (as history had it) threw on the
 // hoisted-undefined and killed every binding after it (found live 10/29)
-var PAGE = {token: null, name: null, data: null, dataAt: 0, bootOk: false, live: false, cooldownClosed: false, needsConnect: false, pastN: 0, lastPast: null, apiSeq: 0, retrySentSeq: 0};
+var PAGE = {token: null, name: null, data: null, dataAt: 0, bootOk: false, live: false, cooldownClosed: false, needsConnect: false, pastN: 0, lastPast: null, apiSeq: 0, retrySentSeq: 0,
+            // C1: the account boot's platform and route prefix (null / '' = the GHL iframe boot)
+            platform: null, prefix: '', account: false};
 renderAppts(DEMO_APPTS);
 renderPast(DEMO_PAST);
 
@@ -2428,6 +2488,12 @@ $('confirmReq').addEventListener('click', function(){
     btn.innerHTML = '<span class="spin-sm"></span>Updating your list';
     // the audience ask rides the request (W4-9): prefilled from the
     // previous campaign, edited in this dialog, frozen from launch
+    if (PAGE.account && PAGE.platform === 'csv'){
+      // judge C1 M2: a CSV list is a file, not a CRM; the way to start
+      // is the upload card on the front door (the hint is honored before
+      // the hand-off rule, judge C1-r2 N2)
+      location.replace('/app.html?upload=1'); return;
+    }
     api('/api/ghl/request-campaign', {agreed: true,
                                       audience: AUD}).then(function(j){
       _resetReq();
@@ -3760,6 +3826,9 @@ function _fileCampaignRequest(){
     }
     // the first campaign's ask came from the wizard step; it rides the
     // Start request the same way the dialog's ask does (W4-9)
+    if (PAGE.account && PAGE.platform === 'csv'){
+      location.replace('/app.html?upload=1'); return;
+    }
     api('/api/ghl/request-campaign', {audience: AUD}).then(function(j){
       if (j && j.ok) {
         toast(j.already
@@ -4162,8 +4231,38 @@ $('contactLink').addEventListener('click', function(){ window.open('mailto:suppo
 // nothing left from the deleted engagement. Capped + rate-limited so a
 // pathological 401 loop can never spin.
 var _rebootN = 0, _rebootAt = 0;
+// C1 (crm-compat 12/15): session life in account mode. A 401 from an
+// app route re-mints through POST /api/auth/app-session ONCE (the page
+// token or the session under it may have rolled); a refusal (signed
+// out, client gone) returns the page to the door, /app.html.
+var _acctReminting = false;
+function _accountRemint(){
+  if (_acctReminting) { return Promise.resolve(null); }
+  _acctReminting = true;
+  return fetch(API + '/api/auth/app-session', {
+    method: 'POST', credentials: 'include',
+    headers: {'Content-Type': 'application/json'}, body: '{}'
+  }).then(function(r){ return r.json().catch(function(){ return null; }); })
+    .then(function(d){
+      _acctReminting = false;
+      if (d && d.ok && d.token) {
+        PAGE.token = d.token;
+        if (d.name) PAGE.name = d.name;
+        return d;
+      }
+      location.replace('/app.html');
+      return null;
+    }).catch(function(){ _acctReminting = false; return null; });
+}
 function _sessionReboot(){
   if (!PAGE.live) return;
+  if (PAGE.account) {
+    // the account boot has no location to re-prove. api() already
+    // re-minted through /api/auth/app-session once before this 401
+    // reached loadPageData; a second refusal means the door
+    location.replace('/app.html');
+    return;
+  }
   var nowMs = Date.now();
   if (_rebootN >= 3 || (nowMs - _rebootAt) < 10000) return;
   _rebootAt = nowMs; _rebootN++;
@@ -4712,13 +4811,96 @@ function applyFromData(d){
   // G2: the handshake answered with the page token (one call). Same
   // poll jitter and the same spinner fallback as the session leg, so a
   // panel relaunch wave still spreads instead of herding.
-  function _bootWithToken(d){
+  function _bootWithToken(d, noJitter){
     window.__LIVE_BOOT = true;
     PAGE.token = d.token; PAGE.name = d.name; PAGE.live = true;
-    window.__POLL_PHASE_MS = Math.floor(Math.random() * _PJ_SPREAD_MS);
+    // the poll-offset spread (W4-6) is for the framed panel's relaunch
+    // wave; the account boot is one person's own navigation, so it
+    // reads its data at once (the steady loop below still jitters)
+    window.__POLL_PHASE_MS = noJitter ? 0 : Math.floor(Math.random() * _PJ_SPREAD_MS);
     _armFallback();
     setTimeout(function(){ loadPageData().then(_steadyStart); }, window.__POLL_PHASE_MS);
   }
+  // C1 (crm-compat 12/15): the account boot. app.html (the front door)
+  // hands a connected client here with ?via=account, and a bare tab on a
+  // live session asks the same question: POST /api/auth/app-session on
+  // the site-wide cookie answers the page token, the client's platform
+  // and the route prefix, and the page runs the SAME _bootWithToken the
+  // iframe handshake uses. The iframe boot (session, sso, beacon) stays
+  // the only boot inside a frame. A signed-out or unbound account goes
+  // back to the door; a bare tab with no session stays the marketing
+  // preview it was.
+  function _startAccountBoot(via){
+    window.__LIVE_BOOT = 'pending';
+    _armFallback();
+    fetch(API + '/api/auth/app-session', {
+      method: 'POST', credentials: 'include',
+      headers: {'Content-Type': 'application/json'}, body: '{}'
+    }).then(function(r){
+      return r.json().catch(function(){ return null; })
+        .then(function(d){ if (d) { d._status = r.status; } return d; });
+    })
+      .then(function(d){
+        if (d && d.ok && d.token) {
+          try { window.sessionStorage.removeItem('hayesHandoff'); } catch (e) {}
+          PAGE.account = true;
+          PAGE.platform = d.platform || '';
+          PAGE.prefix = d.prefix || (d.platform === 'gohighlevel' ? '/api/ghl' : '/api/fub');
+          // the GoHighLevel-only panels (calendar picker, tags, domains,
+          // audience, connect-location, calendly) are hidden for every
+          // other platform; the api() switch never fetches their routes
+          if (PAGE.platform !== 'gohighlevel') { document.body.classList.add('plat-not-ghl'); }
+          var so = document.getElementById('signOutLink');
+          if (so) { so.classList.remove('hide'); }
+          _bootWithToken(d, true);
+          return;
+        }
+        _accountBootRefused(via, d);
+      })
+      .catch(function(){
+        _accountBootRefused(via, null);
+      });
+  }
+  // judge C1 F1: app.html hands every connected client straight back to
+  // this page, so a refused boot that returned to the door looped (83
+  // posts and 167 navigations in six seconds). Back to the door only for
+  // a dead session (401) and an account with no client (404 no_client),
+  // both of which the door handles without handing off again; every
+  // other refusal (two memberships, the rate bucket, a server error, a
+  // network failure) stays here and shows the server's words. The
+  // hand-off stamp is the belt: app.html sets it right before the
+  // hand-off and a good boot clears it, so a refusal inside 15 seconds
+  // of a hand-off never bounces, whatever the status.
+  function _accountBootRefused(via, d){
+    var st = via && window.sessionStorage.getItem('hayesHandoff');
+    var fresh = false;
+    try { fresh = !!st && (Date.now() - Number(st)) < 15000; } catch (e) {}
+    try { window.sessionStorage.removeItem('hayesHandoff'); } catch (e) {}
+    var status = (d && d._status) || 0;
+    // a dead session is deterministic: the door shows the sign-in and
+    // never hands off again without a session, so 401 always goes there
+    // judge C1-r2 F4: the route's own 404 carries state no_client
+    var noclient = (status === 404 && d
+                    && (d.error === 'no_client' || d.state === 'no_client'));
+    var door = via && (status === 401 || (!fresh && noclient));
+    if (door) { location.replace('/app.html'); return; }
+    if (!via) { _demoPaint(); return; }
+    var msg = (d && (d.message || d.error)) || '';
+    // judge C1-r2 N1: the prefix rides on the server's words only, so a
+    // wordless refusal reads one line, not two
+    if (st && !door && msg) { msg = 'We could not open your app just now. ' + msg; }
+    if (!msg) { msg = 'We could not open your app just now. Try again in a minute.'; }
+    _liveBootFailed(msg);
+  }
+  // Sign out (account mode): ends the site session, back to the door
+  function _accountSignOut(){
+    var so = document.getElementById('signOutLink');
+    if (so) { so.style.pointerEvents = 'none'; }
+    fetch(API + '/api/auth/logout', {method: 'POST', credentials: 'include',
+        headers: {'Content-Type': 'application/json'}, body: '{}'})
+      .catch(function(){}).then(function(){ location.replace('/app.html'); });
+  }
+  window.__accountSignOut = _accountSignOut;
   function _liveBootFailed(msg){
     if (window.__LIVE_BOOT === 'failed') return;   // already shown
     if (window.__LIVE_BOOT === false && !msg) return;   // already booted live; only a server refusal may reopen this screen
@@ -4848,6 +5030,11 @@ function applyFromData(d){
   // decides that one (legacy mints, default answers sso_required and
   // the honest screen shows it). Inside the wrapper the sealed payload
   // is asked for first, whatever the URL says.
+  // C1 (crm-compat 12/15): account mode is decided here - ?via=account
+  // (the front door's hand-off) or a bare tab with no id (it asks the
+  // session: a live one boots the app, none leaves the preview).
+  var _viaAccount = new URLSearchParams(location.search).get('via') === 'account';
+  if (_viaAccount || (!loc && !_inFrame)) { _startAccountBoot(_viaAccount); return; }
   if (loc && !_inFrame) { _startLiveBoot(); return; }
   if (_inFrame) { window.__LIVE_BOOT = 'pending'; _armFallback(); _ghlSso(); }
 })();
@@ -4913,7 +5100,7 @@ function applyOb(s){
   
   function _pollCard() {
     if (!PAGE.token) return;
-    fetch(API + '/api/ghl/card-status', {
+    fetch(API + _p('/api/ghl/card-status'), {
       headers: {'X-Hayes-Token': PAGE.token}
     }).then(function(r){return r.ok ? r.json() : null;}).then(function(d){
       if (d && d.ok && d.card_on_file) {
@@ -4955,6 +5142,11 @@ function applyOb(s){
       .forEach(function(w){ w.remove(); });
     _obSteps = Array.prototype.slice.call(
       document.querySelectorAll('#obForm .ob-step')).filter(function(el){
+        // C1: the GoHighLevel-only steps (connect-location, audience,
+        // the calendar picker) leave the walk for every other platform
+        if (PAGE.platform && PAGE.platform !== 'gohighlevel'
+            && (el.id === 'obConnectStep' || el.id === 'obAudienceStep'
+                || el.id === 'obCalStep')) { return false; }
         return el.id !== 'obConnectStep'
           || (PAGE.needsConnect && !_connectDone);
       });
@@ -5158,7 +5350,7 @@ function applyOb(s){
             .catch(function(){});
         }
       }
-      fetch(API + '/api/ghl/stripe-setup', {
+      fetch(API + _p('/api/ghl/stripe-setup'), {
         method: 'POST',
         headers: {'Content-Type': 'application/json',
                   'X-Hayes-Token': PAGE.token},
@@ -5210,6 +5402,23 @@ function applyOb(s){
 // Initial state for review: ?state=running|paused|cancelled|none|
 // completed|onboarding|retainer
 var q = new URLSearchParams(location.search).get('state') || 'running';
+// C1 (crm-compat 12/15): the marketing preview's paint (the bare tab
+// with no session). A function so the account boot can hand a bare tab
+// back to the preview when the session question answers signed out.
+function _demoPaint(){
+  window.__LIVE_BOOT = false;
+  try {
+    document.body.classList.remove('boot-loading');
+    document.getElementById('bootSpinner').classList.add('hide');
+  } catch (e) {}
+  var init = (['running','paused','cancelled','none','completed','onboarding','retainer'].indexOf(q) > -1 ? q : 'running');
+  if (init === 'onboarding' && !location.search.includes('locationId=')) {
+    PAGE.needsConnect = true;   // demo the gate's Step 1 for review
+  }
+  S = init;
+  apply(init);
+  applyOb(init);
+}
 if (!window.__BILLING_DONE) {
 if (window.__LIVE_BOOT) {
   // live boot: no demo flash - the page waits for page-data. W4-17:
@@ -5223,15 +5432,16 @@ if (window.__LIVE_BOOT) {
   document.getElementById('bootSpinner').classList.remove('hide');
   try { window.__bootFallbackArm(); } catch (e) {}
 } else {
-var init = (['running','paused','cancelled','none','completed','onboarding','retainer'].indexOf(q) > -1 ? q : 'running');
-if (init === 'onboarding' && !location.search.includes('locationId=')) {
-  PAGE.needsConnect = true;   // demo the gate's Step 1 for review
-}
-S = init;
-apply(init);
-applyOb(init);
+_demoPaint();
 }
 }
+// C1 (crm-compat 12/15): Sign out is an account-mode control (the
+// account boot shows it); it ends the site session and returns to the
+// door. The GHL iframe boot never shows it (the sidebar has no session).
+(function(){
+  var so = document.getElementById('signOutLink');
+  if (so) { so.addEventListener('click', function(e){ e.preventDefault(); window.__accountSignOut(); }); }
+})();
 </script>
 
 <script>
