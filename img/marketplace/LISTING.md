@@ -8,7 +8,7 @@ terminology, pricing disclosed, factual claims only).
 
 1. Your inactive contacts, back on your calendar. (appointments dashboard)
 2. You choose exactly who we reach. (campaign settings popup)
-3. Watch it work. Every step on record. (recent activity)
+3. What went out. What came back. (recent activity)
 4. Simple pricing. Small bills. (billing with the fee row)
 
    All four slides were re-made 12/16 from the real app page as the
