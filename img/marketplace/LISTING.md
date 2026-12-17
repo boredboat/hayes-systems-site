@@ -10,7 +10,7 @@ terminology, pricing disclosed, factual claims only).
 1. Your inactive contacts, back on your calendar. (appointments dashboard)
 2. You choose exactly who we reach. (campaign settings popup)
 3. Your campaign, day by day. (recent activity)
-4. Simple pricing. Small bills. (billing with the fee row)
+4. Simple pricing. Clear numbers. (the fees)
 5. The cheapest leads you'll ever work are the ones you already paid for. (title slide)
 6. Process a lot of leads? Keep them working. (the retainer)
 
