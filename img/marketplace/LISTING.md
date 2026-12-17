@@ -1,7 +1,8 @@
 # GHL Marketplace listing assets (11/12)
 
-Slides: slide-s1.png .. slide-s6.png (6400x4000; s1 to s4 are the real app UI
-against sandbox seed data, s5 and s6 the title and retainer slides). Description text below is marketplace-compliant (no internal
+Slides: slide-s1.png .. slide-s6.png (1920x1080, the marketplace's maximum;
+s1 to s3 are the real app UI against sandbox seed data, s4 the fees,
+s5 and s6 the title and retainer slides). Description text below is marketplace-compliant (no internal
 terminology, pricing disclosed, factual claims only).
 
 ## Slide headlines
