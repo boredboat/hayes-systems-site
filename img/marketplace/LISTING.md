@@ -1,7 +1,7 @@
 # GHL Marketplace listing assets (11/12)
 
-Slides: slide-s1.png .. slide-s4.png (6400x4000, real app UI against sandbox
-seed data). Description text below is marketplace-compliant (no internal
+Slides: slide-s1.png .. slide-s6.png (6400x4000; s1 to s4 are the real app UI
+against sandbox seed data, s5 and s6 the title and retainer slides). Description text below is marketplace-compliant (no internal
 terminology, pricing disclosed, factual claims only).
 
 ## Slide headlines
@@ -10,6 +10,8 @@ terminology, pricing disclosed, factual claims only).
 2. You choose exactly who we reach. (campaign settings popup)
 3. Your campaign, day by day. (recent activity)
 4. Simple pricing. Small bills. (billing with the fee row)
+5. The cheapest leads you'll ever work are the ones you already paid for. (title slide)
+6. Process a lot of leads? Keep them working. (the retainer)
 
    All four slides were re-made 12/16 from the real app page as the
    sandbox serves it (ghl-marketplace-2026-10/tools/make_listing_slides.py),
