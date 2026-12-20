@@ -275,6 +275,7 @@ td .when{color:var(--mut);font-size:13px}
 .pc-d b{color:var(--tx)}
 .pc-edit{font-size:12.5px;font-weight:600;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
 .pc-edit:hover{color:var(--acch)}
+.aud-plain{font-size:13.5px;line-height:1.6;color:#374151}
 .pc-ov{margin-top:20px;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
 .pc-ov-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .pc-ov-cell{padding:16px 12px;text-align:center;border-right:1px solid var(--bd)}
@@ -942,7 +943,7 @@ body{padding:0}
   <div class="pc-head">
     <span class="pill ready"><span class="dot"></span>Ready to start</span>
     <h1>Campaign 1</h1>
-    <div class="pc-sub">Review your selections for accuracy and make any necessary changes. Location is set during app install. Everything else you can review and change before starting.</div>
+    <div class="pc-sub" id="pcSub">Review your selections for accuracy and make any necessary changes. Location is set during app install. Everything else you can review and change before starting.</div>
   </div>
   <div class="pc-flow" id="pcFlow"></div>
   <div class="pc-nums" id="pcNums"></div>
@@ -1694,6 +1695,12 @@ function _p(path){
   if (PAGE.prefix && path.indexOf('/api/ghl') === 0) { return PAGE.prefix + path.slice(8); }
   return path;
 }
+// the platform switch for the page's own renders: true after an account
+// boot for every platform but GoHighLevel (Follow Up Boss, CSV and the
+// other key platforms)
+function _notGhl(){
+  return !!(PAGE.platform && PAGE.platform !== 'gohighlevel');
+}
 function _skipGhlOnly(path){
   return {ok: false, error: 'not_on_this_platform', skipped: true, _status: 0};
 }
@@ -2234,7 +2241,15 @@ function _openReqDialog(){
   // campaign's choice (page-data; default on first run), the live
   // About-N count, and the sample-email link that used to ride in
   // Settings. Submitted WITH the request; frozen from launch.
-  if (PAGE.token) { audFromData(); audRender(); }
+  if (PAGE.token && _notGhl()) {
+    // outside GoHighLevel the audience is ours: one plain line, none of
+    // the GoHighLevel toggles or preview counts (owner 12/20)
+    var _ar = $('audReq');
+    if (_ar) {
+      _ar.textContent = 'Every workable lead on your list: leads 90 days or older, with invalid addresses and opt-outs removed.';
+      _ar.className = 'aud-plain';
+    }
+  } else if (PAGE.token) { audFromData(); audRender(); }
   // TERMS GATE (restored 11/11, Matt: "it should have the same terms
   // agreement checkbox that the first campaign has") - the button
   // unlocks on the checkbox and the box resets after each send
@@ -2478,6 +2493,9 @@ $('reqBtn').addEventListener('click', function(){
 // yes; picking tags never asks
 var _audEveryoneOk = null;
 function _audEveryoneGate(onOk){
+  // no tags to pick outside GoHighLevel, so there is no "everyone" to
+  // confirm against: the request dialog's own line states the audience
+  if (_notGhl()) { onOk(); return; }
   if (AUD.include_tags.length || !audValid()) { onOk(); return; }
   _audEveryoneOk = onOk;
   open_('audEveryoneOverlay');
@@ -3347,7 +3365,13 @@ function audCountNow(){
   var skip = AUD.skip_open_opp ? AUD_OPEN_OPP : 0;
   return Math.max(0, base - skip);
 }
-function audValid(){ return audCountNow() > 0; }
+function audValid(){
+  // outside GoHighLevel there is no audience to pick: the server works
+  // every workable lead past the age bar, so the ask is always valid
+  // (the preview counts that audCountNow reads are GoHighLevel's alone)
+  if (_notGhl()) return true;
+  return audCountNow() > 0;
+}
 function audRender(){
   // FLICKER GUARD (Matt 11/16): a poll that changes nothing structural
   // (toggle states, tag list) must not rebuild the section - the rebuild
@@ -3355,7 +3379,9 @@ function audRender(){
   // refresh. Chips, the warning state and the count paint each carry
   // their own change guard below.
   var _rs = JSON.stringify([AUD.skip_open_opp, AUD.include_lost_opp, AUD_TAGS || []]);
-  ['audWizard', 'audReq', 'audPc'].forEach(function(id){
+  // outside GoHighLevel nothing on the page shows these editors (the
+  // request dialog carries one plain line instead; owner 12/20)
+  (_notGhl() ? [] : ['audWizard', 'audReq', 'audPc']).forEach(function(id){
     var box = $(id); if (!box) return;
     if (box._painted === _rs && box.firstChild) {
       audChips($(id + '_tags'));
@@ -3516,6 +3542,15 @@ function _renderPending(){
     return;   // apply() owns section visibility in every path
   }
   card.classList.remove('hide');
+  // the platform's own words (owner 12/20): outside GoHighLevel there is
+  // no marketplace install and no location to set
+  var _sub = $('pcSub');
+  if (_sub && _sub._painted !== String(_notGhl())) {
+    _sub._painted = String(_notGhl());
+    _sub.textContent = _notGhl()
+      ? 'Review your details for accuracy and make any necessary changes before starting.'
+      : 'Review your selections for accuracy and make any necessary changes. Location is set during app install. Everything else you can review and change before starting.';
+  }
   var b = PAGE.data.billing || {};
   var flow = $('pcFlow');
   // FLICKER GUARD (Matt 11/16): steps carries every displayed value,
@@ -3533,7 +3568,7 @@ function _renderPending(){
   var ag = (PAGE.data && PAGE.data.agreement) || {};
   var audParts = _audSummary().split(' \u00b7 ');
   var steps = [
-    ['Location', null,
+    [_notGhl() ? 'Account' : 'Location', null,
      [(PAGE.data && PAGE.data.location_name) || 'Your account'],
      true],
     ['Business', 'editBusiness',
@@ -3543,10 +3578,28 @@ function _renderPending(){
      true],
     // Audience is EDITABLE pre-launch (Matt 11/7: 'it should be able
     // to be edited') - the editor writes page state; the choice ships
-    // with the Start click, still frozen once the campaign runs
-    ['Audience', 'editAudience', audParts, true],
+    // with the Start click, still frozen once the campaign runs.
+    // On every other platform the audience is ours: every lead past the
+    // age bar, nothing to pick, so the row states it and carries no
+    // edit (owner 12/20, live: "clicking edit in the campaign setup
+    // screen does nothing" - the editor was a GoHighLevel panel that
+    // the platform class keeps hidden)
+    (function(){
+      if (_notGhl()) return ['Audience', null, ['Leads 90 days or older'], true];
+      return ['Audience', 'editAudience', audParts, true];
+    })(),
     (function(){
       var c = (PAGE.data && PAGE.data.calendar) || {};
+      if (_notGhl()) {
+        // no calendar pick exists here (Follow Up Boss books on the
+        // owner's calendar through the key): the row states the
+        // connection and never blocks Start on a pick that cannot be made
+        return ['Calendar', null,
+                [c.connected ? (PAGE.platform === 'followupboss'
+                                ? 'Your Follow Up Boss calendar' : 'Connected')
+                             : 'Not connected yet'],
+                !!c.connected];
+      }
       if (c.surface === 'calendly')
         return ['Calendar', 'editCalendar',
                 ['Calendly' + (c.connected ? '' : ' \u00b7 not connected')],
