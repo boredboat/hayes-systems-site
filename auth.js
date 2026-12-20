@@ -7,7 +7,7 @@
 // keeps working.
 //
 // Surface: API, post(path, body), me(), next(default), goto(path),
-// fail(r), badTicket(), wireShow(), busy(). Every network helper
+// fail(r), badTicket(), busy(). Every network helper
 // RESOLVES with {status, j} and never rejects, so a transport failure
 // can never blank a page: callers paint a plain message instead.
 var API = 'https://ops.hayessystems.com';
@@ -95,17 +95,6 @@ function goto(path){ location.assign(path); }
 function badTicket(){
   var el = $('badTicket');
   if (el) el.classList.remove('hide');
-}
-
-// "Show" toggle for a password field. Paste is never blocked.
-function wireShow(btnId, inputId){
-  var b = $(btnId), i = $(inputId);
-  if (!b || !i) return;
-  b.addEventListener('click', function(){
-    var reveal = i.type === 'password';
-    i.type = reveal ? 'text' : 'password';
-    b.textContent = reveal ? 'Hide' : 'Show';
-  });
 }
 
 // Busy state keeps the button's box intact (the ghl-app Refresh tags
