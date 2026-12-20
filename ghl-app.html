@@ -234,6 +234,8 @@ td .when{color:var(--mut);font-size:13px}
 .op-fee{border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
 .op-fee p{font-size:13.5px;line-height:1.55;color:#4b5563;margin:8px 0 0}
 .ob-price .op-note{font-size:13.5px;line-height:1.6;color:#374151;margin:14px 0 0}
+.ob-price.ob-fees .op-note{text-align:center}
+.ob-price.ob-fees ul{width:max-content;margin-left:auto;margin-right:auto}
 @media(max-width:560px){.ob-fee-grid{grid-template-columns:1fr}}
 
 /* pending campaign card (variant A, Matt 11/3) */
@@ -701,15 +703,14 @@ body{padding:0}
         <div class="ob-fee-grid">
           <div class="op-fee">
             <div class="op-big">$60 <small>campaign fee</small></div>
-            <p>Once per campaign, on the campaign's first invoice.</p>
+            <p>Once per campaign.</p>
           </div>
           <div class="op-fee">
             <div class="op-big">$60 <small>per appointment</small></div>
             <p>For each appointment that lands on your calendar.</p>
           </div>
         </div>
-        <p class="op-note">Invoices go out weekly while the campaign runs,
-        charged to the card on file.</p>
+        <p class="op-note">Invoices go out weekly while the campaign runs.</p>
         <ul>
           <li>No setup fee</li>
           <li>No subscription</li>
