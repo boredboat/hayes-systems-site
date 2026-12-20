@@ -277,6 +277,7 @@ td .when{color:var(--mut);font-size:13px}
 .pc-edit:hover{color:var(--acch)}
 .aud-plain{font-size:13.5px;line-height:1.6;color:#374151}
 .pc-ov{margin-top:20px;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.pc-zero{margin-top:14px;padding:12px 14px;border:1px solid #fcd34d;background:#fffbeb;border-radius:8px;font-size:13.5px;line-height:1.5;color:#78350f;text-align:center}
 .pc-ov-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .pc-ov-cell{padding:16px 12px;text-align:center;border-right:1px solid var(--bd)}
 .pc-ov-cell:last-child{border-right:none}
@@ -575,7 +576,7 @@ body{padding:0}
       <div class="hiw-sep"></div>
       <div class="hiw-item">
         <div class="hiw-q"><span class="hiw-n">5</span>Billing</div>
-        <div class="hiw-a">You are billed a non-refundable $60 campaign fee on the campaign's first invoice, then $60 per appointment booked, invoiced weekly via Stripe. Retainers are charged a non-refundable monthly fee and a reduced appointment fee.</div>
+        <div class="hiw-a">You are billed a non-refundable $60 campaign fee when the campaign starts, then $60 per appointment booked, invoiced weekly via Stripe. Retainers are charged a non-refundable monthly fee and a reduced appointment fee.</div>
       </div>
       <div class="hiw-sep"></div>
       <div class="hiw-item">
@@ -890,7 +891,8 @@ body{padding:0}
     <h3>Your campaign did not start</h3>
     <p id="failBody"></p>
     <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="btn btn-primary" id="failOver" style="padding:9px 18px">Start over</button>
+      <button class="btn btn-primary hide" id="failRetryPlain" style="padding:9px 18px">Retry</button>
+      <button class="btn btn-ghost" id="failOver" style="padding:9px 18px">Start over</button>
     </div>
     <div id="failFix" class="hide" style="margin-top:14px">
       <p style="margin:0 0 10px;font-size:13.5px;color:#4b5563"><b>Pick the calendar appointments should land on</b> (a round-robin in your CRM with every agent who takes calls). Don't have one yet? Create it in your CRM under Calendars, choose Round Robin, add your agents, then come back and refresh.</p>
@@ -947,6 +949,7 @@ body{padding:0}
   </div>
   <div class="pc-flow" id="pcFlow"></div>
   <div class="pc-nums" id="pcNums"></div>
+  <div class="pc-zero hide" id="pcZero"></div>
   <div class="pc-acts">
     <div style="display:flex;gap:10px;align-items:center;justify-content:center">
       <button class="btn btn-ghost" id="pcCancel">Cancel</button>
@@ -960,9 +963,11 @@ body{padding:0}
      line item"). The brand header carries the mark and a hairline; the
      campaign is the priced line item (no lead count subtext, his cut);
      Payment method (renamed from Card, his pick) and the Start date
-     (reworded from First emails); Due today $0.00 is engine-true -
-     nothing charges at start, weekly invoices bill as appointments
-     land.) -->
+     (reworded from First emails); Due today $60.00 for a campaign
+     checkout, engine-true since owner 12/20: the card is charged the
+     $60 campaign fee at Place order, when the campaign launches, and
+     weekly invoices then bill appointments as they land. A retainer's
+     campaign checkout hides the fee row and shows $0.00.) -->
 <div class="overlay" id="pcOrderOverlay">
   <div class="dialog ord-dlg">
     <div class="ord-head">
@@ -980,9 +985,9 @@ body{padding:0}
         <div class="ordfact"><span class="k">Calendar</span><span class="v" id="ordCal"></span></div>
         <div class="ordfact"><span class="k">Notices to</span><span class="v" id="ordEmail"></span></div>
         <div class="ordfact"><span class="k">Start date</span><span class="v" id="ordStart"></span></div>
-        <div class="ordfact" id="ordFeeRow"><span class="k">Campaign fee</span><span class="v">$60, non-refundable, on the campaign's first invoice</span></div>
+        <div class="ordfact" id="ordFeeRow"><span class="k">Campaign fee</span><span class="v">$60</span></div>
       </div>
-      <div class="ordtot"><span class="t">Due today</span><span class="z">$0.00</span></div>
+      <div class="ordtot"><span class="t">Due today</span><span class="z">$60.00</span></div>
       <div class="dialog-actions">
         <button class="btn btn-ghost" data-close="pcOrderOverlay">Back</button>
         <button class="btn btn-primary" id="ordGo">Place order</button>
@@ -2316,8 +2321,58 @@ function _cfgCount(){
 // server-side; the plan's stored quota wins once a plan exists;
 // calendar weeks from SEND-days, 5 sendable days per week, floor the
 // ~5-week ladder - the sequence tail alone is the fastest possible)
+// THE LEAD COUNT (owner 12/20: "it looks like im allowed to start a
+// campaign with 0 leads. this cannot happen."). Outside GoHighLevel the
+// audience preview never runs, so the pre-campaign card's Leads number
+// came from a counter nobody filled and read 0. The payload carries the
+// cached count (n null = not taken yet); this takes a fresh one through
+// POST /api/fub/list-count (the page's prefix switch routes it) when it
+// is missing, or once a minute while the pre-campaign card is showing.
+// Unknown is never 0: the card shows a dash until the number lands and
+// refuses Checkout only on a real zero.
+var _listCountAt = 0, _listCountBusy = false;
+function _listCountN(){
+  var lc = PAGE.listCount;
+  return (lc && typeof lc.n === 'number') ? lc.n : null;
+}
+function _listCountNoCount(lc){
+  // a platform without a count, or no connection at all: stop asking
+  // until the next load. A FAILED probe ("count failed...") is transient:
+  // the card stays unknown and asks again later, never stuck (judge 12/20)
+  return !!(lc && lc.n === null && lc.detail
+            && /no count on this platform|no active CRM connection/.test(lc.detail));
+}
+function _maybeTakeListCount(){
+  if (!PAGE.token || _listCountBusy || PAGE.platform === 'csv') return;
+  if (PAGE._listCountNoCount) return;   // the platform has no count
+  var n = _listCountN();
+  if (n !== null && !_pcEligible()) return;   // have a number, no card asking
+  if (n !== null && Date.now() - _listCountAt < 60000) return;
+  if (n === null && Date.now() - _listCountAt < 15000) return;
+  _listCountBusy = true;
+  _listCountAt = Date.now();
+  api('/api/fub/list-count', {}).then(function(j){
+    _listCountBusy = false;
+    if (j && j.ok && j.list_count) {
+      PAGE.listCount = j.list_count;
+      // a platform without a count answers unknown with a reason: stop
+      // asking until the next load (the pull's own refusal still guards)
+      if (_listCountNoCount(j.list_count)) PAGE._listCountNoCount = true;
+      _renderPending();
+    }
+  }).catch(function(){ _listCountBusy = false; });
+}
 function _pcEstimate(){
-  var _aud_n = PAGE.audCount || 0;
+  var _aud_n;
+  if (_notGhl()) {
+    // the count is the CRM's own people total: an upper bound of the
+    // workable list (the age bar, hygiene and opt-outs only remove rows)
+    var _ln = _listCountN();
+    _aud_n = (_ln === null) ? 0 : _ln;
+  } else {
+    _aud_n = PAGE.audCount || 0;
+  }
+  var _unknown = _notGhl() && _listCountN() === null;
   var _pac = (PAGE.data && PAGE.data.pacing) || {};
   var _tch = _pac.touches || 6;
   var _q = _pac.sends_per_day;
@@ -2327,7 +2382,7 @@ function _pcEstimate(){
       Math.ceil(_aud_n * _tch / (_pac.quota_window_days || 45))));
   }
   var _est_wks = Math.max(5, Math.ceil((_aud_n * _tch / _q) / 5));
-  return {leads: _aud_n, touches: _tch, weeks: _est_wks};
+  return {leads: _aud_n, unknown: _unknown, touches: _tch, weeks: _est_wks};
 }
 // ORDER REVIEW (Matt 11/9, checkout V1: "two clicks and you fire a
 // live campaign, its too easy"). Checkout opens this; only Place
@@ -2388,7 +2443,10 @@ function _openOrderReview(){
       ? (PAGE.platform === 'followupboss' ? 'Follow Up Boss calendar' : 'Connected')
       : 'Not connected yet';
     ordCal.style.color = _calOK ? '' : '#b45309';
-    _ordGate(_calOK);
+    // a known zero on the lead count closes this door too (owner 12/20:
+    // "it looks like im allowed to start a campaign with 0 leads. this
+    // cannot happen."); unknown never blocks here
+    _ordGate(_calOK && _listCountN() !== 0);
   } else if (cal.surface === 'calendly') {
     ordCal.textContent = cal.connected ? 'Calendly (connected)'
                                        : 'Calendly not connected';
@@ -2446,11 +2504,12 @@ function _openOrderReview(){
   var _amt = document.querySelector('#pcOrderOverlay .ordli .amt');
   var _due = document.querySelector('#pcOrderOverlay .ordtot .z');
   if (_amt) _amt.textContent = _retO ? '$40 / appt' : '$60 / appt';
-  // the campaign fee (12/16) rides the campaign's first weekly invoice;
-  // a retainer's months carry none, so the row hides for retainers
+  // the campaign fee (owner 12/20) is charged at Place order, when the
+  // campaign launches, so a campaign checkout shows $60 due today; a
+  // retainer's months carry none, so the row hides and nothing is due
   var _feeRow = $('ordFeeRow');
   if (_feeRow) _feeRow.style.display = _retO ? 'none' : '';
-  if (_due) _due.textContent = '$0.00';
+  if (_due) _due.textContent = _retO ? '$0.00' : '$60.00';
   open_('pcOrderOverlay');
 }
 $('ordGo').addEventListener('click', function(){
@@ -2631,10 +2690,19 @@ function _renderLaunchFail(){
   el.style.display = show ? '' : 'none';
   var fix = $('failFix');
   if (fix) fix.classList.toggle('hide', !(show && PAGE.launchFix === 'calendar'));
+  // owner 12/20 (judge): a declined card at launch is the client's to fix -
+  // the chain's plain words are the message and Retry is the door (the
+  // dispatcher puts the stopped start back to pending so Retry re-runs it);
+  // an empty list reads its plain words with Start over as the door
+  var _rt = $('failRetryPlain');
+  if (_rt) _rt.classList.toggle('hide', !(show && PAGE.launchFix === 'card'));
   if (show) {
     if (PAGE.launchFix === 'calendar') {
       $('failBody').textContent = 'Your campaign needs a calendar for'
         + ' appointments before it can start.';
+    } else if ((PAGE.launchFix === 'card' || PAGE.launchFix === 'leads')
+               && PAGE.launchError) {
+      $('failBody').textContent = PAGE.launchError;
     } else {
       // non client-fixable: route to support, never show internal notes
       $('failBody').innerHTML = 'Something on our side stopped this'
@@ -2720,6 +2788,27 @@ function _loadFailCals(){
       btn.textContent = 'Save and start campaign';
       toast('Could not reach the server. Try again.'); });
   });
+// owner 12/20 (judge): the plain Retry for a stopped launch (a declined
+// card at launch): the dispatcher put the stopped start back to pending,
+// so this re-runs the chain and the fee charges anew exactly once
+$('failRetryPlain').addEventListener('click', function(){
+  var btn = this; if (btn.disabled) return;
+  btn.disabled = true;
+  PAGE.retrySentSeq = PAGE.apiSeq;
+  api('/api/ghl/retry-start', {}).then(function(j){
+    btn.disabled = false;
+    if (j && j.started) {
+      toast('Campaign starting. This page updates on its own.');
+      PAGE.launchFailed = false; PAGE.preparing = true;
+      _renderLaunchFail(); _renderPending(); _renderPrep();
+    } else if (j && j.blocked) {
+      toast('Still blocked: ' + ((j.blockers || [])[0] || 'unknown').slice(0, 90));
+    } else if (j && j.nothing) {
+      toast('Nothing to retry. Start over, then start a campaign.');
+    }
+  }).catch(function(){ btn.disabled = false;
+    toast('Could not reach the server. Try again.'); });
+});
 })();
 // ops-review-2026-12 dashboard-routes re-judge D1 ("the page brings
 // the Retry button back while the chain runs"): a page-data payload
@@ -3628,6 +3717,13 @@ function _renderPending(){
     if (!((s.length > 3) ? !!s[3] : true)
         && (s[0] === 'Calendar' || s[0] === 'Payment method')) _crit = true;
   });
+  // NO LEADS, NO START (owner 12/20: "it looks like im allowed to start
+  // a campaign with 0 leads. this cannot happen."): a known zero on a
+  // platform whose count the page reads is as critical as a dead card,
+  // and the note under the numbers says what to do. Unknown never
+  // blocks (the pull itself refuses an empty account at Start).
+  var _zero = _notGhl() && _listCountN() === 0;
+  if (_zero) _crit = true;
   var _fs = JSON.stringify(steps);
   if (!(flow._painted === _fs && flow.firstChild)) {
   flow._painted = _fs;
@@ -3698,11 +3794,19 @@ function _renderPending(){
   var _nh =
     '<div class="pc-ov"><div class="pc-ov-grid">'
     + '<div class="pc-ov-cell"><div class="n grn">'
-    + fmtNum(est.leads) + '</div><div class="l">Leads</div></div>'
-    + '<div class="pc-ov-cell"><div class="n">~' + est.weeks + ' wks</div><div class="l">Est. length</div></div>'
+    + (est.unknown ? 'Checking' : fmtNum(est.leads)) + '</div><div class="l">Leads</div></div>'
+    + '<div class="pc-ov-cell"><div class="n">' + (est.unknown ? 'Checking' : '~' + est.weeks + ' wks') + '</div><div class="l">Est. length</div></div>'
     + '<div class="pc-ov-cell"><div class="n">$60</div><div class="l">Per appt</div></div>'
     + '</div><div class="pc-ov-foot">Estimates based on your list size and campaign pacing.</div></div>';
   if (nums._painted !== _nh) { nums._painted = _nh; nums.innerHTML = _nh; }
+  // the zero-leads note under the numbers (owner 12/20)
+  var _zn = $('pcZero');
+  if (_zn) {
+    _zn.classList.toggle('hide', !_zero);
+    _zn.textContent = 'No leads to contact yet. Add leads to '
+      + (PAGE.platform === 'followupboss' ? 'Follow Up Boss' : 'your CRM')
+      + ', then refresh.';
+  }
   // (the 11/3 list-verdict gate and the small-list advisory are retired
   // - W4-12, Matt 11/6: counts and health states only, no pass/fail
   // framing of the client's list anywhere on the page)
@@ -4401,6 +4505,19 @@ function loadPageData(){
     if (_pdStale(d)) return;   // re-judge D1: older than the Retry
     PAGE.data = d;
     PAGE.dataAt = Date.now();   // W4-6: fresh-data stamp (the steady loop's error detector)
+    // THE LEAD COUNT (owner 12/20: "it looks like im allowed to start a
+    // campaign with 0 leads. this cannot happen."): outside GoHighLevel
+    // the audience preview never runs, so the pre-campaign card read
+    // "0 leads" from a counter nobody filled. The payload carries the
+    // cached count (n null = not taken yet, never 0 by default); the
+    // page takes a fresh one through _maybeTakeListCount when missing.
+    PAGE.listCount = (d && d.list_count) ? d.list_count : null;
+    if (_listCountNoCount(PAGE.listCount)) {
+      // the platform has no count, or the connection is gone: the card
+      // says "Checking" and the pull's own refusal guards an empty list
+      PAGE._listCountNoCount = true;
+    }
+    if (_notGhl() && PAGE.platform !== 'csv') _maybeTakeListCount();
     applyFromData(d);
     // CONNECT-RETURN GREETING (Matt 11/8, live-caught: 'i attached my
     // location and it sent me back' - the OAuth navigation killed the
@@ -5195,7 +5312,7 @@ function applyOb(s){
         : kind === 'invalid' ? 'Not accepted' : 'Needed';
     }
     if (hint) hint.textContent = kind === 'opening'
-      ? 'Opening Stripe in a new tab. Nothing is due today.'
+      ? 'Opening Stripe in a new tab to save your card.'
       : kind === 'waiting'
       ? 'Card setup is open in another tab. Finish it there; this page continues on its own.'
       : kind === 'invalid'

@@ -454,7 +454,7 @@ footer{background:var(--navy);border-top:1px solid rgba(217,164,65,.16);padding:
   var txt = document.getElementById('billing-note-text');
   if (!el || !txt) return;
   txt.textContent = (m[1] === 'success')
-    ? 'Your payment details are saved. Your campaign setup continues by email. The first invoice carries a $60 campaign fee, then $60 for each appointment that lands on your calendar.'
+    ? 'Your payment details are saved. Your campaign setup continues by email. The campaign fee is charged when the campaign starts, then $60 for each appointment that lands on your calendar.'
     : 'No problem - the card setup was cancelled. The link in your email works any time you are ready to try again.';
   el.hidden = false;
 })();
