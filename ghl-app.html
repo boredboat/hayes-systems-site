@@ -2378,7 +2378,18 @@ function _openOrderReview(){
   var cal = (PAGE.data && PAGE.data.calendar) || {};
   var ordCal = $('ordCal');
   var _calOK = true;
-  if (cal.surface === 'calendly') {
+  if (_notGhl()) {
+    // no calendar pick exists here (Follow Up Boss books on the owner's
+    // calendar through the key): the row states the connection and the
+    // gate rides it, never a pick that cannot be made (owner 12/20:
+    // "calendar is picked but checkout says its not")
+    _calOK = !!cal.connected;
+    ordCal.textContent = _calOK
+      ? (PAGE.platform === 'followupboss' ? 'Follow Up Boss calendar' : 'Connected')
+      : 'Not connected yet';
+    ordCal.style.color = _calOK ? '' : '#b45309';
+    _ordGate(_calOK);
+  } else if (cal.surface === 'calendly') {
     ordCal.textContent = cal.connected ? 'Calendly (connected)'
                                        : 'Calendly not connected';
     _calOK = !!cal.connected;
