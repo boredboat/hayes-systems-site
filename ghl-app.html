@@ -229,6 +229,13 @@ td .when{color:var(--mut);font-size:13px}
 .ob-price ul{list-style:none;margin:14px 0 0 0;padding:0;display:grid;gap:8px}
 .ob-price li{font-size:13.5px;color:#374151;display:flex;gap:8px;align-items:flex-start}
 .ob-price li::before{content:"\2713";color:#15803d;font-weight:700;font-size:13px;flex-shrink:0;margin-top:2px}
+.ob-price.ob-fees{padding:18px 20px 20px}
+.ob-fee-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.op-fee{border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
+.op-fee p{font-size:13.5px;line-height:1.55;color:#4b5563;margin:8px 0 0}
+.op-fee p .nb{white-space:nowrap}
+.ob-price .op-note{font-size:13.5px;line-height:1.6;color:#374151;margin:14px 0 0}
+@media(max-width:560px){.ob-fee-grid{grid-template-columns:1fr}}
 
 /* pending campaign card (variant A, Matt 11/3) */
 .pcard{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:26px 30px;max-width:680px;margin:0 auto 22px;box-shadow:0 10px 30px rgba(17,24,39,.06)}
@@ -691,13 +698,21 @@ body{padding:0}
 
     <div class="ob-step" id="obPricingStep">
       <h3>What you pay</h3>
-      <p>The campaign fee is non-refundable and shows up on the campaign's
-      first invoice. Invoices go out weekly while the campaign runs, with
-      a final one at close, charged to the card on file.</p>
-      <div class="ob-price">
-        <div class="op-big">$60 <small>per appointment</small></div>
+      <div class="ob-price ob-fees">
+        <div class="ob-fee-grid">
+          <div class="op-fee">
+            <div class="op-big">$60 <small>campaign fee</small></div>
+            <p>Once per campaign. <span class="nb">Non-refundable,</span>
+            on the campaign's first invoice.</p>
+          </div>
+          <div class="op-fee">
+            <div class="op-big">$60 <small>per appointment</small></div>
+            <p>For each appointment that lands on your calendar.</p>
+          </div>
+        </div>
+        <p class="op-note">Invoices go out weekly while the campaign runs,
+        with a final one at close, charged to the card on file.</p>
         <ul>
-          <li>Plus a $60 campaign fee, once per campaign</li>
           <li>No setup fee</li>
           <li>No subscription</li>
           <li>No-show refunds</li>
