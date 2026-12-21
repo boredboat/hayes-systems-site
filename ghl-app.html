@@ -5087,6 +5087,12 @@ function applyFromData(d){
                     && (d.error === 'no_client' || d.state === 'no_client'));
     var door = via && (status === 401 || (!fresh && noclient));
     if (door) { location.replace('/app.html'); return; }
+    // owner 12/21: GoHighLevel is not available right now, so the bare
+    // tab (no via, no session: the marketing links and old bookmarks)
+    // goes to the status page instead of painting the sample campaign.
+    // The ?state= review URLs (the batteries' demo legs) keep the preview.
+    var _review = new URLSearchParams(location.search).get('state');
+    if (!via && !_review) { location.replace('/gohighlevel.html'); return; }
     if (!via) { _demoPaint(); return; }
     var msg = (d && (d.message || d.error)) || '';
     // judge C1-r2 N1: the prefix rides on the server's words only, so a
