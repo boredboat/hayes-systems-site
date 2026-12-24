@@ -88,13 +88,32 @@ section[id]{scroll-margin-top:84px}
 .lede{font-size:18px;color:rgba(255,255,255,.84);max-width:540px;text-wrap:pretty}
 .center-col{text-align:center;display:flex;flex-direction:column;align-items:center}
 .center-col .lede{max-width:620px}
-.hero-shot{width:min(100%,880px);margin-top:46px}
-.hero-shot img{box-shadow:0 40px 90px rgba(2,16,50,.5),0 0 0 1px rgba(255,255,255,.14)}
+/* owner 12/21 (hero variant A, his eye): the accented headline, a wider
+   lede, and the two doors in the hero itself */
+.hero .center-col h1{max-width:920px}
+.hero .center-col .lede{max-width:820px;font-size:19px;line-height:1.65}
+.hero .center-col .cta-row{justify-content:center;margin-top:26px}
+/* owner 12/21 (hero variant E, then I, his eye): no glow, no gradient;
+   a plain white hero set off as its own section with no buttons */
+.hero-light{background:#fff;color:var(--ink);padding:72px 0 72px;border-bottom:1px solid var(--line)}
+.hero-light::before{display:none}
+.hero-light h1{color:var(--ink)}
+.hero-light h1 .accent{color:var(--azure)}
+.hero-light .lede{color:var(--ink-2)}
+/* owner 12/21: three facts for the first seconds (CRM fit, the price
+   model, how leads are treated), as cards under the connect cards */
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;max-width:1000px;width:100%;text-align:left}
+.chip{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;transition:border-color .15s,transform .15s}
+.chip:hover{border-color:var(--azure);transform:translateY(-2px)}
+.chip-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--azure);margin-bottom:4px}
+.chip b{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--ink);line-height:1.3}
+.chip span:last-child{font-size:14px;color:var(--ink-2);line-height:1.55}
+@media(max-width:860px){.chips{grid-template-columns:1fr}}
 .center-col .router-grid{margin-top:34px}
 .cta-row .btn{height:54px;font-size:16px}
 .router-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;position:relative;z-index:1}
 @media(max-width:980px){.router-grid{grid-template-columns:minmax(0,1fr);margin-top:34px}}
-.plat{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 30px;flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(2,16,50,.28)}
+.plat{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 30px;flex:1;background:#fff;border:1px solid var(--line);border-radius:16px}
 .plat-head{display:flex;flex-direction:column;align-items:center;gap:4px}
 .plat-icons{display:flex;align-items:center;justify-content:center;gap:18px;min-height:36px}
 .plat-icons img{height:auto;max-height:34px;max-width:112px;width:auto}
@@ -128,16 +147,6 @@ section.soft{background:var(--soft)}
 .card p{font-size:15px}
 .step h3{font-weight:700;font-size:18px;margin-bottom:6px}
 .step p{font-size:15px}
-/* why we're different: the usual way next to ours, on the soft band */
-.diff-list{display:grid;gap:14px}
-.diff-row{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch}
-.diff-side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px}
-.diff-side.ours{border-color:rgba(4,135,255,.38);box-shadow:0 14px 34px rgba(2,16,50,.10)}
-.diff-tag{display:block;font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.diff-side.ours .diff-tag{color:var(--azure-deep)}
-.diff-side p{font-size:15px}
-.diff-arrow{display:flex;align-items:center;justify-content:center;color:var(--azure);font-size:26px;font-weight:700}
-@media(max-width:820px){.diff-row{grid-template-columns:minmax(0,1fr);gap:8px}.diff-arrow{transform:rotate(90deg);min-height:30px}}
 /* FAQ: native details, no script */
 .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 details{background:#fff;border:1px solid var(--line);border-radius:14px}
@@ -226,15 +235,15 @@ h1,h2,h3,.sec-h p,.plat p,.footer-legal,details p,.eyebrow{text-wrap:balance}
 .beat h3{font-weight:700;font-size:18px;margin-bottom:6px}
 .beat p{font-size:15px}
 @media(max-width:980px){.steps,.beat-row{grid-template-columns:minmax(0,1fr)}.beat-row{gap:26px}}
-/* the fee section: the approved heading and paragraph, with the billing spelled out in one strip below */
-.ledger{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 30px 28px;box-shadow:0 20px 50px rgba(10,17,34,.12)}
-.ledger h3{font-weight:700;font-size:18px;margin-bottom:20px}
-.ledger-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 32px}
-.ledger-row div{border-top:1px solid var(--line);padding-top:16px}
-.ledger dt{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azure-deep);margin-bottom:8px}
-.ledger dd{font-size:15px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
-@media(max-width:1100px){.ledger-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.ledger-row{grid-template-columns:minmax(0,1fr)}.ledger,.beats{padding:22px 22px 24px}}
+/* the fee section: the approved heading and paragraph, the two fees as cards */
+/* owner 12/21: the two fees as two cards (the four-row ledger retired) */
+.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:920px}
+@media(max-width:800px){.fees{grid-template-columns:1fr}}
+.fee{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px 30px;text-align:center}
+.fl{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azure-deep)}
+.fp{font-family:var(--disp);font-weight:700;font-size:48px;line-height:1.05;color:var(--ink);margin:12px 0 0}
+.fp small{display:block;font-family:var(--body);font-weight:500;font-size:15px;color:var(--ink-2);margin-top:8px}
+@media(max-width:640px){.fee{padding:22px 20px 24px}}
 /* your data: four plain cards */
 .cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 20px 50px rgba(10,17,34,.12)}
@@ -297,13 +306,10 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
   <p id="billing-note-text"></p>
 </div>
 
-<header class="hero">
+<header class="hero hero-light">
   <div class="wrap center-col">
-    <h1>Smart lead reactivation for real estate teams</h1>
+    <h1>Smart lead reactivation <span class="accent">for real estate teams</span></h1>
     <p class="lede">Hayes Systems leverages your existing platform to run professional, fully featured email based reactivation campaigns automatically as you work. Deep integration with industry standard CRM platforms including Follow Up Boss and GoHighLevel enables seamless and customizable campaigns using the tools you already work with. Putting cold leads back on your calendar doesn't have to cost a fortune or take you away from your active clients, sign up for free and get started today!</p>
-    <figure class="shot hero-shot">
-      <img src="img/fub-app-panel.webp" width="2000" height="1484" fetchpriority="high" alt="The Hayes Systems app during a running campaign: status and dates, leads, outreach completion, emails, appointments, cost to date, the four campaign steps and the appointments list.">
-    </figure>
     <div class="router-grid">
       <div class="plat">
         <div class="plat-head">
@@ -330,10 +336,26 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
         <p>On kvCORE, HubSpot or Pipedrive? Paste a key. No CRM handy? Upload a CSV. We work the list and book on the calendar you already use.</p>
         <a class="btn btn-azure" href="/signup.html">Create an account <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-</div>
+    </div>
+    <div class="chips">
+      <div class="chip">
+        <span class="chip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+        <b>Works with your CRM</b>
+        <span>Follow Up Boss, GoHighLevel, kvCORE, HubSpot or Pipedrive, or a CSV upload.</span>
+      </div>
+      <div class="chip">
+        <span class="chip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 11 3.8a2 2 0 0 0-1.4-.6H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span>
+        <b>No subscription</b>
+        <span>Pay per appointment that lands, plus one campaign fee.</span>
+      </div>
+      <div class="chip">
+        <span class="chip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <b>Email first, calls only on reply</b>
+        <span>No cold calls. Every reply, booking and call note lands back on your CRM.</span>
+      </div>
+    </div>
   </div>
 </header>
-
 
 <section id="follow-up-boss" class="soft">
   <div class="wrap split">
@@ -367,7 +389,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       <a class="btn btn-azure" href="/gohighlevel.html">Open the GoHighLevel app <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <figure class="shot">
-      <img src="img/ghl-app-panel.webp" width="2000" height="1220" alt="The Hayes Systems app inside GoHighLevel: a running campaign, lead and email counts, the campaign steps and the appointments list.">
+      <img src="img/ghl-app-panel.webp" width="2000" height="809" alt="The Hayes Systems Lead Reactivation app inside GoHighLevel, with GoHighLevel's own menu on the left: a connected account with no campaign yet, zero leads, emails, appointments and cost, and the Start new campaign button.">
     </figure>
   </div>
 </section>
@@ -400,47 +422,16 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     <div class="sec-h">
       <span class="eyebrow">What it costs</span>
       <h2>A campaign fee, then per appointment.</h2>
-      <p>No subscription. No setup fee. $60 to run a campaign, then $60 for each appointment that lands on your calendar. No-shows you report are refunded. Invoices and the final report live in the app.</p>
+      <p>No subscription. No setup fee. Invoices and the final report live in the app.</p>
     </div>
-    <div class="ledger">
-      <h3>What you pay, and when</h3>
-      <dl class="ledger-row">
-        <div><dt>Card on file</dt><dd>Set up a card once on Stripe's secure page. Nothing is charged until the campaign starts. The campaign fee is charged when the campaign starts. Appointments are billed weekly, as they land.</dd></div>
-        <div><dt>One invoice a week</dt><dd>It covers that week's appointments and charges the card on file. No surprises.</dd></div>
-        <div><dt>A report at the end</dt><dd>When the campaign closes, you get the full account of everything that ran.</dd></div>
-        <div><dt>No-shows refunded</dt><dd>If a lead misses the appointment, tell us and that fee comes back on your report.</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="different" class="soft">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="eyebrow">How we compare</span>
-      <h2>What we do differently.</h2>
-      <p>Most services dial your whole list cold and bill you for phone connections. We took that model apart and kept only what works for the lead.</p>
-    </div>
-    <div class="diff-list">
-      <div class="diff-row">
-        <div class="diff-side"><span class="diff-tag">The usual way</span><p>The whole list gets called, whether anyone asked or not. Whoever picks up gets the pitch on the spot.</p></div>
-        <div class="diff-arrow" aria-hidden="true">&#8594;</div>
-        <div class="diff-side ours"><span class="diff-tag">Our way</span><p>Nothing dials until a lead replies and asks for a call. From there they can book at any point in the campaign.</p></div>
+    <div class="fees">
+      <div class="fee">
+        <span class="fl">Campaign fee</span>
+        <div class="fp">$60 <small>once per campaign</small></div>
       </div>
-      <div class="diff-row">
-        <div class="diff-side"><span class="diff-tag">The usual way</span><p>You pay when a phone connects. Whether an appointment ever comes out of it is your problem.</p></div>
-        <div class="diff-arrow" aria-hidden="true">&#8594;</div>
-        <div class="diff-side ours"><span class="diff-tag">Our way</span><p>$60 to run a campaign, then $60 for each appointment that lands on your calendar. No-shows you report are refunded.</p></div>
-      </div>
-      <div class="diff-row">
-        <div class="diff-side"><span class="diff-tag">The usual way</span><p>A cold call is a now-or-never ask. It puts pressure on the lead, and most people don't answer unknown numbers.</p></div>
-        <div class="diff-arrow" aria-hidden="true">&#8594;</div>
-        <div class="diff-side ours"><span class="diff-tag">Our way</span><p>Each lead gets up to 6 emails over about a month, each written like a friendly invitation from your follow-up team. Nothing about it reads as spam.</p></div>
-      </div>
-      <div class="diff-row">
-        <div class="diff-side"><span class="diff-tag">The usual way</span><p>Buy the platform, learn the platform, keep paying for the platform.</p></div>
-        <div class="diff-arrow" aria-hidden="true">&#8594;</div>
-        <div class="diff-side ours"><span class="diff-tag">Our way</span><p>You keep the CRM and calendar you already use. One app, on our site or inside your GoHighLevel, starts the campaign and shows the results. You pay for appointments, plus one campaign fee, never for software.</p></div>
+      <div class="fee">
+        <span class="fl">Per appointment</span>
+        <div class="fp">$60 <small>for each appointment that lands</small></div>
       </div>
     </div>
   </div>
@@ -472,7 +463,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
         </span>
       </a>
       <div class="footer-links">
-        <a href="#live">The app</a><a href="/how-it-works.html">The Process</a><a href="/about.html">About</a><a href="/compliance.html">Compliance</a><a href="/privacy.html">Privacy</a><a href="/cancellation.html">Cancellation</a><a href="mailto:Matt@hayessystems.com">Contact us</a>
+        <a href="#live">The app</a><a href="/about.html">About</a><a href="/compliance.html">Compliance</a><a href="/privacy.html">Privacy</a><a href="/cancellation.html">Cancellation</a><a href="mailto:Matt@hayessystems.com">Contact us</a>
       </div>
     </div>
     <p class="footer-legal">&copy; 2026 Hayes Systems LLC · 28 Main St Unit #137, Westfield, MA 01085. Hayes Systems is a marketing service operating in accordance with applicable telephone regulations (TCPA), placing calls only to leads who have given written consent, with permanent opt-out processing; see our <a href="/compliance.html">compliance page</a>. Performance figures are illustrative ranges from industry benchmarks; individual results vary with database age, source, and quality. Follow-up statistics reflect widely cited industry research (InsideSales/XANT; NAR 2026 Member Profile).</p>
