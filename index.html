@@ -100,6 +100,50 @@ section[id]{scroll-margin-top:84px}
 .hero-light h1{color:var(--ink)}
 .hero-light h1 .accent{color:var(--azure)}
 .hero-light .lede{color:var(--ink-2)}
+
+/* the hero story (owner 12/23: "B is the most informative ... as a kind of slideshow", no
+   interaction): the lede keeps its own width; three frames ride in the column to its right,
+   email, reply, booked, advancing on their own. Stacks under the lede on tablets, hidden
+   on phones, one frame under reduced motion. Sketch: sketches/012-hero-animation. */
+.hero-row{display:grid;grid-template-columns:minmax(0,62ch) minmax(0,1fr);column-gap:36px;align-items:start;margin-top:28px;font-size:18px;width:100%}
+.hero-row .lede,.rd .hero-light .center-col .hero-row .lede{margin-top:0}
+.hero-story{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero-story .title{display:flex;align-items:flex-start;min-height:48px}
+.hero-story .title .txt{margin:0;font:600 18px/1.28 var(--disp);color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
+.hero-story .steps{display:flex;gap:6px}
+.hero-story .steps span{display:inline-flex;align-items:center;gap:7px;margin:0;font:600 12px var(--disp);color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 5px;transition:border-color .4s,color .4s}
+.hero-story .steps span i{font-style:normal;margin:0;width:18px;height:18px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11px;color:var(--ink-2);transition:background .4s}
+.hero-story .steps span.on{color:var(--ink);border-color:var(--azure)}
+.hero-story .steps span.on i{background:var(--azure);color:#fff}
+.hero-story .steps span.done i{background:var(--ok);color:#fff}
+.hero-story .scene{position:relative;height:184px}
+.hero-story .card{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 28px rgba(10,17,34,.07);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.hero-story .card.on{opacity:1;transform:none}
+.hero-story .mail .from{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.hero-story .avh{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12px var(--disp);flex:none}
+.hero-story .from small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.hero-story .mail .sub{font:600 15px var(--disp);color:var(--ink);margin:11px 0 5px}
+.hero-story .mail .body{font-size:13px;color:var(--ink-2);line-height:1.5}
+.hero-story .mail .ask{margin-top:11px;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--azure-deep);background:rgba(4,135,255,.08);border-radius:8px;padding:5px 9px}
+.hero-story .reply{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.hero-story .reply .bubble{align-self:flex-end;background:var(--azure);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 14px;font:600 16px var(--disp)}
+.hero-story .reply .call{align-self:stretch;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-2)}
+.hero-story .call b{color:var(--ink);font-weight:600}
+.hero-story .ring{position:relative;width:26px;height:26px;border-radius:50%;background:rgba(4,135,255,.14);flex:none}
+.hero-story .ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--azure);animation:hs-ring 1.2s ease-out infinite}
+@keyframes hs-ring{from{transform:scale(.5);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.hero-story .appt{display:flex;align-items:center;gap:14px}
+.hero-story .day{width:50px;height:56px;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;background:#fff;flex:none}
+.hero-story .day b{display:block;background:var(--soft);font:600 10px var(--disp);color:var(--azure-deep);padding:3px 0;letter-spacing:.08em}
+.hero-story .day span{font:700 22px var(--disp);color:var(--ink);line-height:1.55}
+.hero-story .appt .what{flex:1;min-width:0}
+.hero-story .appt h4{font:600 15px var(--disp);color:var(--ink)}
+.hero-story .appt p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.hero-story .tick{width:26px;height:26px;border-radius:50%;background:var(--ok);display:grid;place-items:center;flex:none}
+@media(max-width:1100px){.hero-row{grid-template-columns:1fr;row-gap:24px}.hero-story{max-width:420px}}
+@media(max-width:640px){.hero-story{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-story .card{transition:none}.hero-story .ring::after{animation:none}}
+
 /* owner 12/21: three facts for the first seconds (CRM fit, the price
    model, how leads are treated), as cards under the connect cards */
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;max-width:1000px;width:100%;text-align:left}
@@ -268,8 +312,97 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
 @media(max-width:480px){.close .ctas .btn{white-space:normal;justify-content:flex-start}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'86 216 226 247'%3E%3Cpath fill%3D'%23EDE8DD' fill-rule%3D'evenodd' d%3D'M 91.178 226.685 C 91.381 227.739, 93.189 228.800, 96.007 229.519 C 102.422 231.155, 104.735 232.613, 106.740 236.280 C 108.387 239.294, 108.500 245.994, 108.500 341.044 C 108.500 437.233, 108.405 442.733, 106.696 445.342 C 104.359 448.908, 99.854 451.608, 94.926 452.396 C 92.398 452.800, 91 453.554, 91 454.512 C 91 455.801, 95.679 456, 126 456 C 155.476 456, 161 455.777, 161 454.588 C 161 453.714, 159.437 452.912, 156.898 452.483 C 150.864 451.463, 147.202 447.644, 145.995 441.114 C 145.448 438.151, 145 421.435, 145 403.966 L 145 372.205 171.186 352.436 C 185.588 341.563, 197.850 332.685, 198.436 332.707 C 199.021 332.729, 210.750 341.184, 224.500 351.495 C 238.250 361.806, 250.063 370.461, 250.750 370.728 C 252.673 371.475, 252.539 440.775, 250.606 445.401 C 248.894 449.498, 245.686 451.858, 240.750 452.652 C 238.532 453.009, 237 453.816, 237 454.628 C 237 455.764, 242.852 456, 271 456 C 300.361 456, 305 455.798, 305 454.519 C 305 453.705, 303.762 452.764, 302.250 452.429 C 293.343 450.457, 291.118 448.963, 288.949 443.498 C 288.055 441.245, 287.786 415.728, 287.867 340.748 C 287.958 255.964, 288.192 240.475, 289.427 237.520 C 291.098 233.520, 295.839 230.248, 301.250 229.360 C 304.029 228.904, 305 228.260, 305 226.872 C 305 225.078, 303.526 225, 269.500 225 C 234.667 225, 234 225.038, 234 227 C 234 228.510, 234.674 229.005, 236.750 229.022 C 238.262 229.034, 241.432 229.921, 243.793 230.992 C 247.142 232.512, 248.518 233.918, 250.052 237.384 C 251.940 241.652, 252.007 244.026, 251.758 298.024 L 251.500 354.222 234 340.956 C 224.375 333.660, 212.612 324.610, 207.861 320.845 C 203.110 317.080, 198.933 314, 198.580 314 C 198.226 314, 186.364 322.994, 172.219 333.987 C 158.073 344.981, 146.146 353.981, 145.713 353.987 C 145.280 353.994, 145.056 328.688, 145.215 297.750 C 145.471 247.812, 145.690 241.088, 147.168 237.828 C 149.141 233.477, 152.499 231.071, 158.849 229.461 C 161.717 228.734, 163.624 227.652, 163.823 226.641 C 164.118 225.144, 160.937 225, 127.500 225 C 93.676 225, 90.878 225.130, 91.178 226.685 '/%3E%3Cpath fill%3D'%23D9A441' fill-rule%3D'evenodd' d%3D'M 179 388 L 179 396 187 396 L 195 396 195 388 L 195 380 187 380 L 179 380 179 388  M 202 388 L 202 396 210 396 L 218 396 218 388 L 218 380 210 380 L 202 380 202 388  M 179.210 411.250 L 179.500 419.500 187 419.500 L 194.500 419.500 194.790 411.250 L 195.081 403 187 403 L 178.919 403 179.210 411.250  M 202 411.542 L 202 420.084 209.750 419.792 L 217.500 419.500 217.790 411.250 L 218.081 403 210.040 403 L 202 403 202 411.542 '/%3E%3C/svg%3E">
+<style id="redesign-ghl">
+/* ---- redesign, GHL discipline (owner 12/22): flat white, azure only in the body, gold only in the
+   logo, no gradients or glows, hairlines instead of cards, pictures at full content width. ---- */
+.rd section,.rd header.hero-light,.rd section.close{border-top:1px solid var(--line)}
+.rd section.soft{background:#fff}
+.rd section{padding:88px 0}
+.rd .wrap.center-col{align-items:flex-start;text-align:left}
+.rd .sec-h{max-width:680px;margin-bottom:36px}
+.rd h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.02em}
+.rd .btn{border-radius:8px}
+/* hero: left spine, two-line headline at 80px (918 and 793px at 80px in a 1124px wrap), doors and facts un-boxed */
+.rd .hero-light{padding:52px 0 48px}
+.rd .hero-light h1{font-size:clamp(38px,6vw,80px);line-height:.98;letter-spacing:-.035em;text-wrap:wrap}
+.rd .hero-light h1 .accent{display:block;text-wrap:wrap}
+@media(min-width:981px){.rd .hero-light h1{white-space:nowrap}}
+.rd .hero-light .center-col .lede{max-width:62ch;font-size:18px;margin-top:28px}
+.rd .center-col .router-grid{margin-top:36px;gap:36px}
+.rd .router-grid .plat{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0 0;text-align:left;align-items:flex-start}
+.rd .plat-head{justify-content:flex-start;min-height:0;margin-bottom:14px}
+.rd .plat p{font-size:15px;max-width:44ch;margin-bottom:18px}
+.rd .plat .btn{margin-top:auto;align-self:flex-start}   /* one decision line across the three doors */
+.rd .router-grid .plat:nth-child(n+2) .btn{background:transparent;color:var(--ink);border:1px solid var(--line)}   /* one primary, two ghost */
+.rd .chips{max-width:none;gap:36px;margin-top:44px}
+.rd .chip{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0 0}
+/* platform sections: text, then the capture at full width */
+.rd .split{grid-template-columns:minmax(0,1fr);gap:40px}
+.rd .split .story{max-width:720px}
+.rd .split .shot img{border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+/* how it works: steps as three hairline columns. Owner 12/22: the blue connector segments in the
+   gutters "shouldn't be there"; the badges alone carry 1, 2, tick. */
+.rd .steps{gap:22px}
+.rd .step{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0}
+.rd .step:not(:last-child)::after{display:none}
+.rd .beats{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0 0;margin-top:44px}
+/* costs (owner 12/22: first "bland", then "too big and flashy, the arrow doesn't make sense", then
+   "remove the coloured background"): white, two prices at 64px, captions under, no arrow. Copy untouched. */
+.rd #live{background:#fff;border-top:1px solid var(--line);padding:72px 0 80px}   /* owner 12/22: no coloured background on this section */
+.rd .fees{max-width:none;gap:0 48px;margin-top:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rd .fee{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 0;text-align:left}
+.rd .fl{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azure-deep)}
+.rd .fp{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 0;color:var(--ink)}
+.rd .fp small{display:block;font-family:var(--body);font-weight:500;font-size:16px;color:var(--ink-2);margin-top:10px;letter-spacing:0}
+@media(max-width:800px){.rd .fees{grid-template-columns:1fr;gap:0}.rd .fee + .fee{margin-top:28px}}
+/* close */
+.rd .close{padding:88px 0}
+.rd .close .sec-h{max-width:none}
+.rd .close .wrap.center-col{align-items:center;text-align:center}
+.rd .close h2 .accent{display:block}   /* the two-tone close heading broke mid-phrase; the colour split lands on the line break */
+@media(max-width:980px){.rd section{padding:64px 0}
+  /* phones and tablets: headline, doors, lede, facts. The solid Follow Up Boss button is the
+     conversion and belongs in the first screen; reading order by CSS only, DOM and focus order untouched. */
+  .rd .hero-light .center-col h1{order:0}.rd .hero-light .center-col .router-grid{order:1}.rd .hero-light .center-col .hero-row{order:2;margin-top:28px}.rd .hero-light .center-col .chips{order:3}}
+</style>
+<style id="motion-layer">
+/* ---- motion layer (additive): scroll reveal + depth. Tokens, copy, layout untouched.
+   Every hidden state lives ONLY under (no-preference motion AND html.js), so a
+   reduce-motion visitor and a no-JS visitor both get the full static page.
+   Room rulings 12/21: no sheen (white on white), no 3D settle (one motion vocabulary:
+   everything rises 16px), hover only on .plat/.fee at the owner's 2px/.15s and off
+   under reduce-motion, the compare tint uses --soft (no off-token hex). ---- */
+
+/* how it works: the three cards become a sequence. Step 1 is yours (navy), 2 and 3 ours
+   (azure), and the last one is the finish line (green tick). Connectors draw in the gutters.
+   The tick is copy-dependent: it reads because step 3 is an outcome ("Appointments land");
+   if that is ever reworded as an action, put the digit back. */
+.step{position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;top:45px;right:-22px;width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--azure-deep),var(--azure));transform-origin:left center}
+.step:first-child .num{background:var(--navy)}
+.step:last-child .num{--tick-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background:var(--ok);font-size:0}
+.step:last-child .num::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:var(--tick-mask) center/contain no-repeat;mask:var(--tick-mask) center/contain no-repeat}
+@media(max-width:980px){.step:not(:last-child)::after{top:100%;right:auto;left:45px;width:2px;height:22px;transform-origin:center top;background:linear-gradient(180deg,var(--azure-deep),var(--azure))}}
+
+@media (prefers-reduced-motion: no-preference){
+  /* hover lift: the owner's chip language (2px, .15s), on the connect cards only.
+     Not on .step: its ::after connector is a child and would lift off the neighbour.
+     Not on .fee (owner 12/22: the fees don't need an animation on hover). */
+  .plat{transition:transform .15s,border-color .15s,box-shadow .15s}
+  .plat:hover{transform:translateY(-2px);border-color:rgba(4,135,255,.45);box-shadow:0 18px 40px rgba(10,17,34,.10)}
+  /* :where() keeps the hidden state at 1-class specificity, so .seen always wins (the
+     .split>.story pair out-ranked it at 3 classes and stayed invisible) */
+  .js :where(.plat,.chip,.split>.story,.split>.shot,.step,.beats,.fee,.sec-h){opacity:0}
+  .js .seen{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  .js :where(.step:not(:last-child))::after{transform:scaleX(0)}
+  .js .steps .step.seen:not(:last-child)::after{transform:scaleX(1);transition:transform .45s cubic-bezier(.2,.7,.2,1) .4s}
+  @media(max-width:980px){.js :where(.step:not(:last-child))::after{transform:scaleY(0)}.js .steps .step.seen:not(:last-child)::after{transform:scaleY(1)}}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body id="top">
+<body id="top" class="rd">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="tick" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -309,7 +442,30 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
 <header class="hero hero-light">
   <div class="wrap center-col">
     <h1>Smart lead reactivation <span class="accent">for real estate teams</span></h1>
-    <p class="lede">Hayes Systems leverages your existing platform to run professional, fully featured email based reactivation campaigns automatically as you work. Deep integration with industry standard CRM platforms including Follow Up Boss and GoHighLevel enables seamless and customizable campaigns using the tools you already work with. Putting cold leads back on your calendar doesn't have to cost a fortune or take you away from your active clients, sign up for free and get started today!</p>
+    <div class="hero-row">
+      <p class="lede">Hayes Systems leverages your existing platform to run professional, fully featured email based reactivation campaigns automatically as you work. Deep integration with industry standard CRM platforms including Follow Up Boss and GoHighLevel enables seamless and customizable campaigns using the tools you already work with. Putting cold leads back on your calendar doesn't have to cost a fortune or take you away from your active clients, sign up for free and get started today!</p>
+      <div class="hero-story" aria-hidden="true">
+        <div class="title"><span class="txt">Emails go out to your cold leads</span></div>
+        <div class="steps"><span class="on"><i>1</i>Email</span><span><i>2</i>Reply</span><span><i>3</i>Booked</span></div>
+        <div class="scene">
+          <article class="card mail on">
+            <div class="from"><span class="avh">H</span><span><span data-agency></span> follow-up team<small>to <span data-first></span> <span data-last></span></small></span></div>
+            <div class="sub"><span data-first></span>, a quick question</div>
+            <div class="body">Hi <span data-first></span>, you were recently in contact with <span data-agency></span> and we are still eager to help!</div>
+            <div class="ask">Reply <b>YES</b> and our AI assistant calls you right away</div>
+          </article>
+          <article class="card reply">
+            <div class="bubble">Yes</div>
+            <div class="call"><span class="ring"></span><span>Calling <b><span data-first></span></b> now to set a time with the team</span></div>
+          </article>
+          <article class="card appt">
+            <div class="day"><b data-day></b><span data-num></span></div>
+            <div class="what"><h4>Intro call</h4><p><span data-time></span>, on your calendar</p></div>
+            <span class="tick"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </article>
+        </div>
+      </div>
+    </div>
     <div class="router-grid">
       <div class="plat">
         <div class="plat-head">
@@ -502,6 +658,65 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
       btn.setAttribute('aria-expanded', 'false');
     }
   });
+})();
+</script>
+<script id="motion-layer-js">
+// motion layer: reveal on scroll. One IntersectionObserver, no dependencies.
+// The hidden states are CSS (html.js + no-preference motion); this only adds .seen.
+(function () {
+  var doc = document;
+  var SEL = '.plat,.chip,.step,.fee,.sec-h,.split > .story,.split > .shot,.beats';
+  var GROUPS = ['.router-grid', '.chips', '.steps', '.fees'];
+  var els = Array.prototype.slice.call(doc.querySelectorAll(SEL));
+  if (!els.length) return;
+  // stagger index inside each group (cards arrive 80ms apart); set before anything is shown
+  GROUPS.forEach(function (g) {
+    Array.prototype.forEach.call(doc.querySelectorAll(g + ' > *'), function (el, i) {
+      if (els.indexOf(el) > -1) el.style.setProperty('--i', i);
+    });
+  });
+  function show(el) { el.classList.add('seen'); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(show); return; }
+  // anything already in the viewport is shown synchronously: the largest paint (h1, lede,
+  // the connect cards) is never held at opacity 0 waiting for the observer's first callback
+  var vh = window.innerHeight || doc.documentElement.clientHeight;
+  els.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < vh && r.bottom > 0) show(el);
+  });
+  try {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { if (!el.classList.contains('seen')) io.observe(el); });
+    // safety net: anything on screen and still hidden after 4s is shown
+    setTimeout(function () {
+      els.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) show(el);
+      });
+    }, 4000);
+  } catch (e) { els.forEach(show); }
+})();
+</script>
+<script>
+// hero story: a passive slideshow (owner 12/23), email, reply, booked; no handlers
+(function(){
+  var story=document.querySelector('.hero .hero-story'); if(!story) return;
+  var cards=[].slice.call(story.querySelectorAll('.card')), pills=[].slice.call(story.querySelectorAll('.steps span')), txt=story.querySelector('.title .txt');
+  var q=function(k){return story.querySelectorAll('[data-'+k+']')};
+  var spans={agency:q('agency'),first:q('first'),last:q('last'),day:q('day'),num:q('num'),time:q('time')};
+  var leads=[{first:'Karen',last:'Wheeler',day:'Tue',num:14,time:'2:30 PM'},{first:'Marcus',last:'Doyle',day:'Thu',num:16,time:'11:00 AM'},{first:'John',last:'Smith',day:'Fri',num:17,time:'4:15 PM'}];
+  var titles=["Emails go out to your cold leads","Interested clients reply yes and receive a call","Our AI booking agent gives them a time from your calendar"];
+  var durs=[3400,2800,3600], li=0, step=0;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fill(){var L=leads[li],v={agency:'Harbor Realty Group',first:L.first,last:L.last,day:L.day,num:L.num,time:L.time};for(var k in v){for(var i=0;i<spans[k].length;i++){spans[k][i].textContent=v[k];}}}
+  function show(n){var prev=step;step=n;pills.forEach(function(p,i){p.classList.toggle('on',i===n);p.classList.toggle('done',i<n)});txt.textContent=titles[n];if(prev===n){cards[n].classList.add('on');return;}cards[prev].classList.remove('on');setTimeout(function(){cards[n].classList.add('on')},280);}
+  function arm(){setTimeout(function(){var n=(step+1)%3;if(n===0){li=(li+1)%leads.length;fill();}show(n);arm();},durs[step]);}
+  fill();show(0);if(!reduce)arm();
 })();
 </script>
 </body>

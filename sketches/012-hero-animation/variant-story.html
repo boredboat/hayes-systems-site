@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero animation B: One lead, three steps</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="hero.css">
+<style>
+.stage.story{height:auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.steps{display:flex;gap:6px}
+.steps button{font:600 12px var(--disp);color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 5px;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.steps button i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11px;color:var(--ink-2)}
+.steps button.on{color:var(--ink);border-color:var(--azure)}
+.steps button.on i{background:var(--azure);color:#fff}
+.steps button.done i{background:var(--ok);color:#fff}
+.scene{position:relative;height:184px;cursor:pointer}
+.card{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 28px rgba(10,17,34,.07);opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.card.on{opacity:1;transform:none}
+.mail .from{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.avh{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12px var(--disp);flex:none}
+.mail .from small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.mail .sub{font:600 15px var(--disp);color:var(--ink);margin:11px 0 5px}
+.mail .body{font-size:13px;color:var(--ink-2);line-height:1.5}
+.mail .ask{margin-top:11px;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--azure-deep);background:rgba(4,135,255,.08);border-radius:8px;padding:5px 9px}
+.mail .ask b{font-weight:700}
+.reply{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;background:transparent;border:0;box-shadow:none;padding:0}
+.reply .bubble{background:var(--azure);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 14px;font:600 16px var(--disp)}
+.reply .meta{font-size:12px;color:var(--mut);margin-top:6px}
+.reply .call{margin-top:14px;align-self:stretch;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.reply .call b{color:var(--ink);font-weight:600}
+.ring{position:relative;width:26px;height:26px;border-radius:50%;background:rgba(4,135,255,.14);flex:none}
+.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--azure);animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.appt{display:flex;align-items:center;gap:14px}
+.day{width:50px;height:56px;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;background:#fff;flex:none}
+.day b{display:block;background:var(--soft);font:600 10px var(--disp);color:var(--azure-deep);padding:3px 0;letter-spacing:.08em}
+.day span{font:700 22px var(--disp);color:var(--ink);line-height:1.55}
+.appt .what{flex:1;min-width:0}
+.appt h4{font:600 15px var(--disp);color:var(--ink)}
+.appt p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.tick{width:26px;height:26px;border-radius:50%;background:var(--ok);display:grid;place-items:center;flex:none}
+.appt .note{position:absolute;left:16px;bottom:11px;font-size:11.5px;color:var(--mut)}
+.caption{font-size:12.5px;color:var(--mut);min-height:1.4em}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+      <a class="lockup" href="#top">
+      <svg class="mark-art" viewBox="0 0 247 267" aria-hidden="true"><g transform="translate(15.66 3.5) scale(0.37249)"><path fill="currentColor" d="M0 0H140V297L289.5 211L439 297V0H579V698H439V411L289.5 325L140 411V698H0Z"/><g fill="#D9A441"><rect x="223.5" y="462.66" width="58" height="58"/><rect x="223.5" y="536.66" width="58" height="58"/><rect x="297.5" y="462.66" width="58" height="58"/><rect x="297.5" y="536.66" width="58" height="58"/></g></g></svg>
+      <span class="divider"></span>
+      <span class="words">
+        <svg class="hayes-art" viewBox="-1 -1 108.27 25" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path transform="translate(-1.82 23)" d="M22.29 -22.87V0H15.93V-9.18H8.17V0H1.82V-22.87H8.17V-14.27H15.93V-22.87Z"/><path transform="translate(22.29 23)" d="M16.28 -3.73H8.17L6.94 0H0.26L8.6 -22.87H15.93L24.23 0H17.52ZM14.7 -8.6 12.23 -15.99 9.8 -8.6Z"/><path transform="translate(46.78 23)" d="M22.61 -22.87 14.57 -7.27V0H8.17V-7.27L0.13 -22.87H7.4L11.42 -14.05L15.44 -22.87Z"/><path transform="translate(69.52 23)" d="M8.17 -17.78V-14.05H15.47V-9.21H8.17V-5.09H16.45V0H1.82V-22.87H16.45V-17.78Z"/><path transform="translate(87.3 23)" d="M1.14 -7.1H7.92Q8.01 -5.9 8.63 -5.35Q9.25 -4.8 10.22 -4.8Q11.09 -4.8 11.66 -5.24Q12.23 -5.68 12.23 -6.46Q12.23 -7.46 11.29 -8.01Q10.35 -8.56 8.24 -9.25Q6 -9.99 4.62 -10.69Q3.24 -11.39 2.22 -12.73Q1.2 -14.08 1.2 -16.25Q1.2 -18.46 2.3 -20.03Q3.41 -21.61 5.35 -22.42Q7.3 -23.23 9.76 -23.23Q13.75 -23.23 16.14 -21.36Q18.52 -19.5 18.69 -16.12H11.78Q11.74 -17.16 11.14 -17.68Q10.54 -18.2 9.6 -18.2Q8.89 -18.2 8.43 -17.78Q7.98 -17.36 7.98 -16.58Q7.98 -15.93 8.48 -15.46Q8.99 -14.99 9.73 -14.65Q10.48 -14.31 11.94 -13.79Q14.11 -13.04 15.52 -12.31Q16.93 -11.58 17.96 -10.27Q18.98 -8.95 18.98 -6.94Q18.98 -4.9 17.96 -3.28Q16.93 -1.65 15 -0.71Q13.07 0.23 10.45 0.23Q6.46 0.23 3.89 -1.67Q1.33 -3.57 1.14 -7.1Z"/></g></svg>
+        <svg class="systems-art" viewBox="-1 -1 108.27 11.66" aria-hidden="true"><g fill="#D9A441" fill-rule="evenodd"><path transform="translate(-0.7 9.66)" d="M0.7 -2.77H2.77Q2.81 -2.18 3.19 -1.83Q3.57 -1.49 4.23 -1.49Q4.91 -1.49 5.29 -1.81Q5.68 -2.14 5.68 -2.66Q5.68 -3.09 5.42 -3.36Q5.15 -3.64 4.76 -3.8Q4.37 -3.95 3.68 -4.15Q2.74 -4.42 2.16 -4.69Q1.57 -4.96 1.15 -5.51Q0.73 -6.05 0.73 -6.96Q0.73 -7.81 1.16 -8.45Q1.58 -9.08 2.36 -9.42Q3.13 -9.76 4.12 -9.76Q5.61 -9.76 6.54 -9.03Q7.47 -8.31 7.57 -7.01H5.44Q5.42 -7.51 5.02 -7.83Q4.63 -8.16 3.98 -8.16Q3.42 -8.16 3.08 -7.87Q2.74 -7.58 2.74 -7.03Q2.74 -6.64 3 -6.39Q3.25 -6.13 3.63 -5.97Q4.01 -5.82 4.7 -5.61Q5.64 -5.33 6.23 -5.06Q6.82 -4.78 7.25 -4.23Q7.68 -3.68 7.68 -2.78Q7.68 -2.01 7.28 -1.35Q6.88 -0.69 6.1 -0.3Q5.33 0.1 4.27 0.1Q3.27 0.1 2.46 -0.25Q1.65 -0.59 1.19 -1.24Q0.72 -1.89 0.7 -2.77Z"/><path transform="translate(15.79 9.66)" d="M8.6 -9.62 5.35 -3.35V0H3.42V-3.35L0.15 -9.62H2.33L4.4 -5.22L6.45 -9.62Z"/><path transform="translate(32.65 9.66)" d="M0.7 -2.77H2.77Q2.81 -2.18 3.19 -1.83Q3.57 -1.49 4.23 -1.49Q4.91 -1.49 5.29 -1.81Q5.68 -2.14 5.68 -2.66Q5.68 -3.09 5.42 -3.36Q5.15 -3.64 4.76 -3.8Q4.37 -3.95 3.68 -4.15Q2.74 -4.42 2.16 -4.69Q1.57 -4.96 1.15 -5.51Q0.73 -6.05 0.73 -6.96Q0.73 -7.81 1.16 -8.45Q1.58 -9.08 2.36 -9.42Q3.13 -9.76 4.12 -9.76Q5.61 -9.76 6.54 -9.03Q7.47 -8.31 7.57 -7.01H5.44Q5.42 -7.51 5.02 -7.83Q4.63 -8.16 3.98 -8.16Q3.42 -8.16 3.08 -7.87Q2.74 -7.58 2.74 -7.03Q2.74 -6.64 3 -6.39Q3.25 -6.13 3.63 -5.97Q4.01 -5.82 4.7 -5.61Q5.64 -5.33 6.23 -5.06Q6.82 -4.78 7.25 -4.23Q7.68 -3.68 7.68 -2.78Q7.68 -2.01 7.28 -1.35Q6.88 -0.69 6.1 -0.3Q5.33 0.1 4.27 0.1Q3.27 0.1 2.46 -0.25Q1.65 -0.59 1.19 -1.24Q0.72 -1.89 0.7 -2.77Z"/><path transform="translate(48.84 9.66)" d="M7.5 -9.62V-8.06H4.93V0H3V-8.06H0.44V-9.62Z"/><path transform="translate(64.35 9.66)" d="M2.88 -8.06V-5.65H6.12V-4.12H2.88V-1.57H6.53V0H0.95V-9.63H6.53V-8.06Z"/><path transform="translate(78.9 9.66)" d="M11.44 -9.62V0H9.51V-6.26L6.93 0H5.47L2.88 -6.26V0H0.95V-9.62H3.14L6.2 -2.47L9.26 -9.62Z"/><path transform="translate(98.6 9.66)" d="M0.7 -2.77H2.77Q2.81 -2.18 3.19 -1.83Q3.57 -1.49 4.23 -1.49Q4.91 -1.49 5.29 -1.81Q5.68 -2.14 5.68 -2.66Q5.68 -3.09 5.42 -3.36Q5.15 -3.64 4.76 -3.8Q4.37 -3.95 3.68 -4.15Q2.74 -4.42 2.16 -4.69Q1.57 -4.96 1.15 -5.51Q0.73 -6.05 0.73 -6.96Q0.73 -7.81 1.16 -8.45Q1.58 -9.08 2.36 -9.42Q3.13 -9.76 4.12 -9.76Q5.61 -9.76 6.54 -9.03Q7.47 -8.31 7.57 -7.01H5.44Q5.42 -7.51 5.02 -7.83Q4.63 -8.16 3.98 -8.16Q3.42 -8.16 3.08 -7.87Q2.74 -7.58 2.74 -7.03Q2.74 -6.64 3 -6.39Q3.25 -6.13 3.63 -5.97Q4.01 -5.82 4.7 -5.61Q5.64 -5.33 6.23 -5.06Q6.82 -4.78 7.25 -4.23Q7.68 -3.68 7.68 -2.78Q7.68 -2.01 7.28 -1.35Q6.88 -0.69 6.1 -0.3Q5.33 0.1 4.27 0.1Q3.27 0.1 2.46 -0.25Q1.65 -0.59 1.19 -1.24Q0.72 -1.89 0.7 -2.77Z"/></g></svg>
+      </span>
+    </a>
+  <a class="link" href="#how">How it works</a>
+  <a class="link" href="#live">The app</a>
+  <span class="sp"></span>
+  <a class="btn btn-ghost-d" href="#">Log in</a>
+  <a class="btn btn-azure" href="#">Get started</a>
+</div></nav>
+
+<header class="hero-light">
+  <div class="wrap">
+    <h1>Smart lead reactivation <span class="accent">for real estate teams</span></h1>
+    <div class="hero-row">
+      <p class="lede">Hayes Systems leverages your existing platform to run professional, fully featured email based reactivation campaigns automatically as you work. Deep integration with industry standard CRM platforms including Follow Up Boss and GoHighLevel enables seamless and customizable campaigns using the tools you already work with. Putting cold leads back on your calendar doesn't have to cost a fortune or take you away from your active clients, sign up for free and get started today!</p>
+      <div class="stage story" id="story" aria-label="A quiet lead gets the email, replies yes, and the call books on the calendar">
+        <div class="steps" id="steps">
+          <button type="button" class="on" data-step="0"><i>1</i>Email</button>
+          <button type="button" data-step="1"><i>2</i>Reply</button>
+          <button type="button" data-step="2"><i>3</i>Booked</button>
+        </div>
+        <div class="scene" id="scene">
+          <article class="card mail on">
+            <div class="from"><span class="avh">H</span><span><span data-agency></span> follow-up team<small>to <span data-first></span> <span data-last></span></small></span></div>
+            <div class="sub"><span data-first></span>, a quick question</div>
+            <div class="body">Hi <span data-first></span>, you were recently in contact with <span data-agency></span> and we are still eager to help! Picking up where you left off is easier than you might think.</div>
+            <div class="ask">Reply <b>YES</b> and our AI assistant calls you right away</div>
+          </article>
+          <article class="card reply">
+            <div class="bubble">Yes</div>
+            <div class="meta"><span data-first></span>'s reply, two minutes later</div>
+            <div class="call"><span class="ring"></span><span>Calling <b><span data-first></span></b> now to set a time with the team</span></div>
+          </article>
+          <article class="card appt">
+            <div class="day"><b data-day></b><span data-num></span></div>
+            <div class="what"><h4>Intro call</h4><p><span data-time></span>, on your calendar</p></div>
+            <span class="tick"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5 6.5 12 13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="note">The call note lands back on the lead's timeline</div>
+          </article>
+        </div>
+        <div class="caption" id="cap"></div>
+      </div>
+    </div>
+    <div class="router-grid">
+      <div class="plat"><div class="plat-head"><img src="/img/logo-fub-trim.png" alt="Follow Up Boss" height="34"></div><p>Connect with an API key and your quiet FUB leads start hearing from you again. Every reply, booking and call note lands back on the lead's timeline.</p><a class="btn btn-azure" href="#">Connect Follow Up Boss</a></div>
+      <div class="plat"><div class="plat-head"><img src="/img/logo-ghl-trim.png" alt="GoHighLevel" height="30"></div><p>Add the app and the campaign lives right in your GoHighLevel sidebar. Appointments land on your calendar, with your own reminders.</p><a class="btn" href="#">Open the GoHighLevel app</a></div>
+      <div class="plat"><div class="plat-head"><div class="plat-icons"><img src="/img/hubspot-mark.png" alt="HubSpot" height="28"><img src="/img/logo-kvcore.png" alt="kvCORE" height="32"><img src="/img/pipedrive-logo.svg" alt="Pipedrive" height="24"></div></div><p>On kvCORE, HubSpot or Pipedrive? Paste a key. No CRM handy? Upload a CSV. We work the list and book on the calendar you already use.</p><a class="btn" href="#">Create an account</a></div>
+    </div>
+  </div>
+</header>
+
+<script>
+(() => {
+  const AGENCY = 'Harbor Realty Group';
+  const leads = [
+    { first:'Karen',  last:'Wheeler', day:'Tue', num:14, time:'2:30 PM' },
+    { first:'Marcus', last:'Doyle',   day:'Thu', num:16, time:'11:00 AM' },
+    { first:'Priya',  last:'Shah',    day:'Fri', num:17, time:'4:15 PM' },
+  ];
+  const caps = [
+    'A quiet lead hears from the team, in the team\'s own name',
+    'Only a reply starts a call. The assistant calls right away',
+    'Booked on your calendar; the note goes back to the CRM',
+  ];
+  const durs = [2900, 2300, 2900];
+  const cards = [...document.querySelectorAll('.card')];
+  const tabs = [...document.querySelectorAll('.steps button')];
+  const cap = document.getElementById('cap');
+  const set = (k, v) => document.querySelectorAll('[data-' + k + ']').forEach(e => e.textContent = v);
+  let li = 0, step = 0, timer = null, paused = false;
+  const fill = () => { const L = leads[li]; set('agency', AGENCY); set('first', L.first); set('last', L.last); set('day', L.day); set('num', L.num); set('time', L.time); };
+  const show = n => { step = n; cards.forEach((c, i) => c.classList.toggle('on', i === n));
+    tabs.forEach((b, i) => { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); }); cap.textContent = caps[n]; };
+  const arm = () => { clearTimeout(timer); if (!paused) timer = setTimeout(next, durs[step]); };
+  const next = () => { const n = (step + 1) % 3; if (n === 0) { li = (li + 1) % leads.length; fill(); } show(n); arm(); };
+  tabs.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); show(+b.dataset.step); arm(); }));
+  document.getElementById('scene').addEventListener('click', next);
+  document.getElementById('story').addEventListener('pointerenter', () => { paused = true; clearTimeout(timer); });
+  document.getElementById('story').addEventListener('pointerleave', () => { paused = false; arm(); });
+  fill(); show(0);
+  const q = new URLSearchParams(location.search);
+  if (q.has('still')) { const s = document.createElement('style'); s.textContent = '*{transition:none!important;animation:none!important}'; document.head.appendChild(s); }
+  if (q.has('step')) { show(+q.get('step')); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  arm();
+})();
+</script>
+</body>
+</html>

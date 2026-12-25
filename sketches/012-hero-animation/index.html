@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero animation: three takes</title>
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box}
+  :root{color-scheme:light}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--foreground,#0A1122);background:transparent;line-height:1.5;-webkit-font-smoothing:antialiased;margin:0}
+  h1{font:700 22px/1.2 'Poppins',-apple-system,'Segoe UI',sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+  h2{font:600 17px/1.3 'Poppins',-apple-system,'Segoe UI',sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+  .lede{color:var(--muted-foreground,#475569);font-size:14px;margin:0 0 22px;max-width:70ch}
+  section{margin:0 0 30px;padding-top:6px;border-top:1px solid var(--border,#E2E8F0)}
+  section:first-of-type{border-top:0;padding-top:0}
+  .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:4px}
+  .letter{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent,#0487FF);color:#fff;font:700 12px 'Poppins',sans-serif;transform:translateY(3px)}
+  .stance{color:var(--muted-foreground,#475569);font-size:13.5px;margin:0 0 10px;max-width:80ch}
+  .shot{position:relative;width:100%;overflow:hidden;border:1px solid var(--border,#E2E8F0);border-radius:10px;background:#fff}
+  .shot iframe{position:absolute;left:0;top:0;width:1440px;height:700px;border:0;transform-origin:0 0;background:#fff}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:600 13px 'Poppins',-apple-system,'Segoe UI',sans-serif;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid transparent;text-decoration:none}
+  .use{background:var(--accent,#0487FF);color:#fff}
+  .open{color:var(--foreground,#0A1122);border-color:var(--border,#E2E8F0)}
+  .try{color:var(--muted-foreground,#475569);font-size:12.5px;margin:8px 0 0}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 14px}
+  th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--border,#E2E8F0);vertical-align:top}
+  th{font-weight:600;color:var(--foreground,#0A1122)}
+  td:first-child,th:first-child{color:var(--muted-foreground,#475569);width:150px}
+  .take{font-size:13.5px;color:var(--foreground,#0A1122);max-width:80ch;margin:0}
+  .rec{color:var(--muted-foreground,#475569);font-size:12px;margin-left:6px}
+</style>
+</head>
+<body>
+<h1>Hero animation: three takes</h1>
+<p class="lede">Each is the live home hero at 1440 (your copy, the real cards), with a different animation in the space right of the paragraph. They run live here: move the pointer into each one and click. "Use this" tells me which to build in.</p>
+
+<section>
+  <div class="head"><span class="letter">A</span><h2>Wake the list</h2></div>
+  <p class="stance">The mechanism, as a living field. Grey dots are the quiet leads in a CRM; a campaign sweep crosses every few seconds, waking them to blue, and about one in eight turns green and books. Your pointer wakes leads too; a click fires a sweep from that point.</p>
+  <div class="shot"><iframe src="variant-field.html" title="Variant A: Wake the list" loading="eager"></iframe></div>
+  <div class="row">
+    <button class="btn use" type="button" data-hermes-send="Use the 'Wake the list' hero animation (variant A, the dot field with the campaign sweep) on the homepage">Use this</button>
+    <a class="btn open" href="variant-field.html" target="_blank" rel="noopener">Open full size</a>
+  </div>
+  <p class="try">Try: hover over the dots, then click anywhere in the field.</p>
+</section>
+
+<section>
+  <div class="head"><span class="letter">B</span><h2>One lead, three steps</h2></div>
+  <p class="stance">The story, concretely. A quiet lead gets the first email in the team's own name, replies YES, the assistant calls, and the appointment lands on the calendar with the note back on the timeline. It loops through three leads; hovering pauses it, and the three tabs jump to a step.</p>
+  <div class="shot"><iframe src="variant-story.html" title="Variant B: One lead, three steps" loading="eager"></iframe></div>
+  <div class="row">
+    <button class="btn use" type="button" data-hermes-send="Use the 'One lead, three steps' hero animation (variant B, the email, reply and booking story) on the homepage">Use this</button>
+    <a class="btn open" href="variant-story.html" target="_blank" rel="noopener">Open full size</a>
+  </div>
+  <p class="try">Try: hover to pause; click a tab to jump to that step; click the card to advance.</p>
+</section>
+
+<section>
+  <div class="head"><span class="letter">C</span><h2>The pulse</h2></div>
+  <p class="stance">The mood, as line art. Your CRM sits at the center; a pulse goes out every few seconds, the leads it reaches light up, and a few book. The hub follows your pointer while you are over it, so you send the pulse from wherever you are.</p>
+  <div class="shot"><iframe src="variant-pulse.html" title="Variant C: The pulse" loading="eager"></iframe></div>
+  <div class="row">
+    <button class="btn use" type="button" data-hermes-send="Use 'The pulse' hero animation (variant C, the hub and spokes line art) on the homepage">Use this</button>
+    <a class="btn open" href="variant-pulse.html" target="_blank" rel="noopener">Open full size</a>
+  </div>
+  <p class="try">Try: move the pointer around the stage; the hub drifts to it and the next pulse starts there.</p>
+</section>
+
+<section>
+  <h2>Head to head</h2>
+  <table>
+    <tr><th></th><th>A · Wake the list</th><th>B · One lead, three steps</th><th>C · The pulse</th></tr>
+    <tr><td>What it says</td><td>"A list wakes up; some book"</td><td>Email, reply, call, booked, in that order</td><td>"Your CRM reaches out"</td></tr>
+    <tr><td>Literalness</td><td>Abstract (dots are leads)</td><td>Concrete (the real email, a real reply, a calendar)</td><td>Abstract (a hub and its leads)</td></tr>
+    <tr><td>Motion</td><td>Continuous sweep, 4s cycle</td><td>Stepped story, 8s loop</td><td>Continuous pulse, 3.4s cycle</td></tr>
+    <tr><td>Interaction</td><td>Pointer wakes; click fires a sweep</td><td>Hover pauses; tabs and clicks step</td><td>Pointer moves the hub</td></tr>
+    <tr><td>Density</td><td>Dense (about 90 dots)</td><td>Medium (one card, 3 lines)</td><td>Airy (15 nodes, thin lines)</td></tr>
+    <tr><td>Reads in</td><td>2 seconds</td><td>8 seconds for the whole story, 3 for the first step</td><td>3 seconds</td></tr>
+    <tr><td>Honesty risk</td><td>None: no UI drawn</td><td>Low: the email and the reply are the real shapes; the calendar tile is generic, not a Hayes screen</td><td>None</td></tr>
+    <tr><td>Build</td><td>Canvas, ~60 lines</td><td>DOM + CSS, ~80 lines</td><td>Canvas, ~70 lines</td></tr>
+    <tr><td>Phones</td><td>Hidden under 640px (all three)</td><td>Same</td><td>Same</td></tr>
+  </table>
+  <p class="take"><b>My take:</b> B is the only one that explains the product without words, and it shows the two things the copy claims: email first, and a call only after a reply. Its cost is time: a visitor has to watch for a few seconds to get the payoff, and the first frame is an inbox rather than a headline. A is the strongest "the page is alive" feel and the safest: nothing in it can be mistaken for a screen. C is the prettiest and the vaguest; it decorates the hero without saying anything a visitor couldn't get from the headline. <span class="rec">Recommended: B, with A's pointer wake added to its background if you want both.</span></p>
+</section>
+
+<script>
+(() => {
+  const fit = shot => { const s = shot.clientWidth / 1440; const f = shot.querySelector('iframe'); f.style.transform = `scale(${s})`; shot.style.height = Math.round(700 * s) + 'px'; };
+  document.querySelectorAll('.shot').forEach(shot => { fit(shot); new ResizeObserver(() => fit(shot)).observe(shot); });
+})();
+</script>
+</body>
+</html>
