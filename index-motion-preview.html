@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebound | Lead Reactivation for Real Estate Teams</title>
+<meta name="description" content="We revive the dormant leads already sitting in your CRM. Email outreach and opt-in AI voice calls. $60 per booked appointment plus a $60 campaign fee, no-shows refunded.">
+<link rel="canonical" href="https://www.hayessystems.com/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1122">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Hayes Systems",
+  "url": "https://www.hayessystems.com/",
+  "logo": "https://www.hayessystems.com/favicon-512.png",
+  "description": "Lead reactivation for real estate teams. We revive the dormant leads already sitting in your CRM with email outreach and opt-in AI voice calls. Campaigns are $60 per booked appointment plus a $60 campaign fee."
+}
+</script>
+<style>
+/* Home page in the landing page's look: navy hero into an azure gradient,
+   ice call to action, Poppins display type, white cards, system UI body copy. */
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url('fonts/Poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('fonts/Poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-display:swap;src:url('fonts/Poppins-800.woff2') format('woff2')}
+:root{
+  --navy:#0A1122; --navy-2:#0B1E45; --azure:#0487FF; --azure-deep:#1668DE;
+  --powder:#B9D9F6; --ice:#BEEFFA; --cyan:#1FB9E6; --cyan-lt:#8DE1FF;
+  --violet:#8B7BFF; --gold:#D9A441; --ink:#0A1122; --ink-2:#334155; --mut:#64748B;
+  --line:#E2E8F0; --soft:#F3F7FC; --ok:#16A34A;
+  --disp:'Poppins',-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.disp{font-family:var(--disp)}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,62px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p{font-size:16px;color:var(--ink-2);text-wrap:pretty}
+.eyebrow{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azure-deep);display:block}
+a.tx{color:var(--azure-deep);font-weight:600;padding:5px 0}
+a.tx:hover{text-decoration:underline}
+section[id]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--azure-deep);outline-offset:2px}
+.nav :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:#fff}
+/* nav */
+.nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.lockup{display:flex;align-items:center;gap:12px;flex:none}
+.lockup .mark-art {width:36px;height:39px;color:#fff;flex:none}
+.lockup .divider{width:1px;height:34px;background:var(--gold);opacity:.6}
+.lockup .words{display:flex;flex-direction:column}
+.lockup .wordmark {font-family:'Poppins',sans-serif;font-weight:600;font-size:21px;line-height:25px;letter-spacing:.07em;text-transform:uppercase;color:#fff;white-space:nowrap;display:block}
+.nav a.link{font-size:14px;color:rgba(255,255,255,.78);font-weight:500;padding:6px 2px;white-space:nowrap}
+.nav a.link:hover{color:#fff}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:14px;padding:11px 18px;border-radius:9px;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-azure{background:var(--azure);color:#fff;white-space:nowrap}
+.nav .btn+.btn{margin-left:10px}
+.btn-ghost-d{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);white-space:nowrap}
+.btn-ghost-d:hover{background:rgba(255,255,255,.06)}
+.btn-ice{background:var(--ice);color:var(--navy);padding:0 24px;font-size:16px;border-radius:10px;white-space:nowrap}
+.btn .ar{display:block;flex:none;transition:transform .15s}
+.btn:hover .ar{transform:translateX(3px)}
+/* hamburger and its dropdown (the script is unchanged) */
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:9px;cursor:pointer;flex:none}
+.nav-toggle span{display:block;height:2px;width:100%;background:#fff;border-radius:2px}
+.mobile-menu{display:none;flex-direction:column;gap:2px;padding:6px 28px 20px;background:var(--navy);border-top:1px solid rgba(255,255,255,.08)}
+.mobile-menu a.link{display:flex;align-items:center;min-height:24px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mobile-menu .btn{margin-top:16px}
+/* billing note: one quiet line, shown only with ?billing= */
+.billing-note{background:var(--soft);border-bottom:1px solid var(--line)}
+.billing-note p{max-width:1180px;margin:0 auto;padding:11px 28px;font-size:14px;color:var(--ink-2);text-align:center}
+/* hero: navy into powder, app picture on the right; the works-with strip follows the campaign panel */
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 34%,var(--azure-deep) 80%,#5E9FE3 92%,var(--powder) 100%);color:#fff;padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:1600px;height:1200px;left:50%;transform:translateX(-50%);top:-380px;background:radial-gradient(closest-side,rgba(141,225,255,.17),rgba(141,225,255,.055) 55%,rgba(141,225,255,0) 78%);pointer-events:none}
+.hero .eyebrow{color:rgba(255,255,255,.84)}
+.hero h1{margin:18px 0 16px;font-size:clamp(34px,3.9vw,50px)}
+.hero h1 .accent{color:var(--ice)}
+.lede{font-size:18px;color:rgba(255,255,255,.84);max-width:540px;text-wrap:pretty}
+.center-col{text-align:center;display:flex;flex-direction:column;align-items:center}
+.center-col .lede{max-width:620px}
+/* owner 12/21 (hero variant A, his eye): the accented headline, a wider
+   lede, and the two doors in the hero itself */
+.hero .center-col h1{max-width:920px}
+.hero .center-col .lede{max-width:820px;font-size:19px;line-height:1.65}
+.hero .center-col .cta-row{justify-content:center;margin-top:26px}
+/* owner 12/21 (hero variant E, then I, his eye): no glow, no gradient;
+   a plain white hero set off as its own section with no buttons */
+.hero-light{background:#fff;color:var(--ink);padding:72px 0 72px;border-bottom:1px solid var(--line)}
+.hero-light::before{display:none}
+.hero-light h1{color:var(--ink)}
+.hero-light h1 .accent{color:var(--azure)}
+.hero-light .lede{color:var(--ink-2)}
+/* the hero story (owner 12/23: "B is the most informative ... as a kind of slideshow", no
+   interaction): the lede keeps its own width; three frames ride in the column to its right,
+   email, reply, booked, advancing on their own. Stacks under the lede on tablets, hidden
+   on phones, one frame under reduced motion. Sketch: sketches/012-hero-animation. */
+.hero-row{display:grid;grid-template-columns:minmax(0,62ch) minmax(0,1fr);column-gap:36px;align-items:start;margin-top:28px;font-size:19px;width:100%}
+.hero-row .lede{margin-top:0}
+.hero-story{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero-story .title{display:flex;align-items:flex-start;min-height:48px}
+.hero-story .title .txt{margin:0;font:600 18px/1.28 var(--disp);color:var(--ink);letter-spacing:-.02em;text-wrap:balance}
+.hero-story .steps{display:flex;gap:6px}
+.hero-story .steps span{display:inline-flex;align-items:center;gap:7px;margin:0;font:600 12px var(--disp);color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 5px;transition:border-color .4s,color .4s}
+.hero-story .steps span i{font-style:normal;margin:0;width:18px;height:18px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11px;color:var(--ink-2);transition:background .4s}
+.hero-story .steps span.on{color:var(--ink);border-color:var(--azure)}
+.hero-story .steps span.on i{background:var(--azure);color:#fff}
+.hero-story .steps span.done i{background:var(--ok);color:#fff}
+.hero-story .scene{position:relative;height:184px}
+.hero-story .card{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 28px rgba(10,17,34,.07);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.hero-story .card.on{opacity:1;transform:none}
+.hero-story .mail .from{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.hero-story .avh{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12px var(--disp);flex:none}
+.hero-story .from small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.hero-story .mail .sub{font:600 15px var(--disp);color:var(--ink);margin:11px 0 5px}
+.hero-story .mail .body{font-size:13px;color:var(--ink-2);line-height:1.5}
+.hero-story .mail .ask{margin-top:11px;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--azure-deep);background:rgba(4,135,255,.08);border-radius:8px;padding:5px 9px}
+.hero-story .reply{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.hero-story .reply .bubble{align-self:flex-end;background:var(--azure);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 14px;font:600 16px var(--disp)}
+.hero-story .reply .call{align-self:stretch;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-2)}
+.hero-story .call b{color:var(--ink);font-weight:600}
+.hero-story .ring{position:relative;width:26px;height:26px;border-radius:50%;background:rgba(4,135,255,.14);flex:none}
+.hero-story .ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--azure);animation:hs-ring 1.2s ease-out infinite}
+@keyframes hs-ring{from{transform:scale(.5);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.hero-story .appt{display:flex;align-items:center;gap:14px}
+.hero-story .day{width:50px;height:56px;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;background:#fff;flex:none}
+.hero-story .day b{display:block;background:var(--soft);font:600 10px var(--disp);color:var(--azure-deep);padding:3px 0;letter-spacing:.08em}
+.hero-story .day span{font:700 22px var(--disp);color:var(--ink);line-height:1.55}
+.hero-story .appt .what{flex:1;min-width:0}
+.hero-story .appt h4{font:600 15px var(--disp);color:var(--ink)}
+.hero-story .appt p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.hero-story .tick{width:26px;height:26px;border-radius:50%;background:var(--ok);display:grid;place-items:center;flex:none}
+@media(max-width:1100px){.hero-row{grid-template-columns:1fr;row-gap:24px}.hero-story{max-width:420px}}
+@media(max-width:640px){.hero-story{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-story .card{transition:none}.hero-story .ring::after{animation:none}}
+/* owner 12/21: three facts for the first seconds (CRM fit, the price
+   model, how leads are treated), as cards under the connect cards */
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;max-width:1000px;width:100%;text-align:left}
+.chip{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;transition:border-color .15s,transform .15s}
+.chip:hover{border-color:var(--azure);transform:translateY(-2px)}
+.chip-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--azure);margin-bottom:4px}
+.chip b{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--ink);line-height:1.3}
+.chip span:last-child{font-size:14px;color:var(--ink-2);line-height:1.55}
+@media(max-width:860px){.chips{grid-template-columns:1fr}}
+.center-col .router-grid{margin-top:34px}
+.cta-row .btn{height:54px;font-size:16px}
+.router-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;position:relative;z-index:1}
+@media(max-width:980px){.router-grid{grid-template-columns:minmax(0,1fr);margin-top:34px}}
+.plat{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 30px;flex:1;background:#fff;border:1px solid var(--line);border-radius:16px}
+.plat-head{display:flex;flex-direction:column;align-items:center;gap:4px}
+.plat-icons{display:flex;align-items:center;justify-content:center;gap:18px;min-height:36px}
+.plat-icons img{height:auto;max-height:34px;max-width:112px;width:auto}
+.plat-icons img[src$=".svg"]{height:30px}
+.plat-head > img{height:36px;width:auto}
+.plat p{color:var(--ink-2);font-size:15px;line-height:1.6}
+.plat .btn{margin-top:auto}
+.shot{position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;background:#f6f6f6;box-shadow:0 40px 90px rgba(2,16,50,.5),0 0 0 1px rgba(255,255,255,.14)}
+/* works-with strip under the campaign panel, on white: dark art reads without tiles */
+.works.crm{margin-top:18px;padding-top:0;border-top:0}
+.tile{display:inline-flex;align-items:center;justify-content:center;height:64px}
+.tile img{display:block;width:auto}
+/* 981 and up: both rows share one label column, so the tiles and the CRM names start on one line */
+@media(min-width:981px){.works.cal{gap:12px 28px}.works.cal .tile~.tile{margin-left:28px}}
+/* 981 to 1100: less room, so the CRM gaps close from 28 to 24 and the names still hold one line */
+/* the two logo files carry flaws of their own (a gray box behind GoHighLevel, a dark rule above and under Calendly); the strip uses clean copies, see NOTES.md */
+.works .name{font-size:16px;font-weight:600;color:var(--ink)}
+.works .name .lt{font-weight:400;color:var(--ink-2)}
+.works .note{font-size:14px;color:var(--ink-2)}
+/* service points: one white panel straddling the hero's bottom edge */
+.after{margin-top:-150px;position:relative;z-index:2}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(10,17,34,.12);overflow:hidden}
+/* sections: white and soft bands alternate */
+section{padding:76px 0}
+section.soft{background:var(--soft)}
+.sec-h{max-width:640px;margin-bottom:36px}
+.sec-h .eyebrow{display:block;margin-bottom:10px}
+.sec-h p{margin-top:10px}
+.card h3{font-weight:700;font-size:18px;margin-bottom:6px}
+.card p{font-size:15px}
+.step h3{font-weight:700;font-size:18px;margin-bottom:6px}
+.step p{font-size:15px}
+/* FAQ: native details, no script */
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+details{background:#fff;border:1px solid var(--line);border-radius:14px}
+summary{font-family:var(--disp);font-weight:600;font-size:16px;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 22px}
+summary svg{margin-top:4px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px;height:18px;stroke:var(--azure);fill:none;stroke-width:2.4;stroke-linecap:round;transition:transform .2s;flex:none}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 22px 18px;font-size:15px}
+details p a{text-decoration:underline;padding:5px 0}
+/* apps */
+.app{display:flex;flex-direction:column;align-items:flex-start}
+.app p{flex:1}  /* the paragraph grows, so the button and link line up across both cards */
+.app .btn{margin-top:18px;white-space:normal;text-align:left}
+.app .tx{display:flex;align-items:center;min-height:24px;margin-top:12px;font-size:15px;padding:0}
+/* footer */
+footer{background:var(--navy);color:rgba(255,255,255,.72);padding:44px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px 28px;flex-wrap:wrap}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;font-size:14px;font-weight:500;color:#fff;white-space:nowrap}
+.footer-links a:hover{text-decoration:underline}
+.footer-legal{color:rgba(255,255,255,.62);font-size:13px;line-height:1.6;max-width:560px;margin-top:18px}
+.footer-legal a{color:#fff;text-decoration:underline;padding:5px 0}
+/* line breaks: no single-word last lines; shorter blocks balanced */
+h1,h2,h3,p,li{text-wrap:pretty}
+h1,h2,h3,.sec-h p,.plat p,.footer-legal,details p,.eyebrow{text-wrap:balance}
+.step p{text-wrap:pretty}  /* step text is balanced only where it is short (one column, or wide three columns) */
+@media(min-width:1101px){.works-label{min-width:272px}}  /* label column: the tiles and the CRM names start on one line */
+@media(min-width:1101px){.footer-legal{max-width:760px}}
+@media(max-width:980px){.works.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.works.cal .works-label{grid-column:1/-1}.works.cal .tile{width:100%}.tile img{max-width:100%;max-height:36px;width:auto;height:auto}}  /* logo tiles: one row of four, bounded by height */
+@media(max-width:480px){.works.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:481px) and (max-width:980px){.step p{text-wrap:balance}}
+@media(min-width:1150px){.step p{text-wrap:balance}}
+/* breakpoints as in the landing page */
+@media(max-width:1100px){
+  .shot{max-width:736px}
+  .hero h1{font-size:clamp(34px,4.6vw,62px)}
+  .hero{padding-bottom:96px}
+  .nav .wrap a.link{display:none}
+  .nav-toggle{display:flex}
+  .mobile-menu.open{display:flex}
+}
+@media(max-width:980px){
+  .faq-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .nav .wrap{gap:12px;height:62px}
+  .nav .nav-cta,.nav .nav-login{display:none}
+  .lockup{gap:9px}
+  .lockup .mark-art{width:30px;height:33px}
+  .lockup .divider{display:none}
+  .lockup .wordmark {font-size:18px;line-height:21.24px}
+  .hero{padding:52px 0 72px}
+}
+@media(max-width:640px){section{padding:60px 0}}
+@media(max-width:480px){.svc{grid-template-columns:minmax(0,1fr)}.svc li{padding:14px 20px}.card{padding:20px}}
+@media(max-width:360px){.btn-ice{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn .ar,summary svg{transition:none}}
+</style>
+<style>
+/* ---- variant-1, the flesh-out: the sections after the hero cards. Same tokens, same scale; nothing above is touched. ---- */
+/* two-column split: the words on the left, the real capture on the right (the two platform stories) */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+@media(max-width:1100px){.split{grid-template-columns:minmax(0,1fr);gap:40px}.story,.split .shot{max-width:880px}.story > p{max-width:640px}}
+/* platform story: the logo names it, then the title, a line, its three facts and its own button */
+.story{display:block}
+.mark{display:block;height:36px;width:auto;margin-bottom:20px}
+.story h2{margin-bottom:12px}
+.story > p{margin-bottom:22px}
+.facts{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+/* a story with no line under its title keeps the paragraph-to-facts gap before its facts (GoHighLevel, 12/13) */
+.story > h2 + .facts{margin-top:22px}
+.facts li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.facts li svg{width:18px;height:18px;color:var(--azure);margin-top:3px}
+.facts b{color:var(--ink);font-weight:600}
+/* the capture on a light band: the hero's heavy shadow eased, a hairline ring instead */
+.split .shot img{box-shadow:0 30px 70px rgba(10,17,34,.16),0 0 0 1px var(--line)}
+/* how it works: three numbered step cards, then the middle step opened up in one panel */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--azure-deep);color:#fff;font-family:var(--disp);font-weight:700;font-size:17px;margin-bottom:18px}
+.beats{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:22px}
+.beats .eyebrow{display:block;margin-bottom:22px}
+.beat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.beat h3{font-weight:700;font-size:18px;margin-bottom:6px}
+.beat p{font-size:15px}
+@media(max-width:980px){.steps,.beat-row{grid-template-columns:minmax(0,1fr)}.beat-row{gap:26px}}
+/* the fee section: the approved heading and paragraph, the two fees as cards */
+/* owner 12/21: the two fees as two cards (the four-row ledger retired) */
+.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:920px}
+@media(max-width:800px){.fees{grid-template-columns:1fr}}
+.fee{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px 30px;text-align:center}
+.fl{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azure-deep)}
+.fp{font-family:var(--disp);font-weight:700;font-size:48px;line-height:1.05;color:var(--ink);margin:12px 0 0}
+.fp small{display:block;font-family:var(--body);font-weight:500;font-size:15px;color:var(--ink-2);margin-top:8px}
+@media(max-width:640px){.fee{padding:22px 20px 24px}}
+/* your data: four plain cards */
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 20px 50px rgba(10,17,34,.12)}
+@media(max-width:1100px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards4{grid-template-columns:minmax(0,1fr)}}
+/* the closing call to action: the standard page background (owner 12/21:
+   the navy band clashed with the navy footer), ink text, house buttons */
+.close{background:#fff;color:var(--ink);padding:84px 0 76px}
+.close-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 44px;align-items:center}
+.close .eyebrow{color:var(--azure-deep)}
+.close h2{color:var(--ink);margin:14px 0}
+.close h2 .accent{color:var(--azure)}
+.close p{color:var(--ink-2);max-width:580px}
+.close .ctas{display:grid;gap:12px}
+.close .btn{height:54px;font-size:16px;border-radius:10px;padding:0 24px}
+.close :focus-visible{outline-color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.btn-ghost:hover{background:var(--soft)}
+footer{border-top:1px solid rgba(255,255,255,.08)}
+@media(max-width:900px){.close-inner{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.close{padding:64px 0 60px}}
+@media(max-width:480px){.close .ctas .btn{white-space:normal;justify-content:flex-start}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'86 216 226 247'%3E%3Cpath fill%3D'%23EDE8DD' fill-rule%3D'evenodd' d%3D'M 91.178 226.685 C 91.381 227.739, 93.189 228.800, 96.007 229.519 C 102.422 231.155, 104.735 232.613, 106.740 236.280 C 108.387 239.294, 108.500 245.994, 108.500 341.044 C 108.500 437.233, 108.405 442.733, 106.696 445.342 C 104.359 448.908, 99.854 451.608, 94.926 452.396 C 92.398 452.800, 91 453.554, 91 454.512 C 91 455.801, 95.679 456, 126 456 C 155.476 456, 161 455.777, 161 454.588 C 161 453.714, 159.437 452.912, 156.898 452.483 C 150.864 451.463, 147.202 447.644, 145.995 441.114 C 145.448 438.151, 145 421.435, 145 403.966 L 145 372.205 171.186 352.436 C 185.588 341.563, 197.850 332.685, 198.436 332.707 C 199.021 332.729, 210.750 341.184, 224.500 351.495 C 238.250 361.806, 250.063 370.461, 250.750 370.728 C 252.673 371.475, 252.539 440.775, 250.606 445.401 C 248.894 449.498, 245.686 451.858, 240.750 452.652 C 238.532 453.009, 237 453.816, 237 454.628 C 237 455.764, 242.852 456, 271 456 C 300.361 456, 305 455.798, 305 454.519 C 305 453.705, 303.762 452.764, 302.250 452.429 C 293.343 450.457, 291.118 448.963, 288.949 443.498 C 288.055 441.245, 287.786 415.728, 287.867 340.748 C 287.958 255.964, 288.192 240.475, 289.427 237.520 C 291.098 233.520, 295.839 230.248, 301.250 229.360 C 304.029 228.904, 305 228.260, 305 226.872 C 305 225.078, 303.526 225, 269.500 225 C 234.667 225, 234 225.038, 234 227 C 234 228.510, 234.674 229.005, 236.750 229.022 C 238.262 229.034, 241.432 229.921, 243.793 230.992 C 247.142 232.512, 248.518 233.918, 250.052 237.384 C 251.940 241.652, 252.007 244.026, 251.758 298.024 L 251.500 354.222 234 340.956 C 224.375 333.660, 212.612 324.610, 207.861 320.845 C 203.110 317.080, 198.933 314, 198.580 314 C 198.226 314, 186.364 322.994, 172.219 333.987 C 158.073 344.981, 146.146 353.981, 145.713 353.987 C 145.280 353.994, 145.056 328.688, 145.215 297.750 C 145.471 247.812, 145.690 241.088, 147.168 237.828 C 149.141 233.477, 152.499 231.071, 158.849 229.461 C 161.717 228.734, 163.624 227.652, 163.823 226.641 C 164.118 225.144, 160.937 225, 127.500 225 C 93.676 225, 90.878 225.130, 91.178 226.685 '/%3E%3Cpath fill%3D'%23D9A441' fill-rule%3D'evenodd' d%3D'M 179 388 L 179 396 187 396 L 195 396 195 388 L 195 380 187 380 L 179 380 179 388  M 202 388 L 202 396 210 396 L 218 396 218 388 L 218 380 210 380 L 202 380 202 388  M 179.210 411.250 L 179.500 419.500 187 419.500 L 194.500 419.500 194.790 411.250 L 195.081 403 187 403 L 178.919 403 179.210 411.250  M 202 411.542 L 202 420.084 209.750 419.792 L 217.500 419.500 217.790 411.250 L 218.081 403 210.040 403 L 202 403 202 411.542 '/%3E%3C/svg%3E">
+<style id="motion-layer">
+/* ---- motion layer (additive): scroll reveal + depth. Tokens, copy, layout untouched.
+   Every hidden state lives ONLY under (no-preference motion AND html.js), so a
+   reduce-motion visitor and a no-JS visitor both get the full static page.
+   Room rulings 12/21: no sheen (white on white), no 3D settle (one motion vocabulary:
+   everything rises 16px), hover only on .plat/.fee at the owner's 2px/.15s and off
+   under reduce-motion, the compare tint uses --soft (no off-token hex). ---- */
+
+/* how it works: the three cards become a sequence. Step 1 is yours (navy), 2 and 3 ours
+   (azure), and the last one is the finish line (green tick). Connectors draw in the gutters.
+   The tick is copy-dependent: it reads because step 3 is an outcome ("Appointments land");
+   if that is ever reworded as an action, put the digit back. */
+.step{position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;top:45px;right:-22px;width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--azure-deep),var(--azure));transform-origin:left center}
+.step:first-child .num{background:var(--navy)}
+.step:last-child .num{--tick-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background:var(--ok);font-size:0}
+.step:last-child .num::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:var(--tick-mask) center/contain no-repeat;mask:var(--tick-mask) center/contain no-repeat}
+@media(max-width:980px){.step:not(:last-child)::after{top:100%;right:auto;left:45px;width:2px;height:22px;transform-origin:center top;background:linear-gradient(180deg,var(--azure-deep),var(--azure))}}
+
+@media (prefers-reduced-motion: no-preference){
+  /* hover lift: the owner's chip language (2px, .15s), on the connect cards only.
+     Not on .step: its ::after connector is a child and would lift off the neighbour.
+     Not on .fee (owner 12/22: the fees don't need an animation on hover). */
+  .plat{transition:transform .15s,border-color .15s,box-shadow .15s}
+  .plat:hover{transform:translateY(-2px);border-color:rgba(4,135,255,.45);box-shadow:0 18px 40px rgba(10,17,34,.10)}
+  /* :where() keeps the hidden state at 1-class specificity, so .seen always wins (the
+     .split>.story pair out-ranked it at 3 classes and stayed invisible) */
+  .js :where(.plat,.chip,.split>.story,.split>.shot,.step,.beats,.fee,.sec-h){opacity:0}
+  .js .seen{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  .js :where(.step:not(:last-child))::after{transform:scaleX(0)}
+  .js .steps .step.seen:not(:last-child)::after{transform:scaleX(1);transition:transform .45s cubic-bezier(.2,.7,.2,1) .4s}
+  @media(max-width:980px){.js :where(.step:not(:last-child))::after{transform:scaleY(0)}.js .steps .step.seen:not(:last-child)::after{transform:scaleY(1)}}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Page">
+  <div class="wrap">
+    <a class="lockup" href="#top">
+      <svg class="mark-art" viewBox="0 0 247 267" aria-hidden="true"><g transform="translate(15.66 3.5) scale(0.37249)"><path fill="currentColor" d="M0 0H140V297L289.5 211L439 297V0H579V698H439V411L289.5 325L140 411V698H0Z"/><g fill="#D9A441"><rect x="223.5" y="462.66" width="58" height="58"/><rect x="223.5" y="536.66" width="58" height="58"/><rect x="297.5" y="462.66" width="58" height="58"/><rect x="297.5" y="536.66" width="58" height="58"/></g></g></svg>
+      <span class="divider"></span>
+      <span class="words"><span class="wordmark">Rebound</span></span>
+    </a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#live">The app</a>
+    <span class="sp"></span>
+    <a class="btn btn-ghost-d nav-login" href="/login.html">Log in</a>
+    <a class="btn btn-azure nav-cta" href="/signup.html">Get started</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#live">The app</a>
+    <a class="btn btn-ghost-d" href="/login.html">Log in</a>
+    <a class="btn btn-azure" href="/signup.html">Get started</a>
+  </div>
+</nav>
+
+<div class="billing-note" id="billing-note" hidden>
+  <p id="billing-note-text"></p>
+</div>
+
+<header class="hero hero-light">
+  <div class="wrap center-col">
+    <h1>Smart lead reactivation <span class="accent">for real estate teams</span></h1>
+<div class="hero-row">
+    <p class="lede">Rebound leverages your existing platform to run professional, fully featured email based reactivation campaigns automatically as you work. Deep integration with industry standard CRM platforms including Follow Up Boss and GoHighLevel enables seamless and customizable campaigns using the tools you already work with. Putting cold leads back on your calendar doesn't have to cost a fortune or take you away from your active clients, sign up for free and get started today!</p>
+    <div class="hero-story" aria-hidden="true">
+      <div class="title"><span class="txt">Emails go out to your cold leads</span></div>
+      <div class="steps"><span class="on"><i>1</i>Email</span><span><i>2</i>Reply</span><span><i>3</i>Booked</span></div>
+      <div class="scene">
+        <article class="card mail on">
+          <div class="from"><span class="avh">H</span><span><span data-agency></span> follow-up team<small>to <span data-first></span> <span data-last></span></small></span></div>
+          <div class="sub"><span data-first></span>, a quick question</div>
+          <div class="body">Hi <span data-first></span>, you were recently in contact with <span data-agency></span> and we are still eager to help!</div>
+          <div class="ask">Reply <b>YES</b> and our AI assistant calls you right away</div>
+        </article>
+        <article class="card reply">
+          <div class="bubble">Yes</div>
+          <div class="call"><span class="ring"></span><span>Calling <b><span data-first></span></b> now to set a time with the team</span></div>
+        </article>
+        <article class="card appt">
+          <div class="day"><b data-day></b><span data-num></span></div>
+          <div class="what"><h4>Intro call</h4><p><span data-time></span>, on your calendar</p></div>
+          <span class="tick"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+      </div>
+    </div>
+    </div>
+    <div class="router-grid">
+      <div class="plat">
+        <div class="plat-head">
+          <img src="img/logo-fub-trim.png" alt="Follow Up Boss" height="34">
+        </div>
+        <p>Connect with an API key and your quiet FUB leads start hearing from you again. Every reply, booking and call note lands back on the lead's timeline.</p>
+        <a class="btn btn-azure" href="/signup.html">Connect Follow Up Boss <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="plat">
+        <div class="plat-head">
+          <img src="img/logo-ghl-trim.png" alt="GoHighLevel" height="30">
+        </div>
+        <p>Add the app and the campaign lives right in your GoHighLevel sidebar. Appointments land on your calendar, with your own reminders.</p>
+        <a class="btn btn-azure" href="/gohighlevel.html">Open the GoHighLevel app <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+          <div class="plat">
+        <div class="plat-head">
+          <div class="plat-icons">
+            <img src="img/hubspot-mark.png" alt="HubSpot" height="28">
+            <img src="img/logo-kvcore.png" alt="kvCORE" height="32">
+            <img src="img/pipedrive-logo.svg" alt="Pipedrive" height="24">
+          </div>
+        </div>
+        <p>On kvCORE, HubSpot or Pipedrive? Paste a key. No CRM handy? Upload a CSV. We work the list and book on the calendar you already use.</p>
+        <a class="btn btn-azure" href="/signup.html">Create an account <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip">
+        <span class="chip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+        <b>Works with your CRM</b>
+        <span>Follow Up Boss, GoHighLevel, kvCORE, HubSpot or Pipedrive, or a CSV upload.</span>
+      </div>
+      <div class="chip">
+        <span class="chip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 11 3.8a2 2 0 0 0-1.4-.6H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span>
+        <b>No subscription</b>
+        <span>Pay per appointment that lands, plus one campaign fee.</span>
+      </div>
+      <div class="chip">
+        <span class="chip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <b>Email first, calls only on reply</b>
+        <span>No cold calls. Every reply, booking and call note lands back on your CRM.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="follow-up-boss" class="soft">
+  <div class="wrap split">
+    <div class="story">
+      <img class="mark" src="img/logo-fub-trim.png" alt="Follow Up Boss" width="558" height="196">
+      <h2>Your dormant FUB leads, back on your calendar.</h2>
+      <p>You paid for those leads. Most went quiet while you were closing, and nobody had time to chase them. We pick the list back up, and every result lands back in your FUB.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Nothing to install.</b> Create a key under Admin, then API, and paste it in. Your team keeps working the way they do.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Your list stays yours.</b> We never edit a lead or use your data for anything but the campaign.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Results where you work.</b> Replies, bookings and call notes land on the lead's timeline, right where your team already looks.</span></li>
+      </ul>
+      <a class="btn btn-azure" href="/signup.html">Connect Follow Up Boss <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <figure class="shot">
+      <img src="img/fub-app-panel.webp" width="2000" height="1484" alt="The Rebound app during a Follow Up Boss campaign: a running status, lead and outreach counts, the campaign steps and the list of booked appointments.">
+    </figure>
+  </div>
+</section>
+
+<section id="gohighlevel">
+  <div class="wrap split">
+    <div class="story">
+      <img class="mark" src="img/logo-ghl-trim.png" alt="GoHighLevel" width="516" height="118">
+      <h2>Run campaigns without leaving GoHighLevel.</h2>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Setup and go.</b> Add the Rebound app, pick your location, authorize. No external account needed.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Run it from the sidebar.</b> Launch, pause and check the numbers. Always current.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span><b>Your calendar books the calls.</b> Appointments land on an open slot, with your own reminders.</span></li>
+      </ul>
+      <a class="btn btn-azure" href="/gohighlevel.html">Open the GoHighLevel app <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <figure class="shot">
+      <img src="img/ghl-app-panel.webp" width="2000" height="809" alt="The Rebound app inside GoHighLevel, with GoHighLevel's own menu on the left: a connected account with no campaign yet, zero leads, emails, appointments and cost, and the Start new campaign button.">
+    </figure>
+  </div>
+</section>
+
+<section id="how" class="soft">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">How it works</span>
+      <h2>You do the first step. We do the rest.</h2>
+      <p>You already bought this pipeline. Connect it once, then watch appointments land on the calendar you already use.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num" aria-hidden="true">1</span><h3>Connect your CRM</h3><p>Paste an API key for Follow Up Boss, kvCORE, HubSpot or Pipedrive, add the app in GoHighLevel, or upload a CSV. Then pick the calendar.</p></div>
+      <div class="step"><span class="num" aria-hidden="true">2</span><h3>We run the campaign</h3><p>We clean the list, send the emails and make the calls. Follow every step in the app, and pause or stop whenever you like.</p></div>
+      <div class="step"><span class="num" aria-hidden="true">3</span><h3>Appointments land</h3><p>Each one lands straight on your calendar, with your own reminders. The app shows who booked and when.</p></div>
+    </div>
+    <div class="beats">
+      <span class="eyebrow">What the campaign does</span>
+      <div class="beat-row">
+        <div class="beat"><h3>Email first</h3><p>Every lead hears from you by email first. It reads like a friendly check-in from your follow-up team, never a blast.</p></div>
+        <div class="beat"><h3>A call only on reply</h3><p>Nobody gets a cold call. Our conversational AI assistant phones only leads who replied and asked to talk, and books the appointment on that call.</p></div>
+        <div class="beat"><h3>Logged in your CRM</h3><p>Replies, bookings and call notes land on the lead's timeline, so the record sits with everything else you know. Every step shows in the app.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">What it costs</span>
+      <h2>A campaign fee, then per appointment.</h2>
+      <p>No subscription. No setup fee. Invoices and the final report live in the app.</p>
+    </div>
+    <div class="fees">
+      <div class="fee">
+        <span class="fl">Campaign fee</span>
+        <div class="fp">$60 <small>once per campaign</small></div>
+      </div>
+      <div class="fee">
+        <span class="fl">Per appointment</span>
+        <div class="fp">$60 <small>for each appointment that lands</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="close">
+  <div class="wrap close-inner">
+    <div>
+      <span class="eyebrow">Start a campaign</span>
+      <h2>Pick your CRM. <span class="accent">We'll take it from there.</span></h2>
+      <p>Connect once and let the list you already paid for go to work. We run everything from the first email to the booked appointment, and you only pay for the appointments that land, plus one campaign fee.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-azure" href="/signup.html">Get started <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="/gohighlevel.html">Open the GoHighLevel app <svg class="ar" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="lockup" href="#top">
+        <svg class="mark-art" viewBox="0 0 247 267" aria-hidden="true"><g transform="translate(15.66 3.5) scale(0.37249)"><path fill="currentColor" d="M0 0H140V297L289.5 211L439 297V0H579V698H439V411L289.5 325L140 411V698H0Z"/><g fill="#D9A441"><rect x="223.5" y="462.66" width="58" height="58"/><rect x="223.5" y="536.66" width="58" height="58"/><rect x="297.5" y="462.66" width="58" height="58"/><rect x="297.5" y="536.66" width="58" height="58"/></g></g></svg>
+        <span class="divider"></span>
+        <span class="words"><span class="wordmark">Rebound</span></span>
+      </a>
+      <div class="footer-links">
+        <a href="#live">The app</a><a href="/about.html">About</a><a href="/compliance.html">Compliance</a><a href="/privacy.html">Privacy</a><a href="/cancellation.html">Cancellation</a><a href="mailto:Matt@hayessystems.com">Contact us</a>
+      </div>
+    </div>
+    <p class="footer-legal">&copy; 2026 Hayes Systems LLC · 28 Main St Unit #137, Westfield, MA 01085. Rebound is a service of Hayes Systems LLC, operating in accordance with applicable telephone regulations (TCPA), placing calls only to leads who have given written consent, with permanent opt-out processing; see our <a href="/compliance.html">compliance page</a>. Performance figures are illustrative ranges from industry benchmarks; individual results vary with database age, source, and quality. Follow-up statistics reflect widely cited industry research (InsideSales/XANT; NAR 2026 Member Profile).</p>
+  </div>
+</footer>
+
+<script>
+// Stripe checkout return: show the client a real message instead of a
+// silent landing on the homepage (the param is one of success/cancelled).
+(function(){
+  var m = window.location.search.match(/[?&]billing=(success|cancelled)/);
+  if (!m) return;
+  var el = document.getElementById('billing-note');
+  var txt = document.getElementById('billing-note-text');
+  if (!el || !txt) return;
+  txt.textContent = (m[1] === 'success')
+    ? 'Your card is on file. The campaign fee is charged when the campaign starts, then $60 for each appointment that lands on your calendar.'
+    : 'No problem. The card setup was cancelled, and the link in your email works any time you are ready to try again.';
+  el.hidden = false;
+})();
+
+// Mobile nav dropdown
+(function(){
+  var btn = document.getElementById('nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  // close after tapping a link (anchor or page nav)
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+<script id="motion-layer-js">
+// motion layer: reveal on scroll. One IntersectionObserver, no dependencies.
+// The hidden states are CSS (html.js + no-preference motion); this only adds .seen.
+(function () {
+  var doc = document;
+  var SEL = '.plat,.chip,.step,.fee,.sec-h,.split > .story,.split > .shot,.beats';
+  var GROUPS = ['.router-grid', '.chips', '.steps', '.fees'];
+  var els = Array.prototype.slice.call(doc.querySelectorAll(SEL));
+  if (!els.length) return;
+  // stagger index inside each group (cards arrive 80ms apart); set before anything is shown
+  GROUPS.forEach(function (g) {
+    Array.prototype.forEach.call(doc.querySelectorAll(g + ' > *'), function (el, i) {
+      if (els.indexOf(el) > -1) el.style.setProperty('--i', i);
+    });
+  });
+  function show(el) { el.classList.add('seen'); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(show); return; }
+  // anything already in the viewport is shown synchronously: the largest paint (h1, lede,
+  // the connect cards) is never held at opacity 0 waiting for the observer's first callback
+  var vh = window.innerHeight || doc.documentElement.clientHeight;
+  els.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < vh && r.bottom > 0) show(el);
+  });
+  try {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { if (!el.classList.contains('seen')) io.observe(el); });
+    // safety net: anything on screen and still hidden after 4s is shown
+    setTimeout(function () {
+      els.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) show(el);
+      });
+    }, 4000);
+  } catch (e) { els.forEach(show); }
+})();
+</script>
+<script>
+// hero story: a passive slideshow (owner 12/23), email, reply, booked; no handlers
+(function(){
+  var story=document.querySelector('.hero .hero-story'); if(!story) return;
+  var cards=[].slice.call(story.querySelectorAll('.card')), pills=[].slice.call(story.querySelectorAll('.steps span')), txt=story.querySelector('.title .txt');
+  var q=function(k){return story.querySelectorAll('[data-'+k+']')};
+  var spans={agency:q('agency'),first:q('first'),last:q('last'),day:q('day'),num:q('num'),time:q('time')};
+  var leads=[{first:'Karen',last:'Wheeler',day:'Tue',num:14,time:'2:30 PM'},{first:'Marcus',last:'Doyle',day:'Thu',num:16,time:'11:00 AM'},{first:'John',last:'Smith',day:'Fri',num:17,time:'4:15 PM'}];
+  var titles=["Emails go out to your cold leads","Interested clients reply yes and receive a call","Our AI booking agent gives them a time from your calendar"];
+  var durs=[3400,2800,3600], li=0, step=0;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fill(){var L=leads[li],v={agency:'Harbor Realty Group',first:L.first,last:L.last,day:L.day,num:L.num,time:L.time};for(var k in v){for(var i=0;i<spans[k].length;i++){spans[k][i].textContent=v[k];}}}
+  function show(n){var prev=step;step=n;pills.forEach(function(p,i){p.classList.toggle('on',i===n);p.classList.toggle('done',i<n)});txt.textContent=titles[n];if(prev===n){cards[n].classList.add('on');return;}cards[prev].classList.remove('on');setTimeout(function(){cards[n].classList.add('on')},280);}
+  function arm(){setTimeout(function(){var n=(step+1)%3;if(n===0){li=(li+1)%leads.length;fill();}show(n);arm();},durs[step]);}
+  fill();show(0);if(!reduce)arm();
+})();
+</script>
+</body>
+</html>
