@@ -82,6 +82,11 @@ section[id]{scroll-margin-top:84px}
 .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 34%,var(--azure-deep) 80%,#5E9FE3 92%,var(--powder) 100%);color:#fff;padding:72px 0 88px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;width:1600px;height:1200px;left:50%;transform:translateX(-50%);top:-380px;background:radial-gradient(closest-side,rgba(141,225,255,.17),rgba(141,225,255,.055) 55%,rgba(141,225,255,0) 78%);pointer-events:none}
 .hero .eyebrow{color:rgba(255,255,255,.84)}
+.hero-brand{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+.hero-brand .mark-art{width:50px;height:54px;color:var(--ink);flex:none}
+.hero-brand .divider{width:1px;height:44px;background:var(--gold);opacity:.7}
+.hero-brand .wordmark{font:600 29px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+@media(max-width:640px){.hero-brand{gap:11px}.hero-brand .mark-art{width:38px;height:41px}.hero-brand .divider{height:34px}.hero-brand .wordmark{font-size:22px}}
 .hero h1{margin:18px 0 16px;font-size:clamp(34px,3.9vw,50px)}
 .hero h1 .accent{color:var(--ice)}
 .lede{font-size:18px;color:rgba(255,255,255,.84);max-width:540px;text-wrap:pretty}
@@ -434,6 +439,11 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
 
 <header class="hero hero-light">
   <div class="wrap center-col">
+    <div class="hero-brand" aria-hidden="true">
+      <svg class="mark-art" viewBox="0 0 247 267" aria-hidden="true"><g transform="translate(15.66 3.5) scale(0.37249)"><path fill="currentColor" d="M0 0H140V297L289.5 211L439 297V0H579V698H439V411L289.5 325L140 411V698H0Z"/><g fill="#D9A441"><rect x="223.5" y="462.66" width="58" height="58"/><rect x="223.5" y="536.66" width="58" height="58"/><rect x="297.5" y="462.66" width="58" height="58"/><rect x="297.5" y="536.66" width="58" height="58"/></g></g></svg>
+      <span class="divider"></span>
+      <span class="wordmark">Rebound</span>
+    </div>
     <h1>Smart lead reactivation <span class="accent">for real estate teams</span></h1>
     <div class="hero-row">
       <p class="lede">Rebound leverages your existing platform to run professional, fully featured email based reactivation campaigns automatically as you work. Deep integration with industry standard CRM platforms including Follow Up Boss and GoHighLevel enables seamless and customizable campaigns using the tools you already work with. Putting cold leads back on your calendar doesn't have to cost a fortune or take you away from your active clients, sign up for free and get started today!</p>
